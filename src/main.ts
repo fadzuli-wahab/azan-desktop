@@ -408,7 +408,17 @@ async function renderSettings() {
   on("hijri", "change", (el) => save({ hijri_offset: parseInt(el.value, 10) }));
   on("volume", "input", (el) => ($("#volval").textContent = `${Math.round(el.value * 100)}%`));
   on("volume", "change", (el) => save({ volume: parseFloat(el.value) }));
-  on("test", "click", () => invoke("test_azan").catch((e) => showAudioMsg(String(e), true)));
+  on("test", "click", async () => {
+    try {
+      await invoke("test_azan");
+      // Show the same pop-up as a real prayer time.
+      playing = true;
+      const n = overview?.next;
+      showAlert(n ? n.name : "Test", n ? n.ts : now);
+    } catch (e) {
+      showAudioMsg(String(e), true);
+    }
+  });
   on("stoptest", "click", () => invoke("stop_azan"));
   on("import", "click", async () => {
     const file = await open({ multiple: false, filters: [{ name: "Audio", extensions: ["mp3", "m4a", "wav"] }] });
@@ -551,6 +561,15 @@ async function init() {
       const btn = document.getElementById("alert-stop");
       if (btn) btn.innerHTML = `${ICON.stop} Close`;
       document.getElementById("eq")?.classList.add("still");
+      // Back to the main page 20 seconds after the azan finishes.
+      setTimeout(async () => {
+        const el = $("#alert");
+        if (!playing && !el.classList.contains("hidden")) {
+          await invoke("dismiss_alert");
+          el.classList.add("hidden");
+          await refresh();
+        }
+      }, 20000);
     }
   });
   await listen<{ name: string; ts: number }>("prayer-alert", async (e) => {
