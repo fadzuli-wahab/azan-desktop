@@ -494,7 +494,6 @@ async function renderAbout() {
     <div class="about field glass">
       <h2 style="margin-top:0">Azan ${version}</h2>
       <p>Prayer times and the call to prayer on your desktop. Free and open source (MIT licence).</p>
-      <p class="tagline">Your father may no longer be around, but keep his Azan alive.</p>
       <h2>Credits</h2>
       <p><b>Azan recording:</b> "The Adhan - Muslim Call to Prayer - Aaqib Azeez", uploaded by Atcovi,
         <a data-url="https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3">Wikimedia Commons</a>,
