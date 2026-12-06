@@ -4,6 +4,7 @@
 mod audio;
 mod muis;
 mod settings;
+mod store;
 mod times;
 
 use audio::Audio;
@@ -198,6 +199,26 @@ fn toggle_mute_today(app: AppHandle) -> Result<bool, String> {
     let muted = s.muted_today();
     save_settings(app, s)?;
     Ok(muted)
+}
+
+#[tauri::command]
+async fn get_autostart(app: AppHandle) -> bool {
+    if store::is_packaged() {
+        store::startup_enabled()
+    } else {
+        app.autolaunch().is_enabled().unwrap_or(false)
+    }
+}
+
+#[tauri::command]
+async fn set_autostart(app: AppHandle, on: bool) -> Result<bool, String> {
+    if store::is_packaged() {
+        store::set_startup(on)
+    } else {
+        let l = app.autolaunch();
+        if on { l.enable() } else { l.disable() }.map_err(|e| e.to_string())?;
+        Ok(l.is_enabled().unwrap_or(on))
+    }
 }
 
 #[tauri::command]
@@ -442,7 +463,10 @@ pub fn run() {
 
             // Start at login is on by default (first run only, user can turn it off).
             if !s.first_run_done {
-                let _ = handle.autolaunch().enable();
+                // A Store (MSIX) install uses its StartupTask, enabled in the manifest.
+                if !store::is_packaged() {
+                    let _ = handle.autolaunch().enable();
+                }
                 s.first_run_done = true;
                 let _ = settings::save(&handle, &s);
             }
@@ -463,7 +487,8 @@ pub fn run() {
             build_tray(&handle)?;
             start_scheduler(handle.clone());
 
-            let from_login = std::env::args().any(|a| a == "--autostart");
+            let from_login =
+                std::env::args().any(|a| a == "--autostart") || store::launched_at_login();
             if from_login {
                 #[cfg(target_os = "macos")]
                 let _ = handle.set_activation_policy(tauri::ActivationPolicy::Accessory);
@@ -491,6 +516,8 @@ pub fn run() {
             reset_audio,
             toggle_mute_today,
             hide_window,
+            get_autostart,
+            set_autostart,
             quit_app
         ])
         .run(tauri::generate_context!())

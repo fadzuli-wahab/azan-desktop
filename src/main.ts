@@ -2,7 +2,6 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { getVersion } from "@tauri-apps/api/app";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import { enable, disable, isEnabled } from "@tauri-apps/plugin-autostart";
 import { open } from "@tauri-apps/plugin-dialog";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import "@fontsource/manrope/400.css";
@@ -266,7 +265,7 @@ function tickToday() {
 // ---------- Settings ----------
 
 async function renderSettings() {
-  const autostart = await isEnabled().catch(() => false);
+  const autostart = await invoke<boolean>("get_autostart").catch(() => false);
   const auto = settings.location_mode !== "manual" && settings.location_mode !== "custom";
   const known = CITIES.some((c) => c[0] === settings.city);
   const names = settings.names === "english"
@@ -429,12 +428,10 @@ async function renderSettings() {
   on("popup", "change", (el) => save({ popup: el.checked }));
   on("notif", "change", (el) => save({ notifications: el.checked }));
   on("autostart", "change", async (el) => {
-    try {
-      el.checked ? await enable() : await disable();
-    } catch (e) {
+    el.checked = await invoke<boolean>("set_autostart", { on: el.checked }).catch((e) => {
       console.error(e);
-    }
-    el.checked = await isEnabled().catch(() => el.checked);
+      return !el.checked;
+    });
   });
   on("theme", "change", (el) => save({ theme: el.value }));
   on("names", "change", (el) => save({ names: el.value }));

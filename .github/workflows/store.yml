@@ -1,0 +1,60 @@
+name: Microsoft Store package
+
+# Builds an MSIX for upload to Partner Center. The Store signs it, so it needs no certificate.
+# Set these repository variables (Settings > Secrets and variables > Actions > Variables)
+# from Partner Center > Product identity: MSIX_NAME, MSIX_PUBLISHER, MSIX_PUBLISHER_DISPLAY.
+# Without them a test package is built that can't be uploaded.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  msix:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+      - run: npm ci
+      - run: npx tauri build --no-bundle
+
+      - name: Lay out package
+        shell: pwsh
+        env:
+          MSIX_NAME: ${{ vars.MSIX_NAME || 'ISGNVentures.Azan.Test' }}
+          MSIX_PUBLISHER: ${{ vars.MSIX_PUBLISHER || 'CN=Test' }}
+          MSIX_PUBLISHER_DISPLAY: ${{ vars.MSIX_PUBLISHER_DISPLAY || 'ISGN Ventures' }}
+          MSIX_DISPLAY: ${{ vars.MSIX_DISPLAY || 'Azan' }}
+        run: |
+          $ver = (Get-Content src-tauri/tauri.conf.json | ConvertFrom-Json).version + ".0"
+          New-Item -ItemType Directory -Force pkg/resources | Out-Null
+          Copy-Item src-tauri/target/release/azan-desktop.exe pkg/Azan.exe
+          Copy-Item src-tauri/resources/adhan.mp3 pkg/resources/
+          python -m pip install --quiet pillow
+          python store/make-assets.py src-tauri/icons/icon.png pkg/Assets
+          (Get-Content store/AppxManifest.xml -Raw).
+            Replace('__NAME__', $env:MSIX_NAME).
+            Replace('__PUBLISHER__', [Security.SecurityElement]::Escape($env:MSIX_PUBLISHER)).
+            Replace('__PUBDISPLAY__', [Security.SecurityElement]::Escape($env:MSIX_PUBLISHER_DISPLAY)).
+            Replace('__DISPLAY__', [Security.SecurityElement]::Escape($env:MSIX_DISPLAY)).
+            Replace('__VERSION__', $ver) | Set-Content pkg/AppxManifest.xml -Encoding utf8
+          "MSIX_VERSION=$ver" >> $env:GITHUB_ENV
+
+      - name: Pack MSIX
+        shell: pwsh
+        run: |
+          $makeappx = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\makeappx.exe" | Sort-Object FullName -Descending | Select-Object -First 1
+          & $makeappx.FullName pack /d pkg /p "Azan_$env:MSIX_VERSION`_x64.msix" /o
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Azan-msix
+          path: "*.msix"
