@@ -301,3 +301,14 @@ input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--primary); 
 .eq.still span { animation: none; transform: scaleY(.4); }
 @keyframes eq { 0%,100% { transform: scaleY(.4); } 50% { transform: scaleY(1); } }
 .hint.warn { color: var(--count); font-weight: 600; font-size: 12px; }
+
+/* Tagline shown with the "Choose MP3" option and on About */
+.tagline {
+  margin: 12px 0 4px;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+  text-align: center;
+  font-family: var(--display, var(--font));
+}
