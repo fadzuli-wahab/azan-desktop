@@ -340,7 +340,6 @@ async function renderSettings() {
       <input type="range" min="0" max="1" step="0.05" id="volume" value="${settings.volume}">
       <div class="row">
         <button id="test" class="primary">Play test</button>
-        <button id="stoptest">Stop</button>
       </div>
     </div>
     <div class="field glass">
@@ -419,7 +418,6 @@ async function renderSettings() {
       showAudioMsg(String(e), true);
     }
   });
-  on("stoptest", "click", () => invoke("stop_azan"));
   on("import", "click", async () => {
     const file = await open({ multiple: false, filters: [{ name: "Audio", extensions: ["mp3", "m4a", "wav"] }] });
     if (!file) return;
