@@ -1,4 +1,5 @@
 import { azanLines, type Line } from "./azan-text";
+import { renderTrainer } from "./trainer";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { getVersion } from "@tauri-apps/api/app";
@@ -351,6 +352,7 @@ async function renderSettings() {
       <p class="hint" style="text-align:left">Sekiranya Abah masih ada, rakam suara azannya dan muat naik di sini.</p>
       ${audioSlot("all", "Other prayers", settings.custom_audio ? "Your recording" : "Aaqib Azeez (default)", !!settings.custom_audio)}
       ${audioSlot("fajr", "Subuh", settings.custom_audio_fajr ? "Your recording" : settings.custom_audio ? "Same as other prayers" : "Aaqib Azeez (default)", !!settings.custom_audio_fajr, "With “As-salatu khairum minan naum”. Optional.")}
+      <button id="open-trainer" class="wide">🎙 Learn and record the azan (Azan Trainer)</button>
       <p class="hint" style="text-align:left">Only one recording? It plays for every prayer. While the azan plays, the pop-up shows the words and highlights each line.</p>
       <div id="audiomsg" class="msg"></div>
     </div>
@@ -424,6 +426,7 @@ async function renderSettings() {
     }
   };
   on("test", "click", () => playTest("all"));
+  on("open-trainer", "click", () => go("trainer"));
   view.querySelectorAll<HTMLButtonElement>("[data-play]").forEach((b) => (b.onclick = () => playTest(b.dataset.play!)));
   view.querySelectorAll<HTMLButtonElement>("[data-import]").forEach(
     (b) =>
@@ -599,6 +602,10 @@ function showAlert(name: string, ts: number, key: Key = "dhuhr") {
 function render() {
   if (tab === "today") renderToday();
   else if (tab === "settings") renderSettings();
+  else if (tab === "trainer")
+    renderTrainer(view, { back: () => go("settings"), malay: settings.names !== "english", onSaved: async () => {
+      settings = await invoke<Settings>("get_settings");
+    } }, ICON);
   else renderAbout();
 }
 

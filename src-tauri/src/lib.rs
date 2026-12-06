@@ -215,9 +215,14 @@ fn import_audio(app: AppHandle, path: String, slot: Option<String>) -> Result<Se
         .unwrap_or("mp3")
         .to_lowercase();
     let name = format!("{}.{ext}", if fajr { "custom_adhan_subuh" } else { "custom_adhan" });
-    let dir = settings::data_dir(&app);
-    std::fs::copy(&src, dir.join(&name)).map_err(|e| e.to_string())?;
+    std::fs::copy(&src, settings::data_dir(&app).join(&name)).map_err(|e| e.to_string())?;
+    set_custom_audio(app, fajr, name)
+}
+
+/// Points a slot (Subuh, or all prayers) at a file in the app data folder.
+fn set_custom_audio(app: AppHandle, fajr: bool, name: String) -> Result<Settings, String> {
     timing::clear();
+    let dir = settings::data_dir(&app);
     let mut s = current_settings(&app);
     let target = if fajr { &mut s.custom_audio_fajr } else { &mut s.custom_audio };
     if let Some(old) = target.replace(name.clone()) {
@@ -226,6 +231,28 @@ fn import_audio(app: AppHandle, path: String, slot: Option<String>) -> Result<Se
         }
     }
     save_settings(app, s)
+}
+
+/// Saves an azan recorded in the Azan Trainer (WAV bytes; header "slot": fajr or all).
+#[tauri::command]
+fn save_recorded_azan(app: AppHandle, request: tauri::ipc::Request<'_>) -> Result<Settings, String> {
+    let tauri::ipc::InvokeBody::Raw(bytes) = request.body() else {
+        return Err("No recording was received".into());
+    };
+    let fajr = request.headers().get("slot").and_then(|v| v.to_str().ok()) == Some("fajr");
+    let name = if fajr { "recorded_azan_subuh.wav" } else { "recorded_azan.wav" }.to_string();
+    let path = settings::data_dir(&app).join(&name);
+    std::fs::write(&path, bytes).map_err(|e| e.to_string())?;
+    audio::validate(&path)?;
+    set_custom_audio(app, fajr, name)
+}
+
+/// Line timings of the built-in (teacher) azan, for the Azan Trainer.
+#[tauri::command]
+async fn teacher_timing() -> Vec<f64> {
+    tauri::async_runtime::spawn_blocking(|| timing::starts(None, audio::BUNDLED, timing::LINES))
+        .await
+        .unwrap_or_default()
 }
 
 #[tauri::command]
@@ -575,6 +602,8 @@ pub fn run() {
             test_azan,
             import_audio,
             azan_timing,
+            save_recorded_azan,
+            teacher_timing,
             reset_audio,
             toggle_mute_today,
             hide_window,
