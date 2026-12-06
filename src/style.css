@@ -292,3 +292,4 @@ input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--primary); 
 .eq span { width: 3px; background: var(--count); transform-origin: bottom; animation: eq .9s ease-in-out infinite; }
 .eq.still span { animation: none; transform: scaleY(.4); }
 @keyframes eq { 0%,100% { transform: scaleY(.4); } 50% { transform: scaleY(1); } }
+.hint.warn { color: var(--count); font-weight: 600; font-size: 12px; }

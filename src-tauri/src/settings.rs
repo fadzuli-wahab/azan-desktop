@@ -10,9 +10,12 @@ pub const PRAYERS: [&str; 6] = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "i
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Settings {
-    /// "singapore" (MUIS timetable) or "custom" (calculated from coordinates)
+    /// "auto" (follow the computer's time zone) or "manual" (city chosen by the user).
+    /// Older builds used "singapore" / "custom".
     pub location_mode: String,
     pub city: String,
+    /// ISO country code of the city
+    pub country: String,
     pub latitude: f64,
     pub longitude: f64,
     /// Calculation method key, see times::params_for
@@ -51,11 +54,12 @@ impl Default for Settings {
             azan.insert(p.to_string(), p != "sunrise");
         }
         Settings {
-            location_mode: "singapore".into(),
+            location_mode: "auto".into(),
             city: "Singapore".into(),
+            country: "SG".into(),
             latitude: 1.3521,
             longitude: 103.8198,
-            method: "Singapore".into(),
+            method: "MUIS".into(),
             madhab: "shafi".into(),
             offsets,
             azan_enabled: azan,
@@ -146,7 +150,8 @@ mod tests {
     fn partial_json_uses_defaults() {
         let s: Settings = serde_json::from_str(r#"{"volume":0.5}"#).unwrap();
         assert_eq!(s.volume, 0.5);
-        assert_eq!(s.location_mode, "singapore");
+        assert_eq!(s.location_mode, "auto");
+        assert_eq!(s.method, "MUIS");
         assert!(s.azan_on("fajr"));
         assert!(!s.azan_on("sunrise"));
     }

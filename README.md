@@ -2,7 +2,8 @@
 
 Free prayer-time app for **Windows and Mac**. It sits in the system tray / menu bar, counts down to the next prayer, and plays the azan on time.
 
-- Official **MUIS** timetable for Singapore, calculated times for anywhere else (12 methods, Shafi'i or Hanafi Asr)
+- Official **MUIS** timetable for Singapore, refreshed automatically each year
+- Anywhere else: detect location from the computer's time zone or pick from ~160 cities; method (JAKIM, KEMENAG, Umm al-Qura, MWL, ISNA, Diyanet and more) and Asar (Shafi'i or Hanafi) are set from the country and can be changed
 - Starts with your computer; at prayer time the window pops up on top, the azan plays and a notification shows
 - Tray countdown, Stop azan, Mute for today, volume, per-prayer on/off, ± minute adjustments, Hijri date ± days
 - Use your own azan MP3
@@ -27,7 +28,9 @@ The warnings appear because the app is not yet code-signed (that costs money; it
 
 ## Updating the MUIS timetable
 
-The bundled timetable comes from data.gov.sg. The **Update MUIS timetable and audio** workflow runs monthly and commits any new data; publish a new release afterwards so users get it. When the table runs out, the app falls back to calculated Singapore times.
+MUIS publishes a new timetable each year on data.gov.sg (collection 2312). The **Update MUIS timetable and audio** workflow checks on the 1st of every month and commits any new data to `src-tauri/resources/muis.csv`. The app downloads that file from this repo once a day, caches it, and uses it straight away, so **no new release is needed** for a new year. If a year's timetable is not out yet, the app shows estimated times (Singapore 20°/18° calculation, which matched MUIS within 1 minute on every day of 2024 to 2026) and says so on the main screen.
+
+You can also run the workflow by hand: Actions > Update MUIS timetable and audio > Run workflow.
 
 ## Releasing
 

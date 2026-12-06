@@ -24,13 +24,15 @@ import "@fontsource/lora/600.css";
 import "./style.css";
 import logoColor from "./assets/logo.png";
 import logoWhite from "./assets/logo-white.png";
+import { CITIES, cityFromTimeZone, madhabFor, methodFor } from "./cities";
 
 type Key = "fajr" | "sunrise" | "dhuhr" | "asr" | "maghrib" | "isha";
 const KEYS: Key[] = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"];
 
 interface Settings {
-  location_mode: "singapore" | "custom";
+  location_mode: string;
   city: string;
+  country: string;
   latitude: number;
   longitude: number;
   method: string;
@@ -50,7 +52,7 @@ interface Settings {
 }
 interface PrayerTime { key: Key; name: string; ts: number }
 interface Overview {
-  today: { date: string; source: string; prayers: PrayerTime[] };
+  today: { date: string; source: string; estimated: boolean; prayers: PrayerTime[] };
   next: PrayerTime | null;
   now: number;
   playing: boolean;
@@ -58,37 +60,37 @@ interface Overview {
   muis_until: string | null;
 }
 
-const CITIES: { name: string; lat: number; lng: number; method: string }[] = [
-  { name: "Kuala Lumpur", lat: 3.139, lng: 101.6869, method: "Singapore" },
-  { name: "Johor Bahru", lat: 1.4927, lng: 103.7414, method: "Singapore" },
-  { name: "Jakarta", lat: -6.2088, lng: 106.8456, method: "Singapore" },
-  { name: "Bandar Seri Begawan", lat: 4.9031, lng: 114.9398, method: "Singapore" },
-  { name: "Makkah", lat: 21.3891, lng: 39.8579, method: "Makkah" },
-  { name: "Madinah", lat: 24.5247, lng: 39.5692, method: "Makkah" },
-  { name: "Dubai", lat: 25.2048, lng: 55.2708, method: "Dubai" },
-  { name: "Doha", lat: 25.2854, lng: 51.531, method: "Qatar" },
-  { name: "Istanbul", lat: 41.0082, lng: 28.9784, method: "Turkey" },
-  { name: "Cairo", lat: 30.0444, lng: 31.2357, method: "Egypt" },
-  { name: "Karachi", lat: 24.8607, lng: 67.0011, method: "Karachi" },
-  { name: "London", lat: 51.5074, lng: -0.1278, method: "Moonsighting" },
-  { name: "New York", lat: 40.7128, lng: -74.006, method: "ISNA" },
-  { name: "Sydney", lat: -33.8688, lng: 151.2093, method: "MWL" },
+const METHODS: [string, string, string][] = [
+  ["MUIS", "MUIS (Singapore)", "MUIS"],
+  ["JAKIM", "JAKIM (Malaysia)", "JAKIM"],
+  ["KEMENAG", "KEMENAG (Indonesia)", "KEMENAG"],
+  ["Makkah", "Umm al-Qura (Makkah)", "Umm al-Qura"],
+  ["MWL", "Muslim World League", "MWL"],
+  ["ISNA", "ISNA (North America)", "ISNA"],
+  ["Egypt", "Egyptian General Authority", "Egyptian"],
+  ["Karachi", "University of Karachi", "Karachi"],
+  ["Turkey", "Diyanet (Turkey)", "Diyanet"],
+  ["Dubai", "Dubai", "Dubai"],
+  ["Qatar", "Qatar", "Qatar"],
+  ["Kuwait", "Kuwait", "Kuwait"],
+  ["Moonsighting", "Moonsighting Committee (UK)", "Moonsighting"],
+  ["Tehran", "Tehran", "Tehran"],
 ];
+const methodShort = (k: string) => METHODS.find((m) => m[0] === k)?.[2] ?? k;
+const placeLabel = () => `${settings.city || "Custom location"} · ${methodShort(settings.method)}`;
 
-const METHODS: [string, string][] = [
-  ["Singapore", "Singapore / Malaysia / Indonesia (20°, 18°)"],
-  ["MWL", "Muslim World League"],
-  ["ISNA", "ISNA (North America)"],
-  ["Moonsighting", "Moonsighting Committee"],
-  ["Egypt", "Egyptian General Authority"],
-  ["Makkah", "Umm al-Qura, Makkah"],
-  ["Karachi", "University of Karachi"],
-  ["Dubai", "Dubai"],
-  ["Kuwait", "Kuwait"],
-  ["Qatar", "Qatar"],
-  ["Turkey", "Diyanet (Turkey)"],
-  ["Tehran", "Tehran"],
-];
+/** In "detect automatically" mode, follow the computer's time zone. */
+async function autoDetect() {
+  if (settings.location_mode === "manual" || settings.location_mode === "custom") return;
+  const c = cityFromTimeZone();
+  if (!c || c[0] === settings.city) return;
+  settings = await invoke<Settings>("save_settings", {
+    settings: {
+      ...settings, location_mode: "auto", city: c[0], country: c[1], latitude: c[2], longitude: c[3],
+      method: methodFor(c[1]), madhab: madhabFor(c[1]),
+    },
+  });
+}
 
 const ICON = {
   pin: `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>`,
@@ -181,7 +183,7 @@ async function refresh() {
 
 function renderToday() {
   const next = overview.next;
-  const place = settings.location_mode === "singapore" ? "Singapore · MUIS" : settings.city || "Custom location";
+  const place = placeLabel();
   const muted = overview.muted_today;
   view.innerHTML = `
     <div class="top">
@@ -211,7 +213,7 @@ function renderToday() {
         })
         .join("")}
     </div>
-    <div class="hint">${overview.today.source}. Click a tile to turn its azan on or off.</div>
+    <div class="hint ${overview.today.estimated ? "warn" : ""}">${overview.today.source}.${overview.today.estimated ? "" : " Click a tile to turn its azan on or off."}</div>
     <div class="bar">
       <button id="mute" aria-label="${muted ? "Unmute azan for today" : "Mute azan for today"}">${muted ? ICON.muted + " Unmute" : ICON.sound + " Mute today"}</button>
       <button id="stop" class="primary" ${playing ? "" : "hidden"}>${ICON.stop} Stop azan</button>
@@ -249,47 +251,57 @@ function tickToday() {
 
 async function renderSettings() {
   const autostart = await isEnabled().catch(() => false);
-  const custom = settings.location_mode === "custom";
+  const auto = settings.location_mode !== "manual" && settings.location_mode !== "custom";
+  const known = CITIES.some((c) => c[0] === settings.city);
   const names = settings.names === "english"
     ? { fajr: "Fajr", sunrise: "Sunrise", dhuhr: "Dhuhr", asr: "Asr", maghrib: "Maghrib", isha: "Isha" }
     : { fajr: "Subuh", sunrise: "Syuruk", dhuhr: "Zohor", asr: "Asar", maghrib: "Maghrib", isha: "Isyak" };
 
   view.innerHTML = `
     <div class="head"><button id="back" class="icon" aria-label="Back">${ICON.back}</button><h1>Settings</h1></div>
+    <h2>Look</h2>
+    <div class="field glass">
+      <label>Design
+        <select id="theme">${THEMES.map(([k, l]) => `<option value="${k}" ${k === (settings.theme || "kaca") ? "selected" : ""}>${l}</option>`).join("")}</select>
+      </label>
+    </div>
+
     <h2>Location</h2>
     <div class="field glass">
-      <label>Times
+      <label>Location
         <select id="mode">
-          <option value="singapore" ${!custom ? "selected" : ""}>Singapore (MUIS official)</option>
-          <option value="custom" ${custom ? "selected" : ""}>Another city</option>
+          <option value="auto" ${auto ? "selected" : ""}>Detect automatically</option>
+          <option value="manual" ${!auto ? "selected" : ""}>Choose city</option>
         </select>
       </label>
-      ${!custom ? `<small>Official MUIS timetable${overview.muis_until ? ` included up to ${overview.muis_until}` : ""}. After that, times are calculated until an app update brings the new timetable.</small>` : ""}
-    </div>
-    ${custom ? `
-    <div class="field glass">
-      <label>City
+      ${auto ? `<small>Using ${settings.city}, from your computer's time zone.</small>` : `
+      <label style="margin-top:8px">City
         <select id="city">
-          <option value="">Choose…</option>
-          ${CITIES.map((c) => `<option ${c.name === settings.city ? "selected" : ""}>${c.name}</option>`).join("")}
-          <option value="__other" ${CITIES.some((c) => c.name === settings.city) ? "" : "selected"}>Other (enter coordinates)</option>
+          ${CITIES.map((c) => `<option value="${c[0]}" ${c[0] === settings.city ? "selected" : ""}>${c[0]}, ${c[1]}</option>`).join("")}
+          <option value="__other" ${known ? "" : "selected"}>Other (enter coordinates)</option>
         </select>
       </label>
+      ${known ? "" : `
       <label style="margin-top:8px">Latitude <input type="number" step="0.0001" id="lat" value="${settings.latitude}"></label>
       <label style="margin-top:8px">Longitude <input type="number" step="0.0001" id="lng" value="${settings.longitude}"></label>
-      <small>Tip: find coordinates by right-clicking a place in Google Maps.</small>
+      <small>Find coordinates by right-clicking a place in Google Maps.</small>`}`}
     </div>
     <div class="field glass">
       <label>Method
         <select id="method">${METHODS.map(([k, l]) => `<option value="${k}" ${k === settings.method ? "selected" : ""}>${l}</option>`).join("")}</select>
       </label>
-      <label style="margin-top:8px">Asr
+      <small>${settings.method === "MUIS"
+        ? `Official MUIS timetable${overview.muis_until ? `, loaded up to ${overview.muis_until}` : ""}. The app downloads each new year's timetable when it is published. Until then it shows estimated times.`
+        : "Set from your country. Change it to match your local mosque."}</small>
+    </div>
+    <div class="field glass">
+      <label>Asar (mazhab)
         <select id="madhab">
           <option value="shafi" ${settings.madhab !== "hanafi" ? "selected" : ""}>Standard (Shafi'i, Maliki, Hanbali)</option>
           <option value="hanafi" ${settings.madhab === "hanafi" ? "selected" : ""}>Hanafi</option>
         </select>
       </label>
-    </div>` : ""}
+    </div>
 
     <h2>Adjust times (minutes)</h2>
     <div class="field glass">
@@ -327,13 +339,6 @@ async function renderSettings() {
     <div class="field glass"><label>Bring window to front at prayer time <input type="checkbox" id="popup" ${settings.popup ? "checked" : ""}></label></div>
     <div class="field glass"><label>Show notifications <input type="checkbox" id="notif" ${settings.notifications ? "checked" : ""}></label></div>
 
-    <h2>Look</h2>
-    <div class="field glass">
-      <label>Design
-        <select id="theme">${THEMES.map(([k, l]) => `<option value="${k}" ${k === (settings.theme || "kaca") ? "selected" : ""}>${l}</option>`).join("")}</select>
-      </label>
-    </div>
-
     <h2>General</h2>
     <div class="field glass"><label>Start when computer starts <input type="checkbox" id="autostart" ${autostart ? "checked" : ""}></label></div>
     <div class="field glass">
@@ -355,19 +360,27 @@ async function renderSettings() {
     if (el) el.addEventListener(ev, () => fn(el));
   };
 
-  on("mode", "change", (el) => save({ location_mode: el.value }));
+  on("mode", "change", async (el) => {
+    if (el.value === "auto") {
+      settings = await invoke<Settings>("save_settings", { settings: { ...settings, location_mode: "auto", city: "" } });
+      await autoDetect();
+      await refresh();
+    } else {
+      save({ location_mode: "manual" });
+    }
+  });
   on("city", "change", (el) => {
-    const c = CITIES.find((x) => x.name === el.value);
-    if (c) save({ city: c.name, latitude: c.lat, longitude: c.lng, method: c.method });
-    else if (el.value === "__other") save({ city: "Custom location" });
+    const c = CITIES.find((x) => x[0] === el.value);
+    if (c) save({ city: c[0], country: c[1], latitude: c[2], longitude: c[3], method: methodFor(c[1]), madhab: madhabFor(c[1]) });
+    else save({ city: "Custom location", country: "" , method: settings.method === "MUIS" ? "MWL" : settings.method });
   });
   on("lat", "change", (el) => {
     const v = parseFloat(el.value);
-    if (v >= -90 && v <= 90) save({ latitude: v, city: "Custom location" });
+    if (v >= -90 && v <= 90) save({ latitude: v });
   });
   on("lng", "change", (el) => {
     const v = parseFloat(el.value);
-    if (v >= -180 && v <= 180) save({ longitude: v, city: "Custom location" });
+    if (v >= -180 && v <= 180) save({ longitude: v });
   });
   on("method", "change", (el) => save({ method: el.value }));
   on("madhab", "change", (el) => save({ madhab: el.value }));
@@ -440,6 +453,7 @@ async function renderAbout() {
       <p><b>Singapore prayer times:</b> Muslim Prayer Timetable by Majlis Ugama Islam Singapura (MUIS), from
         <a data-url="https://data.gov.sg/collections/2312/view">data.gov.sg</a>, used under the
         <a data-url="https://data.gov.sg/open-data-licence">Singapore Open Data Licence</a>.</p>
+      <p>To stay current, the app downloads the latest MUIS timetable from this app's GitHub page once a day. Nothing about you is sent.</p>
       <p><b>Other locations:</b> calculated with the <a data-url="https://github.com/insha/salah">salah</a> library (MIT), a Rust port of Adhan.</p>
       <p><b>Based on</b> <a data-url="https://github.com/apitlekays/Sajda">Sajda</a> by Hafiz Hanif (MIT licence).</p>
       <p>Made for <b>IslamicEvents.SG</b>.</p>
@@ -455,7 +469,7 @@ async function renderAbout() {
 
 function showAlert(name: string, ts: number) {
   const el = $("#alert");
-  const place = settings.location_mode === "singapore" ? "Singapore" : settings.city;
+  const place = settings.city;
   el.innerHTML = `
     <div class="card glass">
       <div style="display:flex;justify-content:space-between;align-items:center">
@@ -505,6 +519,7 @@ document.addEventListener("contextmenu", (e) => e.preventDefault());
 
 async function init() {
   settings = await invoke<Settings>("get_settings");
+  await autoDetect().catch(console.error);
   await refresh();
 
   await listen<[number, boolean]>("tick", async (e) => {
@@ -532,7 +547,10 @@ async function init() {
     applyTheme();
   });
   await listen("day-changed", () => refresh());
-  window.addEventListener("focus", () => refresh());
+  window.addEventListener("focus", async () => {
+    await autoDetect().catch(console.error);
+    await refresh();
+  });
 }
 
 init();

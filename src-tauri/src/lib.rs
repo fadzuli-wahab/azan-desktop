@@ -400,6 +400,29 @@ fn start_scheduler(app: AppHandle) {
     });
 }
 
+/// Keeps the MUIS timetable current. Checks a few seconds after start, then
+/// daily, or every 6 hours when the table runs out within 60 days.
+fn start_muis_refresh(app: AppHandle, cache: PathBuf) {
+    std::thread::spawn(move || {
+        std::thread::sleep(Duration::from_secs(10));
+        loop {
+            let before = muis::last_date();
+            match muis::refresh(&cache) {
+                Ok(n) => {
+                    println!("MUIS timetable refreshed: {n} days");
+                    if muis::last_date() != before {
+                        let _ = app.emit("day-changed", ());
+                    }
+                }
+                Err(e) => eprintln!("MUIS refresh failed: {e}"),
+            }
+            let soon = chrono::Local::now().date_naive() + chrono::Duration::days(60);
+            let short = muis::last_date().map(|d| d < soon).unwrap_or(true);
+            std::thread::sleep(Duration::from_secs(if short { 6 * 3600 } else { 24 * 3600 }));
+        }
+    });
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -423,6 +446,11 @@ pub fn run() {
                 s.first_run_done = true;
                 let _ = settings::save(&handle, &s);
             }
+
+            // MUIS timetable: cached download first, then refresh in the background.
+            let cache = settings::data_dir(&handle).join("muis-cache.csv");
+            muis::load_cache(&cache);
+            start_muis_refresh(handle.clone(), cache);
 
             app.manage(Audio::start());
             app.manage(AppState {

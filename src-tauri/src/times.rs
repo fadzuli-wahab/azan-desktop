@@ -18,11 +18,16 @@ pub struct PrayerTime {
 pub struct DaySchedule {
     pub date: String,
     pub source: String,
+    /// True when MUIS times are wanted but the official table lacks this date.
+    pub estimated: bool,
     pub prayers: Vec<PrayerTime>,
 }
 
 /// Minutes added to the 20°/18° calculation so it lines up with MUIS
-/// when the bundled table has run out (fajr..isha).
+/// when the official table has run out (fajr..isha). Checked against
+/// MUIS 2024-2026 (`cargo test print_muis_vs_calc -- --ignored`): the
+/// calculation is never more than 1 minute later than MUIS, and about half
+/// the days match exactly, so no adjustment is needed.
 const SG_FALLBACK_ADJ: [i64; 6] = [0, 0, 0, 0, 0, 0];
 
 pub fn sg_offset() -> FixedOffset {
@@ -42,6 +47,7 @@ pub fn params_for(method: &str, madhab: &str) -> Parameters {
         "Tehran" => Method::Tehran,
         "Turkey" => Method::Turkey,
         "Moonsighting" => Method::MoonsightingCommittee,
+        // MUIS, JAKIM and KEMENAG all use Fajr 20°, Isha 18°.
         _ => Method::Singapore,
     };
     let mut p = m.parameters();
@@ -91,9 +97,16 @@ fn calculated(date: NaiveDate, lat: f64, lng: f64, params: Parameters) -> [i64; 
     t
 }
 
+pub fn uses_muis(settings: &Settings) -> bool {
+    settings.method == "MUIS" || settings.location_mode == "singapore"
+}
+
+const SG_LAT: f64 = 1.3521;
+const SG_LNG: f64 = 103.8198;
+
 /// The date "today" means for these settings (Singapore date in MUIS mode).
 pub fn today(settings: &Settings) -> NaiveDate {
-    if settings.location_mode == "singapore" {
+    if uses_muis(settings) {
         Utc::now().with_timezone(&sg_offset()).date_naive()
     } else {
         chrono::Local::now().date_naive()
@@ -101,8 +114,9 @@ pub fn today(settings: &Settings) -> NaiveDate {
 }
 
 pub fn schedule_for(settings: &Settings, date: NaiveDate) -> DaySchedule {
-    let (raw, source): ([i64; 6], String) = if settings.location_mode == "singapore" {
-        match muis::get(date) {
+    let mut estimated = false;
+    let (raw, source): ([i64; 6], String) = if uses_muis(settings) {
+        let mut ts = match muis::get(date) {
             Some(mins) => {
                 let midnight = sg_offset()
                     .from_local_datetime(&date.and_hms_opt(0, 0, 0).unwrap())
@@ -112,16 +126,30 @@ pub fn schedule_for(settings: &Settings, date: NaiveDate) -> DaySchedule {
                 for i in 0..6 {
                     ts[i] = midnight + mins[i] as i64 * 60;
                 }
-                (ts, "MUIS timetable".into())
+                ts
             }
             None => {
-                let mut ts = calculated(date, 1.3521, 103.8198, params_for("Singapore", "shafi"));
+                estimated = true;
+                let mut ts = calculated(date, SG_LAT, SG_LNG, params_for("MUIS", "shafi"));
                 for i in 0..6 {
                     ts[i] += SG_FALLBACK_ADJ[i] * 60;
                 }
-                (ts, "Calculated (MUIS table not yet available)".into())
+                ts
             }
+        };
+        // MUIS publishes Shafi'i Asr only; Hanafi users get a calculated Asr.
+        if settings.madhab == "hanafi" {
+            let h = calculated(date, SG_LAT, SG_LNG, params_for("MUIS", "hanafi"));
+            ts[3] = h[3] + SG_FALLBACK_ADJ[3] * 60;
         }
+        let label = if estimated {
+            "Estimated times. Official MUIS timetable not yet loaded"
+        } else if settings.madhab == "hanafi" {
+            "MUIS timetable, Hanafi Asr calculated"
+        } else {
+            "MUIS official timetable"
+        };
+        (ts, label.into())
     } else {
         (
             calculated(
@@ -148,6 +176,7 @@ pub fn schedule_for(settings: &Settings, date: NaiveDate) -> DaySchedule {
     DaySchedule {
         date: date.format("%Y-%m-%d").to_string(),
         source,
+        estimated,
         prayers,
     }
 }
@@ -174,7 +203,7 @@ mod tests {
     #[test]
     fn calculated_order() {
         let mut s = Settings::default();
-        s.location_mode = "custom".into();
+        s.method = "MWL".into();
         s.latitude = 51.5;
         s.longitude = -0.12;
         s.method = "MWL".into();
@@ -187,7 +216,7 @@ mod tests {
     #[test]
     fn high_latitude_does_not_panic() {
         let mut s = Settings::default();
-        s.location_mode = "custom".into();
+        s.method = "MWL".into();
         s.latitude = 69.6;
         s.longitude = 18.9;
         s.method = "MWL".into();
@@ -198,7 +227,7 @@ mod tests {
     #[test]
     fn offsets_apply() {
         let mut s = Settings::default();
-        s.location_mode = "custom".into();
+        s.method = "MWL".into();
         let d = NaiveDate::from_ymd_opt(2026, 6, 1).unwrap();
         let a = schedule_for(&s, d).prayers[3].ts;
         s.offsets.insert("asr".into(), 2);
@@ -207,8 +236,46 @@ mod tests {
     }
 
     #[test]
+    fn hanafi_asr_later_in_singapore() {
+        let mut s = Settings::default();
+        let d = NaiveDate::from_ymd_opt(2030, 3, 1).unwrap();
+        let a = schedule_for(&s, d).prayers[3].ts;
+        s.madhab = "hanafi".into();
+        let b = schedule_for(&s, d).prayers[3].ts;
+        assert!(b - a > 30 * 60);
+    }
+
+    #[test]
     fn next_exists() {
         let s = Settings::default();
         assert!(next_prayer(&s, Utc::now().timestamp()).is_some());
+    }
+}
+
+#[cfg(test)]
+mod calibrate {
+    use super::*;
+    #[test]
+    #[ignore]
+    fn print_muis_vs_calc() {
+        let mut d = NaiveDate::from_ymd_opt(2024, 1, 1).unwrap();
+        let mut diffs: Vec<Vec<i64>> = vec![vec![]; 6];
+        while d <= NaiveDate::from_ymd_opt(2026, 12, 31).unwrap() {
+            if let Some(m) = muis::get(d) {
+                let midnight = sg_offset().from_local_datetime(&d.and_hms_opt(0, 0, 0).unwrap()).unwrap().timestamp();
+                let c = calculated(d, SG_LAT, SG_LNG, params_for("MUIS", "shafi"));
+                for i in 0..6 {
+                    diffs[i].push((midnight + m[i] as i64 * 60 - c[i]) / 60);
+                }
+            }
+            d = d + Duration::days(1);
+        }
+        for (i, v) in diffs.iter_mut().enumerate() {
+            v.sort();
+            let mean = v.iter().sum::<i64>() as f64 / v.len() as f64;
+            let mut hist = std::collections::BTreeMap::new();
+            for x in v.iter() { *hist.entry(*x).or_insert(0) += 1; }
+            println!("{i}: n={} mean={mean:.2} median={} hist={:?}", v.len(), v[v.len() / 2], hist);
+        }
     }
 }
