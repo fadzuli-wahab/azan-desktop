@@ -1,6 +1,6 @@
 [package]
 name = "azan-desktop"
-version = "0.1.3"
+version = "0.1.4"
 description = "Azan prayer times for Windows and Mac"
 authors = ["ISGN Ventures"]
 license = "MIT"
