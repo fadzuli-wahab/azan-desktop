@@ -5,6 +5,7 @@ mod audio;
 mod muis;
 mod settings;
 mod store;
+mod timing;
 mod times;
 
 use audio::Audio;
@@ -58,12 +59,20 @@ fn fmt_time(ts: i64, use_24h: bool) -> String {
     }
 }
 
-/// The user's imported azan, if any. None means the bundled azan.
-fn azan_path(app: &AppHandle, s: &Settings) -> Option<PathBuf> {
-    s.custom_audio
-        .as_ref()
-        .map(|name| settings::data_dir(app).join(name))
-        .filter(|p| p.exists())
+/// The user's imported azan for this prayer, if any. None means the bundled azan.
+/// Subuh uses its own recording when there is one, otherwise the general one.
+fn azan_path(app: &AppHandle, s: &Settings, key: &str) -> Option<PathBuf> {
+    let existing = |n: &Option<String>| {
+        n.as_ref()
+            .map(|name| settings::data_dir(app).join(name))
+            .filter(|p| p.exists())
+    };
+    if key == "fajr" {
+        if let Some(p) = existing(&s.custom_audio_fajr) {
+            return Some(p);
+        }
+    }
+    existing(&s.custom_audio)
 }
 
 /// Appends a line to azan.log in the app data folder, for troubleshooting.
@@ -159,17 +168,45 @@ fn dismiss_alert(app: AppHandle) {
 }
 
 #[tauri::command]
-async fn test_azan(app: AppHandle) -> Result<(), String> {
+async fn test_azan(app: AppHandle, slot: Option<String>) -> Result<(), String> {
     let s = current_settings(&app);
-    let res = app.state::<Audio>().play(azan_path(&app, &s), s.volume);
+    let key = slot.unwrap_or_else(|| "dhuhr".into());
+    let res = app.state::<Audio>().play(azan_path(&app, &s, &key), s.volume);
     if let Err(e) = &res {
         log_line(&app, &format!("test azan failed: {e}"));
     }
     res.map_err(|e| format!("The azan could not play: {e}"))
 }
 
+#[derive(Serialize)]
+struct Timing {
+    /// Start of each line in seconds
+    starts: Vec<f64>,
+    /// The recording includes "As-salatu khairum minan naum"
+    subuh: bool,
+}
+
+/// When each line of the azan for this prayer starts, for highlighting the words.
 #[tauri::command]
-fn import_audio(app: AppHandle, path: String) -> Result<Settings, String> {
+async fn azan_timing(app: AppHandle, key: String) -> Timing {
+    let s = current_settings(&app);
+    let path = azan_path(&app, &s, &key);
+    let subuh = key == "fajr"
+        && s.custom_audio_fajr.is_some()
+        && path.as_ref().and_then(|p| p.file_name()).map(|n| n.to_string_lossy().into_owned())
+            == s.custom_audio_fajr;
+    let lines = if subuh { timing::LINES_SUBUH } else { timing::LINES };
+    let starts = tauri::async_runtime::spawn_blocking(move || {
+        timing::starts(path.as_deref(), audio::BUNDLED, lines)
+    })
+    .await
+    .unwrap_or_default();
+    Timing { starts, subuh }
+}
+
+#[tauri::command]
+fn import_audio(app: AppHandle, path: String, slot: Option<String>) -> Result<Settings, String> {
+    let fajr = slot.as_deref() == Some("fajr");
     let src = PathBuf::from(&path);
     audio::validate(&src)?;
     let ext = src
@@ -177,18 +214,25 @@ fn import_audio(app: AppHandle, path: String) -> Result<Settings, String> {
         .and_then(|e| e.to_str())
         .unwrap_or("mp3")
         .to_lowercase();
-    let name = format!("custom_adhan.{ext}");
-    let dest = settings::data_dir(&app).join(&name);
-    std::fs::copy(&src, &dest).map_err(|e| e.to_string())?;
+    let name = format!("{}.{ext}", if fajr { "custom_adhan_subuh" } else { "custom_adhan" });
+    let dir = settings::data_dir(&app);
+    std::fs::copy(&src, dir.join(&name)).map_err(|e| e.to_string())?;
+    timing::clear();
     let mut s = current_settings(&app);
-    s.custom_audio = Some(name);
+    let target = if fajr { &mut s.custom_audio_fajr } else { &mut s.custom_audio };
+    if let Some(old) = target.replace(name.clone()) {
+        if old != name {
+            let _ = std::fs::remove_file(dir.join(old));
+        }
+    }
     save_settings(app, s)
 }
 
 #[tauri::command]
-fn reset_audio(app: AppHandle) -> Result<Settings, String> {
+fn reset_audio(app: AppHandle, slot: Option<String>) -> Result<Settings, String> {
     let mut s = current_settings(&app);
-    if let Some(name) = s.custom_audio.take() {
+    let target = if slot.as_deref() == Some("fajr") { &mut s.custom_audio_fajr } else { &mut s.custom_audio };
+    if let Some(name) = target.take() {
         let _ = std::fs::remove_file(settings::data_dir(&app).join(name));
     }
     save_settings(app, s)
@@ -359,7 +403,7 @@ fn fire(app: &AppHandle, s: &Settings, p: &times::PrayerTime) {
 
     if s.azan_on(&p.key) && !s.muted_today() {
         let app2 = app.clone();
-        let path = azan_path(app, s);
+        let path = azan_path(app, s, &p.key);
         let (vol, name) = (s.volume, p.name.clone());
         // Off the scheduler task: play() waits for the audio thread to confirm.
         std::thread::spawn(move || match app2.state::<Audio>().play(path, vol) {
@@ -428,7 +472,8 @@ fn start_scheduler(app: AppHandle) {
                 }
             }
 
-            let _ = app.emit("tick", (now, app.state::<Audio>().is_playing()));
+            let audio = app.state::<Audio>();
+            let _ = app.emit("tick", (now, audio.is_playing(), audio.elapsed()));
         }
     });
 }
@@ -489,6 +534,10 @@ pub fn run() {
             start_muis_refresh(handle.clone(), cache);
 
             app.manage(Audio::start());
+            // Work out the word timings for the bundled azan ahead of time.
+            std::thread::spawn(|| {
+                timing::starts(None, audio::BUNDLED, timing::LINES);
+            });
             app.manage(AppState {
                 settings: Mutex::new(s),
                 triggered: Mutex::new(HashSet::new()),
@@ -525,6 +574,7 @@ pub fn run() {
             dismiss_alert,
             test_azan,
             import_audio,
+            azan_timing,
             reset_audio,
             toggle_mute_today,
             hide_window,

@@ -10,8 +10,8 @@ use std::sync::mpsc::{channel, Receiver, RecvTimeoutError, Sender};
 use std::sync::{Arc, Mutex};
 
 /// The default azan is compiled into the app, so it can't go missing from the install folder.
-static BUNDLED: &[u8] = include_bytes!("../resources/adhan.mp3");
-use std::time::Duration;
+pub static BUNDLED: &[u8] = include_bytes!("../resources/adhan.mp3");
+use std::time::{Duration, Instant};
 
 type Reply = Sender<Result<(), String>>;
 
@@ -25,6 +25,8 @@ enum Cmd {
 pub struct Audio {
     tx: Mutex<Sender<Cmd>>,
     playing: Arc<AtomicBool>,
+    /// When the current azan started, for highlighting the words.
+    started: Mutex<Option<Instant>>,
 }
 
 impl Audio {
@@ -39,6 +41,7 @@ impl Audio {
         Audio {
             tx: Mutex::new(tx),
             playing,
+            started: Mutex::new(None),
         }
     }
 
@@ -53,10 +56,12 @@ impl Audio {
         self.playing.store(true, Ordering::SeqCst);
         let (tx, rx) = channel();
         self.send(Cmd::Play(path, volume, Some(tx)));
-        match rx.recv_timeout(Duration::from_secs(3)) {
+        let res = match rx.recv_timeout(Duration::from_secs(3)) {
             Ok(r) => r,
             Err(_) => Err("The sound device did not respond".into()),
-        }
+        };
+        *self.started.lock().unwrap() = res.is_ok().then(Instant::now);
+        res
     }
 
     pub fn stop(&self) {
@@ -69,6 +74,14 @@ impl Audio {
 
     pub fn is_playing(&self) -> bool {
         self.playing.load(Ordering::SeqCst)
+    }
+
+    /// Seconds since the current azan started, while it is playing.
+    pub fn elapsed(&self) -> Option<f64> {
+        if !self.is_playing() {
+            return None;
+        }
+        self.started.lock().unwrap().map(|t| t.elapsed().as_secs_f64())
     }
 }
 

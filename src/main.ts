@@ -1,3 +1,4 @@
+import { azanLines, type Line } from "./azan-text";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { getVersion } from "@tauri-apps/api/app";
@@ -41,6 +42,7 @@ interface Settings {
   azan_enabled: Record<Key, boolean>;
   volume: number;
   custom_audio: string | null;
+  custom_audio_fajr: string | null;
   popup: boolean;
   notifications: boolean;
   hijri_offset: number;
@@ -99,6 +101,7 @@ const ICON = {
   small: (on: boolean) => `<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/>${on ? '<path d="M15.5 8.5a5 5 0 0 1 0 7"/>' : '<path d="m23 9-6 6"/><path d="m17 9 6 6"/>'}</svg>`,
   gear: `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>`,
   back: `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`,
+  play: `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>`,
   stop: `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>`,
 };
 
@@ -343,13 +346,12 @@ async function renderSettings() {
       </div>
     </div>
     <div class="field glass">
-      <label>Azan sound <span>${settings.custom_audio ? "Your own MP3" : "Aaqib Azeez (default)"}</span></label>
-      <div class="row">
-        <button id="import">Choose MP3…</button>
-        ${settings.custom_audio ? `<button id="reset">Use default</button>` : ""}
-      </div>
+      <label>Azan sound</label>
       <p class="tagline">Your father may no longer be around, but keep his Azan alive.</p>
-      <p class="hint" style="text-align:left">Choose a recording of his azan, or any MP3, and it will play at every prayer time.</p>
+      <p class="hint" style="text-align:left">Sekiranya Abah masih ada, rakam suara azannya dan muat naik di sini.</p>
+      ${audioSlot("all", "Other prayers", settings.custom_audio ? "Your recording" : "Aaqib Azeez (default)", !!settings.custom_audio)}
+      ${audioSlot("fajr", "Subuh", settings.custom_audio_fajr ? "Your recording" : settings.custom_audio ? "Same as other prayers" : "Aaqib Azeez (default)", !!settings.custom_audio_fajr, "With “As-salatu khairum minan naum”. Optional.")}
+      <p class="hint" style="text-align:left">Only one recording? It plays for every prayer. While the azan plays, the pop-up shows the words and highlights each line.</p>
       <div id="audiomsg" class="msg"></div>
     </div>
     <div class="field glass"><label>Bring window to front at prayer time <input type="checkbox" id="popup" ${settings.popup ? "checked" : ""}></label></div>
@@ -409,32 +411,42 @@ async function renderSettings() {
   on("hijri", "change", (el) => save({ hijri_offset: parseInt(el.value, 10) }));
   on("volume", "input", (el) => ($("#volval").textContent = `${Math.round(el.value * 100)}%`));
   on("volume", "change", (el) => save({ volume: parseFloat(el.value) }));
-  on("test", "click", async () => {
+  const playTest = async (slot: string) => {
     try {
-      await invoke("test_azan");
+      await invoke("test_azan", { slot: slot === "all" ? null : slot });
       // Show the same pop-up as a real prayer time.
       playing = true;
       const n = overview?.next;
-      showAlert(n ? n.name : "Test", n ? n.ts : now);
+      const p = slot === "fajr" ? overview?.today.prayers.find((x) => x.key === "fajr") : n;
+      showAlert(p ? p.name : "Test", p ? p.ts : now, (p?.key as Key) ?? "dhuhr");
     } catch (e) {
       showAudioMsg(String(e), true);
     }
-  });
-  on("import", "click", async () => {
-    const file = await open({ multiple: false, filters: [{ name: "Audio", extensions: ["mp3", "m4a", "wav"] }] });
-    if (!file) return;
-    try {
-      settings = await invoke<Settings>("import_audio", { path: file });
-      await refresh();
-      showAudioMsg("Your azan is set. Press Play test to hear it.");
-    } catch (e) {
-      showAudioMsg(String(e), true);
-    }
-  });
-  on("reset", "click", async () => {
-    settings = await invoke<Settings>("reset_audio");
-    await refresh();
-  });
+  };
+  on("test", "click", () => playTest("all"));
+  view.querySelectorAll<HTMLButtonElement>("[data-play]").forEach((b) => (b.onclick = () => playTest(b.dataset.play!)));
+  view.querySelectorAll<HTMLButtonElement>("[data-import]").forEach(
+    (b) =>
+      (b.onclick = async () => {
+        const slot = b.dataset.import!;
+        const file = await open({ multiple: false, filters: [{ name: "Audio", extensions: ["mp3", "m4a", "wav"] }] });
+        if (!file) return;
+        try {
+          settings = await invoke<Settings>("import_audio", { path: file, slot: slot === "all" ? null : slot });
+          await refresh();
+          showAudioMsg(`Your ${slot === "fajr" ? "Subuh " : ""}azan is set. Press Play to hear it.`);
+        } catch (e) {
+          showAudioMsg(String(e), true);
+        }
+      }),
+  );
+  view.querySelectorAll<HTMLButtonElement>("[data-reset]").forEach(
+    (b) =>
+      (b.onclick = async () => {
+        settings = await invoke<Settings>("reset_audio", { slot: b.dataset.reset === "all" ? null : b.dataset.reset });
+        await refresh();
+      }),
+  );
   on("popup", "change", (el) => save({ popup: el.checked }));
   on("notif", "change", (el) => save({ notifications: el.checked }));
   on("autostart", "change", async (el) => {
@@ -450,6 +462,18 @@ async function renderSettings() {
   on("back", "click", () => go("today"));
   on("about", "click", () => go("about"));
   on("quit", "click", () => invoke("quit_app"));
+}
+
+function audioSlot(slot: string, title: string, status: string, custom: boolean, note = "") {
+  return `<div class="slot">
+      <div class="slot-head"><b>${title}</b><span>${status}</span></div>
+      ${note ? `<small>${note}</small>` : ""}
+      <div class="row">
+        <button data-import="${slot}">Choose MP3…</button>
+        <button data-play="${slot}" aria-label="Play ${title} azan">${ICON.play} Play</button>
+        ${custom ? `<button data-reset="${slot}">Use default</button>` : ""}
+      </div>
+    </div>`;
 }
 
 function showAudioMsg(text: string, error = false) {
@@ -491,7 +515,47 @@ async function renderAbout() {
 
 // ---------- Alert ----------
 
-function showAlert(name: string, ts: number) {
+// Words of the azan, highlighted as they are recited.
+let lyric: { lines: Line[]; starts: number[]; idx: number } | null = null;
+
+async function loadLyrics(key: Key) {
+  try {
+    const t = await invoke<{ starts: number[]; subuh: boolean }>("azan_timing", { key });
+    const lines = azanLines(t.subuh);
+    if (t.starts.length !== lines.length) return;
+    lyric = { lines, starts: t.starts, idx: -1 };
+    const box = document.getElementById("lyrics");
+    if (!box) return;
+    const malay = settings.names !== "english";
+    box.innerHTML = lines
+      .map((l, i) => `<div class="ly" data-i="${i}"><div class="ly-ar" lang="ar">${l.ar}</div><div class="ly-tr">${l.tr}</div><div class="ly-mean">${malay ? l.ms : l.en}</div></div>`)
+      .join("");
+    box.classList.remove("hidden");
+    document.getElementById("static-ar")?.classList.add("hidden");
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+function tickLyrics(elapsed: number | null) {
+  if (!lyric || elapsed === null) return;
+  let i = 0;
+  while (i + 1 < lyric.starts.length && lyric.starts[i + 1] <= elapsed + 0.15) i++;
+  if (i === lyric.idx) return;
+  lyric.idx = i;
+  const box = document.getElementById("lyrics");
+  if (!box) return;
+  box.querySelectorAll<HTMLElement>(".ly").forEach((el) => {
+    const n = Number(el.dataset.i);
+    el.classList.toggle("on", n === i);
+    el.classList.toggle("done", n < i);
+  });
+  const cur = box.querySelector<HTMLElement>(`.ly[data-i="${i}"]`);
+  if (cur) box.scrollTo({ top: cur.offsetTop - box.clientHeight / 2 + cur.clientHeight / 2, behavior: "smooth" });
+}
+
+function showAlert(name: string, ts: number, key: Key = "dhuhr") {
+  lyric = null;
   const el = $("#alert");
   const place = settings.city;
   el.innerHTML = `
@@ -502,9 +566,12 @@ function showAlert(name: string, ts: number) {
       </div>
       <div>
         <div class="title">It's time for ${name}</div>
-        <div class="arabic" lang="ar">حَيَّ عَلَى الصَّلَاة</div>
-        <div class="sub">Come to prayer${place ? ` · ${place}` : ""}</div>
+        <div id="static-ar">
+          <div class="arabic" lang="ar">حَيَّ عَلَى الصَّلَاة</div>
+          <div class="sub">Come to prayer${place ? ` · ${place}` : ""}</div>
+        </div>
       </div>
+      <div id="lyrics" class="lyrics hidden" aria-live="polite"></div>
       <div class="row">
         <button id="alert-stop" class="primary">${ICON.stop} ${playing ? "Stop azan" : "Close"}</button>
         <button id="alert-mute" aria-label="Mute azan for today">${ICON.muted} Mute today</button>
@@ -512,7 +579,9 @@ function showAlert(name: string, ts: number) {
       ${LOGO}
     </div>`;
   el.classList.remove("hidden");
+  if (playing) loadLyrics(key);
   const close = async () => {
+    lyric = null;
     await invoke("stop_azan");
     el.classList.add("hidden");
     await refresh();
@@ -548,8 +617,9 @@ async function init() {
   await autoDetect().catch(console.error);
   await refresh();
 
-  await listen<[number, boolean]>("tick", async (e) => {
-    const [t, isPlaying] = e.payload;
+  await listen<[number, boolean, number | null]>("tick", async (e) => {
+    const [t, isPlaying, elapsed] = e.payload;
+    tickLyrics(elapsed ?? null);
     now = t;
     const wasPlaying = playing;
     playing = isPlaying;
@@ -573,9 +643,9 @@ async function init() {
       }, 20000);
     }
   });
-  await listen<{ name: string; ts: number }>("prayer-alert", async (e) => {
+  await listen<{ key: Key; name: string; ts: number }>("prayer-alert", async (e) => {
     playing = true;
-    showAlert(e.payload.name, e.payload.ts);
+    showAlert(e.payload.name, e.payload.ts, e.payload.key);
   });
   await listen<Settings>("settings-changed", (e) => {
     settings = e.payload;

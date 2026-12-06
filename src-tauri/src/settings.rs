@@ -30,6 +30,8 @@ pub struct Settings {
     pub volume: f32,
     /// File name of the imported MP3 inside the app data folder
     pub custom_audio: Option<String>,
+    /// Optional separate recording for Subuh (with "As-salatu khairum minan naum")
+    pub custom_audio_fajr: Option<String>,
     /// Bring the window to the front at prayer time
     pub popup: bool,
     pub notifications: bool,
@@ -65,6 +67,7 @@ impl Default for Settings {
             azan_enabled: azan,
             volume: 0.8,
             custom_audio: None,
+            custom_audio_fajr: None,
             popup: true,
             notifications: true,
             hijri_offset: 0,
