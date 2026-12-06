@@ -1,0 +1,66 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: --target universal-apple-darwin
+          - platform: windows-latest
+            args: ""
+    runs-on: ${{ matrix.platform }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - name: Check bundled data
+        shell: bash
+        run: |
+          rows=$(wc -l < src-tauri/resources/muis.csv)
+          size=$(wc -c < src-tauri/resources/adhan.mp3)
+          echo "MUIS rows: $rows, audio bytes: $size"
+          if [ "$rows" -lt 300 ] || [ "$size" -lt 500000 ]; then
+            echo "Data missing, downloading"
+            node scripts/fetch-assets.mjs
+          fi
+
+      - run: npm ci
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: "Azan v__VERSION__"
+          releaseBody: |
+            **Windows:** download `Azan_..._x64-setup.exe`. Windows may say "Windows protected your PC": click **More info**, then **Run anyway**.
+
+            **Mac (Apple Silicon and Intel):** download `Azan_..._universal.dmg`, open it and drag Azan to Applications. The first time, macOS will block it: open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
+
+            The app is free and not yet code-signed, which is why these warnings appear. See the README for full steps.
+          releaseDraft: false
+          prerelease: true
+          args: ${{ matrix.args }}
