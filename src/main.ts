@@ -348,8 +348,6 @@ async function renderSettings() {
     </div>
     <div class="field glass">
       <label>Azan sound</label>
-      <p class="tagline">Your father may no longer be around, but keep his Azan alive.</p>
-      <p class="hint" style="text-align:left">Sekiranya Abah masih ada, rakam suara azannya dan muat naik di sini.</p>
       ${audioSlot("all", "Other prayers", settings.custom_audio ? "Your recording" : "Aaqib Azeez (default)", !!settings.custom_audio)}
       ${audioSlot("fajr", "Subuh", settings.custom_audio_fajr ? "Your recording" : settings.custom_audio ? "Same as other prayers" : "Aaqib Azeez (default)", !!settings.custom_audio_fajr, "With “As-salatu khairum minan naum”. Optional.")}
       <button id="open-trainer" class="wide">🎙 Learn and record the azan (Azan Trainer)</button>
