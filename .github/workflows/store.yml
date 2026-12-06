@@ -34,9 +34,8 @@ jobs:
           MSIX_DISPLAY: ${{ vars.MSIX_DISPLAY || 'Azan' }}
         run: |
           $ver = (Get-Content src-tauri/tauri.conf.json | ConvertFrom-Json).version + ".0"
-          New-Item -ItemType Directory -Force pkg/resources | Out-Null
+          New-Item -ItemType Directory -Force pkg | Out-Null
           Copy-Item src-tauri/target/release/azan-desktop.exe pkg/Azan.exe
-          Copy-Item src-tauri/resources/adhan.mp3 pkg/resources/
           python -m pip install --quiet pillow
           python store/make-assets.py src-tauri/icons/icon.png pkg/Assets
           (Get-Content store/AppxManifest.xml -Raw).

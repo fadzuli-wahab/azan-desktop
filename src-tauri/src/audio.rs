@@ -3,15 +3,21 @@
 //! device (headphones, monitor speakers) is picked up.
 use rodio::{Decoder, OutputStream, Sink};
 use std::fs::File;
-use std::io::BufReader;
+use std::io::{BufReader, Cursor};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{channel, Receiver, RecvTimeoutError, Sender};
 use std::sync::{Arc, Mutex};
+
+/// The default azan is compiled into the app, so it can't go missing from the install folder.
+static BUNDLED: &[u8] = include_bytes!("../resources/adhan.mp3");
 use std::time::Duration;
 
+type Reply = Sender<Result<(), String>>;
+
 enum Cmd {
-    Play(PathBuf, f32),
+    /// None = the bundled azan.
+    Play(Option<PathBuf>, f32, Option<Reply>),
     Stop,
     Volume(f32),
 }
@@ -42,9 +48,15 @@ impl Audio {
         }
     }
 
-    pub fn play(&self, path: PathBuf, volume: f32) {
+    /// Starts the azan and returns whether it actually started (waits up to 3 s).
+    pub fn play(&self, path: Option<PathBuf>, volume: f32) -> Result<(), String> {
         self.playing.store(true, Ordering::SeqCst);
-        self.send(Cmd::Play(path, volume));
+        let (tx, rx) = channel();
+        self.send(Cmd::Play(path, volume, Some(tx)));
+        match rx.recv_timeout(Duration::from_secs(3)) {
+            Ok(r) => r,
+            Err(_) => Err("The sound device did not respond".into()),
+        }
     }
 
     pub fn stop(&self) {
@@ -64,11 +76,22 @@ fn audio_loop(rx: Receiver<Cmd>, playing: Arc<AtomicBool>) {
     let mut current: Option<(OutputStream, Sink)> = None;
     loop {
         match rx.recv_timeout(Duration::from_millis(300)) {
-            Ok(Cmd::Play(path, vol)) => {
+            Ok(Cmd::Play(path, vol, reply)) => {
                 current = None;
-                match open(&path, vol) {
-                    Ok(pair) => current = Some(pair),
-                    Err(e) => eprintln!("audio: {e}"),
+                // A custom file that fails falls back to the bundled azan.
+                let res = match &path {
+                    Some(p) => open(Some(p), vol).or_else(|e| {
+                        eprintln!("audio: {e}; using bundled azan");
+                        open(None, vol)
+                    }),
+                    None => open(None, vol),
+                };
+                let res = res.map(|pair| current = Some(pair));
+                if let Err(e) = &res {
+                    eprintln!("audio: {e}");
+                }
+                if let Some(r) = reply {
+                    let _ = r.send(res);
                 }
             }
             Ok(Cmd::Stop) => current = None,
@@ -87,13 +110,18 @@ fn audio_loop(rx: Receiver<Cmd>, playing: Arc<AtomicBool>) {
     }
 }
 
-fn open(path: &PathBuf, vol: f32) -> Result<(OutputStream, Sink), String> {
-    let (stream, handle) = OutputStream::try_default().map_err(|e| e.to_string())?;
-    let sink = Sink::try_new(&handle).map_err(|e| e.to_string())?;
-    let file = File::open(path).map_err(|e| format!("{}: {e}", path.display()))?;
-    let source = Decoder::new(BufReader::new(file)).map_err(|e| e.to_string())?;
+fn open(path: Option<&PathBuf>, vol: f32) -> Result<(OutputStream, Sink), String> {
+    let (stream, handle) =
+        OutputStream::try_default().map_err(|e| format!("No sound output device: {e}"))?;
+    let sink = Sink::try_new(&handle).map_err(|e| format!("Sound output error: {e}"))?;
+    match path {
+        Some(p) => {
+            let file = File::open(p).map_err(|e| format!("{}: {e}", p.display()))?;
+            sink.append(Decoder::new(BufReader::new(file)).map_err(|e| e.to_string())?);
+        }
+        None => sink.append(Decoder::new(Cursor::new(BUNDLED)).map_err(|e| e.to_string())?),
+    }
     sink.set_volume(vol.clamp(0.0, 1.0));
-    sink.append(source);
     sink.play();
     Ok((stream, sink))
 }
@@ -104,4 +132,14 @@ pub fn validate(path: &PathBuf) -> Result<(), String> {
     Decoder::new(BufReader::new(file))
         .map(|_| ())
         .map_err(|_| "This file could not be read as audio. Please choose an MP3 file.".to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn bundled_azan_decodes() {
+        let d = rodio::Decoder::new(std::io::Cursor::new(super::BUNDLED)).unwrap();
+        let n = d.take(44100 * 2).count();
+        assert!(n > 40000, "decoded {n} samples");
+    }
 }

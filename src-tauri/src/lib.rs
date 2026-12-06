@@ -58,16 +58,21 @@ fn fmt_time(ts: i64, use_24h: bool) -> String {
     }
 }
 
+/// The user's imported azan, if any. None means the bundled azan.
 fn azan_path(app: &AppHandle, s: &Settings) -> Option<PathBuf> {
-    if let Some(name) = &s.custom_audio {
-        let p = settings::data_dir(app).join(name);
-        if p.exists() {
-            return Some(p);
-        }
+    s.custom_audio
+        .as_ref()
+        .map(|name| settings::data_dir(app).join(name))
+        .filter(|p| p.exists())
+}
+
+/// Appends a line to azan.log in the app data folder, for troubleshooting.
+fn log_line(app: &AppHandle, msg: &str) {
+    use std::io::Write;
+    let path = settings::data_dir(app).join("azan.log");
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(path) {
+        let _ = writeln!(f, "{} {msg}", chrono::Local::now().format("%Y-%m-%d %H:%M:%S"));
     }
-    app.path()
-        .resolve("resources/adhan.mp3", tauri::path::BaseDirectory::Resource)
-        .ok()
 }
 
 // ---------- window helpers ----------
@@ -154,11 +159,13 @@ fn dismiss_alert(app: AppHandle) {
 }
 
 #[tauri::command]
-fn test_azan(app: AppHandle) -> Result<(), String> {
+async fn test_azan(app: AppHandle) -> Result<(), String> {
     let s = current_settings(&app);
-    let path = azan_path(&app, &s).ok_or("Azan audio file not found")?;
-    app.state::<Audio>().play(path, s.volume);
-    Ok(())
+    let res = app.state::<Audio>().play(azan_path(&app, &s), s.volume);
+    if let Err(e) = &res {
+        log_line(&app, &format!("test azan failed: {e}"));
+    }
+    res.map_err(|e| format!("The azan could not play: {e}"))
 }
 
 #[tauri::command]
@@ -351,9 +358,14 @@ fn fire(app: &AppHandle, s: &Settings, p: &times::PrayerTime) {
     }
 
     if s.azan_on(&p.key) && !s.muted_today() {
-        if let Some(path) = azan_path(app, s) {
-            app.state::<Audio>().play(path, s.volume);
-        }
+        let app2 = app.clone();
+        let path = azan_path(app, s);
+        let (vol, name) = (s.volume, p.name.clone());
+        // Off the scheduler task: play() waits for the audio thread to confirm.
+        std::thread::spawn(move || match app2.state::<Audio>().play(path, vol) {
+            Ok(()) => log_line(&app2, &format!("{name}: azan started")),
+            Err(e) => log_line(&app2, &format!("{name}: azan failed: {e}")),
+        });
     }
 
     if s.popup {
