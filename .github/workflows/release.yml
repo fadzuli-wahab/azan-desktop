@@ -4,6 +4,11 @@ on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      draft:
+        description: "Keep the release as a hidden draft (untick to make it public)"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -61,6 +66,6 @@ jobs:
             **Mac (Apple Silicon and Intel):** download `Azan_..._universal.dmg`, open it and drag Azan to Applications. The first time, macOS will block it: open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
 
             The app is free and not yet code-signed, which is why these warnings appear. See the README for full steps.
-          releaseDraft: true
+          releaseDraft: ${{ github.event_name == 'workflow_dispatch' && inputs.draft }}
           prerelease: true
           args: ${{ matrix.args }}
