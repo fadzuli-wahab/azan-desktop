@@ -61,6 +61,6 @@ jobs:
             **Mac (Apple Silicon and Intel):** download `Azan_..._universal.dmg`, open it and drag Azan to Applications. The first time, macOS will block it: open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
 
             The app is free and not yet code-signed, which is why these warnings appear. See the README for full steps.
-          releaseDraft: false
+          releaseDraft: true
           prerelease: true
           args: ${{ matrix.args }}

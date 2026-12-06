@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { getVersion } from "@tauri-apps/api/app";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import { enable, disable, isEnabled } from "@tauri-apps/plugin-autostart";
 import { open } from "@tauri-apps/plugin-dialog";
 import { openUrl } from "@tauri-apps/plugin-opener";
@@ -137,12 +138,23 @@ function fmtTime(ts: number): string {
   });
 }
 
-function fmtCountdown(secs: number): string {
+/** Current time, large, with smaller seconds and AM/PM. */
+function fmtClock(ts: number): string {
+  const d = new Date(ts * 1000);
+  const h = d.getHours();
+  const mm = String(d.getMinutes()).padStart(2, "0");
+  const ss = String(d.getSeconds()).padStart(2, "0");
+  if (settings.use_24h) return `${String(h).padStart(2, "0")}:${mm}<span class="sec">:${ss}</span>`;
+  return `${h % 12 || 12}:${mm}<span class="sec">:${ss} ${h < 12 ? "AM" : "PM"}</span>`;
+}
+
+/** "1h 12m 59s" style countdown. */
+function fmtLeft(secs: number): string {
   secs = Math.max(0, secs);
   const h = Math.floor(secs / 3600);
   const m = Math.floor((secs % 3600) / 60);
   const s = secs % 60;
-  return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  return h > 0 ? `${h}h ${m}m ${s}s` : m > 0 ? `${m}m ${s}s` : `${s}s`;
 }
 
 function hijri(): string {
@@ -192,9 +204,11 @@ function renderToday() {
     </div>
     <section class="hero glass">
       <div class="eyebrow">Next prayer</div>
-      <div class="name">${next ? `${next.name}<span class="ar" lang="ar">${ARABIC[next.key]}</span>` : "–"}</div>
-      <div class="count" id="count">${next ? fmtCountdown(next.ts - now) : "--:--"}</div>
-      <div class="at">${next ? `at ${fmtTime(next.ts)}` : ""}</div>
+      <div class="name">${next ? `${next.name} @ ${fmtTime(next.ts)}<span class="ar" lang="ar">${ARABIC[next.key]}</span>` : "–"}</div>
+      <div class="at">(${settings.city || "Custom location"})</div>
+      <div class="eyebrow" style="margin-top:14px">Time now</div>
+      <div class="count" id="clock">${fmtClock(now)}</div>
+      <div class="left" id="count">${next ? `${next.name} in ${fmtLeft(next.ts - now)}` : ""}</div>
     </section>
     <div class="tiles">
       ${overview.today.prayers
@@ -242,7 +256,9 @@ function renderToday() {
 
 function tickToday() {
   const c = document.getElementById("count");
-  if (c && overview?.next) c.textContent = fmtCountdown(overview.next.ts - now);
+  if (c && overview?.next) c.textContent = `${overview.next.name} in ${fmtLeft(overview.next.ts - now)}`;
+  const k = document.getElementById("clock");
+  if (k) k.innerHTML = fmtClock(now);
   const stop = document.getElementById("stop") as HTMLButtonElement | null;
   if (stop) stop.hidden = !playing;
 }
@@ -516,6 +532,8 @@ function go(next: string) {
 }
 
 document.addEventListener("contextmenu", (e) => e.preventDefault());
+$("#tb-min").onclick = () => getCurrentWindow().minimize();
+$("#tb-close").onclick = () => invoke("hide_window");
 
 async function init() {
   settings = await invoke<Settings>("get_settings");

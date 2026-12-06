@@ -7,6 +7,11 @@
   </head>
   <body>
     <div class="decor" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+    <header class="titlebar" data-tauri-drag-region>
+      <span class="tb-title" data-tauri-drag-region>Azan</span>
+      <button class="tb-btn" id="tb-min" aria-label="Minimise"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 6h8" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <button class="tb-btn tb-close" id="tb-close" aria-label="Close to tray"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.4"/></svg></button>
+    </header>
     <main id="view"></main>
     <div id="alert" class="alert hidden" role="dialog" aria-live="assertive"></div>
     <script type="module" src="/src/main.ts"></script>

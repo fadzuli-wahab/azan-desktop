@@ -179,7 +179,12 @@ body {
   background: repeating-linear-gradient(90deg, #a2432a 0 14px, #c9963a 14px 18px, #6e2a1a 18px 32px, #c9963a 32px 36px);
 }
 
-main { position: relative; z-index: 1; height: 100%; overflow-y: auto; padding: 22px 22px 16px; display: flex; flex-direction: column; gap: 16px; }
+.titlebar { position: relative; z-index: 2; height: 34px; display: flex; align-items: center; padding: 0 4px 0 14px; gap: 2px; }
+.tb-title { flex: 1; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.tb-btn { min-height: 0; height: 28px; width: 34px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--muted); }
+.tb-btn:hover { background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--text); }
+.tb-close:hover { background: #e81123; color: #fff; }
+main { position: relative; z-index: 1; height: calc(100% - 34px); overflow-y: auto; padding: 6px 22px 16px; display: flex; flex-direction: column; gap: 16px; }
 
 .glass {
   background: var(--panel);
@@ -200,7 +205,10 @@ main { position: relative; z-index: 1; height: 100%; overflow-y: auto; padding: 
 .hero .name { font-family: var(--font-display); font-size: 32px; font-weight: var(--name-weight); line-height: 1.05; margin-top: 4px; display: flex; gap: 12px; align-items: baseline; }
 [data-theme="kampung"] .hero .name { justify-content: center; }
 .hero .count { font-family: var(--font-display); font-size: var(--count-size); font-weight: var(--count-weight); font-variant-numeric: lining-nums tabular-nums; color: var(--count); line-height: 1; margin-top: 6px; }
-.hero .at { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.hero .at { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.hero .name { font-size: 26px; }
+.hero .sec { font-size: 0.42em; font-weight: 600; margin-left: 2px; letter-spacing: 0; }
+.hero .left { font-size: 15px; font-weight: 600; color: var(--count); margin-top: 8px; font-variant-numeric: lining-nums tabular-nums; }
 .ar { display: none; font-family: "Amiri", serif; color: var(--ar); font-weight: 400; }
 [data-theme="zellige"] .ar { display: inline; }
 .hero .ar { font-size: 26px; }
