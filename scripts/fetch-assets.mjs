@@ -25,14 +25,29 @@ async function getJson(url) {
 
 // MUIS publishes 12-hour times without AM/PM.
 function to24(prayer, t) {
-  let [h, m] = t.trim().split(":").map(Number);
-  if (Number.isNaN(h) || Number.isNaN(m)) throw new Error(`Bad time ${t}`);
+  // Seen in the data: "5:44", "5 44", "5.44"
+  const parts = String(t).trim().split(/[^0-9]+/).filter(Boolean).map(Number);
+  if (parts.length < 2) throw new Error(`Bad time ${t}`);
+  let [h, m] = parts;
+  if (h > 23 || m > 59) throw new Error(`Bad time ${t}`);
   if (prayer === "zohor") {
     if (h < 11) h += 12;
   } else if (["asar", "maghrib", "isyak"].includes(prayer)) {
     if (h < 12) h += 12;
   }
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+}
+
+// Accepts 2026-01-01, 1/1/2026, 01-01-2026, 1 Jan 2026
+function normDate(v) {
+  const s = String(v).trim();
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+  m = s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
+  if (m) return `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+  const d = new Date(s + " UTC");
+  if (!Number.isNaN(d.getTime())) return d.toISOString().slice(0, 10);
+  return null;
 }
 
 async function fetchMuis() {
@@ -49,7 +64,12 @@ async function fetchMuis() {
     for (const r of data.result.records) {
       const k = Object.fromEntries(Object.entries(r).map(([a, b]) => [a.toLowerCase(), b]));
       if (!k.date || !k.subuh) continue;
-      const date = String(k.date).slice(0, 10);
+      const date = normDate(k.date);
+      if (!date) {
+        console.warn(`Skipping row with date ${k.date}`);
+        continue;
+      }
+      try {
       rows.set(
         date,
         [
@@ -62,8 +82,12 @@ async function fetchMuis() {
           to24("isyak", k.isyak),
         ].join(","),
       );
+      } catch (e) {
+        console.warn(`Skipping ${date}: ${e.message}`);
+      }
     }
-    console.log(`Dataset ${id}: ${data.result.records.length} rows`);
+    const ds = data.result.records.map((r) => normDate(r.Date ?? r.date)).filter(Boolean).sort();
+    console.log(`Dataset ${id}: ${data.result.records.length} rows, ${ds[0]} to ${ds.at(-1)}, fields ${data.result.fields?.map((f) => f.id).join("|")}`);
   }
   const sorted = [...rows.keys()].sort();
   if (sorted.length < 300) throw new Error(`Only ${sorted.length} MUIS rows, refusing to write`);
