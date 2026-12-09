@@ -653,8 +653,17 @@ pub fn run() {
             set_autostart,
             quit_app
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running Azan");
+        .build(tauri::generate_context!())
+        .expect("error while building the app")
+        .run(|app, event| {
+            // macOS: clicking the app in the Dock, Launchpad or Finder while it runs
+            // in the menu bar (e.g. after starting at login) should show the window.
+            #[cfg(target_os = "macos")]
+            if let tauri::RunEvent::Reopen { .. } = event {
+                show_main(app);
+            }
+            let _ = (app, event);
+        });
 }
 
 #[cfg(test)]
