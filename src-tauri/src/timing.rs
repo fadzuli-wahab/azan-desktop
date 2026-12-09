@@ -23,6 +23,42 @@ pub fn clear() {
     *CACHE.lock().unwrap() = None;
 }
 
+/// Result of analysing a recording right after it is chosen.
+#[derive(serde::Serialize, Clone)]
+pub struct Analysis {
+    pub lines: usize,
+    /// The lines were matched to the azan's pattern with confidence
+    pub confident: bool,
+    pub duration: f64,
+}
+
+/// Analyses a recording and reports how well its lines were found.
+pub fn analyse(path: &Path, lines: usize) -> Analysis {
+    let env = File::open(path)
+        .ok()
+        .and_then(|f| Decoder::new(BufReader::new(f)).ok())
+        .map(envelope)
+        .unwrap_or_default();
+    let duration = env.len() as f64 * WIN;
+    let found = detect(&env, lines);
+    let confident = found.as_ref().is_some_and(|st| {
+        // Paired lines should be of similar length.
+        let mut d: Vec<f64> = st.windows(2).map(|w| w[1] - w[0]).collect();
+        d.push(duration - st[st.len() - 1]);
+        let pairs = (0..lines.saturating_sub(2)).step_by(2);
+        let err: f64 = pairs.clone().map(|i| (d[i + 1] / d[i]).ln().abs()).sum::<f64>()
+            / pairs.count().max(1) as f64;
+        err < 0.35 && duration > 30.0
+    });
+    let v = found.unwrap_or_else(|| fit(segments(&env), lines, duration));
+    CACHE
+        .lock()
+        .unwrap()
+        .get_or_insert_with(HashMap::new)
+        .insert((Some(path.to_path_buf()), lines), v);
+    Analysis { lines, confident, duration }
+}
+
 /// Start time in seconds of each line. `path` None = the bundled azan.
 pub fn starts(path: Option<&Path>, bundled: &'static [u8], lines: usize) -> Vec<f64> {
     let key = (path.map(Path::to_path_buf), lines);

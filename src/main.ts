@@ -438,7 +438,7 @@ async function renderSettings() {
         try {
           settings = await invoke<Settings>("import_audio", { path: file, slot: slot === "all" ? null : slot });
           await refresh();
-          showAudioMsg(`Your ${slot === "fajr" ? "Subuh " : ""}azan is set. Press Play to hear it.`);
+          await analyseAndReport(slot);
         } catch (e) {
           showAudioMsg(String(e), true);
         }
@@ -466,6 +466,24 @@ async function renderSettings() {
   on("back", "click", () => go("today"));
   on("about", "click", () => go("about"));
   on("quit", "click", () => invoke("quit_app"));
+}
+
+/** Finds the lines in a new recording and says whether the words will follow it. */
+async function analyseAndReport(slot: string) {
+  const what = slot === "fajr" ? "Subuh azan" : "azan";
+  showAudioMsg(`Your ${what} is set. Analysing it so the words follow along…`);
+  try {
+    const a = await invoke<{ lines: number; confident: boolean; duration: number }>("analyse_azan", { slot });
+    const len = `${Math.floor(a.duration / 60)}:${String(Math.round(a.duration % 60)).padStart(2, "0")}`;
+    showAudioMsg(
+      a.confident
+        ? `✓ Found all ${a.lines} lines in your ${what} (${len}). Press Play to see the words follow it.`
+        : `Your ${what} (${len}) is set, but the lines couldn't be matched reliably. Press “Sync the words” and tap once as each line begins.`,
+      !a.confident,
+    );
+  } catch (e) {
+    showAudioMsg(String(e), true);
+  }
 }
 
 function synced(slot: string) {

@@ -197,6 +197,19 @@ fn slot_file(s: &Settings, slot: &str) -> Option<String> {
     }
 }
 
+/// Finds the lines in the recording in a slot straight after it is chosen,
+/// so the user sees whether the words will follow it.
+#[tauri::command]
+async fn analyse_azan(app: AppHandle, slot: String) -> Result<timing::Analysis, String> {
+    let s = current_settings(&app);
+    let name = slot_file(&s, &slot).ok_or("No recording chosen")?;
+    let path = settings::data_dir(&app).join(name);
+    let lines = if slot == "fajr" { timing::LINES_SUBUH } else { timing::LINES };
+    tauri::async_runtime::spawn_blocking(move || timing::analyse(&path, lines))
+        .await
+        .map_err(|e| e.to_string())
+}
+
 /// Saves line start times tapped by the user for the recording in a slot.
 #[tauri::command]
 fn save_line_timing(app: AppHandle, slot: String, starts: Vec<f64>) -> Result<Settings, String> {
@@ -643,6 +656,7 @@ pub fn run() {
             import_audio,
             azan_timing,
             save_line_timing,
+            analyse_azan,
             clear_line_timing,
             save_recorded_azan,
             teacher_timing,
