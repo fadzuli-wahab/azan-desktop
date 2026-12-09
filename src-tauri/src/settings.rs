@@ -32,6 +32,8 @@ pub struct Settings {
     pub custom_audio: Option<String>,
     /// Optional separate recording for Subuh (with "As-salatu khairum minan naum")
     pub custom_audio_fajr: Option<String>,
+    /// Line start times the user tapped in "Sync words", by recording file name
+    pub line_timings: BTreeMap<String, Vec<f64>>,
     /// Bring the window to the front at prayer time
     pub popup: bool,
     pub notifications: bool,
@@ -68,6 +70,7 @@ impl Default for Settings {
             volume: 0.8,
             custom_audio: None,
             custom_audio_fajr: None,
+            line_timings: BTreeMap::new(),
             popup: true,
             notifications: true,
             hijri_offset: 0,

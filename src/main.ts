@@ -1,5 +1,6 @@
 import { azanLines, type Line } from "./azan-text";
 import { renderTrainer } from "./trainer";
+import { renderSync } from "./sync";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { getVersion } from "@tauri-apps/api/app";
@@ -44,6 +45,7 @@ interface Settings {
   volume: number;
   custom_audio: string | null;
   custom_audio_fajr: string | null;
+  line_timings: Record<string, number[]>;
   popup: boolean;
   notifications: boolean;
   hijri_offset: number;
@@ -425,6 +427,7 @@ async function renderSettings() {
   };
   on("test", "click", () => playTest("all"));
   on("open-trainer", "click", () => go("trainer"));
+  view.querySelectorAll<HTMLButtonElement>("[data-sync]").forEach((b) => (b.onclick = () => go("sync-" + b.dataset.sync)));
   view.querySelectorAll<HTMLButtonElement>("[data-play]").forEach((b) => (b.onclick = () => playTest(b.dataset.play!)));
   view.querySelectorAll<HTMLButtonElement>("[data-import]").forEach(
     (b) =>
@@ -465,6 +468,11 @@ async function renderSettings() {
   on("quit", "click", () => invoke("quit_app"));
 }
 
+function synced(slot: string) {
+  const f = slot === "fajr" ? settings.custom_audio_fajr : settings.custom_audio;
+  return !!(f && settings.line_timings?.[f]);
+}
+
 function audioSlot(slot: string, title: string, status: string, custom: boolean, note = "") {
   return `<div class="slot">
       <div class="slot-head"><b>${title}</b><span>${status}</span></div>
@@ -474,6 +482,7 @@ function audioSlot(slot: string, title: string, status: string, custom: boolean,
         <button data-play="${slot}" aria-label="Play ${title} azan">${ICON.play} Play</button>
         ${custom ? `<button data-reset="${slot}">Use default</button>` : ""}
       </div>
+      ${custom ? `<div class="row"><button data-sync="${slot}">Sync the words${synced(slot) ? " ✓" : ""}</button></div>` : ""}
     </div>`;
 }
 
@@ -599,6 +608,10 @@ function showAlert(name: string, ts: number, key: Key = "dhuhr") {
 function render() {
   if (tab === "today") renderToday();
   else if (tab === "settings") renderSettings();
+  else if (tab === "sync-all" || tab === "sync-fajr")
+    renderSync(view, { slot: tab === "sync-fajr" ? "fajr" : "all", malay: settings.names !== "english", back: () => go("settings"), onSaved: async () => {
+      settings = await invoke<Settings>("get_settings");
+    } }, ICON);
   else if (tab === "trainer")
     renderTrainer(view, { back: () => go("settings"), malay: settings.names !== "english", onSaved: async () => {
       settings = await invoke<Settings>("get_settings");

@@ -184,6 +184,40 @@ struct Timing {
     starts: Vec<f64>,
     /// The recording includes "As-salatu khairum minan naum"
     subuh: bool,
+    /// Timings were tapped by the user rather than detected
+    manual: bool,
+}
+
+/// File name of the recording in a slot, if the user has one.
+fn slot_file(s: &Settings, slot: &str) -> Option<String> {
+    if slot == "fajr" {
+        s.custom_audio_fajr.clone()
+    } else {
+        s.custom_audio.clone()
+    }
+}
+
+/// Saves line start times tapped by the user for the recording in a slot.
+#[tauri::command]
+fn save_line_timing(app: AppHandle, slot: String, starts: Vec<f64>) -> Result<Settings, String> {
+    let mut s = current_settings(&app);
+    let name = slot_file(&s, &slot).ok_or("Choose your own recording first")?;
+    let n = if slot == "fajr" { timing::LINES_SUBUH } else { timing::LINES };
+    if starts.len() != n || starts.windows(2).any(|w| w[1] <= w[0]) {
+        return Err(format!("Tap once at the start of each of the {n} lines"));
+    }
+    s.line_timings.insert(name, starts);
+    save_settings(app, s)
+}
+
+/// Goes back to automatic timing for the recording in a slot.
+#[tauri::command]
+fn clear_line_timing(app: AppHandle, slot: String) -> Result<Settings, String> {
+    let mut s = current_settings(&app);
+    if let Some(name) = slot_file(&s, &slot) {
+        s.line_timings.remove(&name);
+    }
+    save_settings(app, s)
 }
 
 /// When each line of the azan for this prayer starts, for highlighting the words.
@@ -196,12 +230,16 @@ async fn azan_timing(app: AppHandle, key: String) -> Timing {
         && path.as_ref().and_then(|p| p.file_name()).map(|n| n.to_string_lossy().into_owned())
             == s.custom_audio_fajr;
     let lines = if subuh { timing::LINES_SUBUH } else { timing::LINES };
+    let file = path.as_ref().and_then(|p| p.file_name()).map(|n| n.to_string_lossy().into_owned());
+    if let Some(t) = file.and_then(|f| s.line_timings.get(&f)).filter(|t| t.len() == lines) {
+        return Timing { starts: t.clone(), subuh, manual: true };
+    }
     let starts = tauri::async_runtime::spawn_blocking(move || {
         timing::starts(path.as_deref(), audio::BUNDLED, lines)
     })
     .await
     .unwrap_or_default();
-    Timing { starts, subuh }
+    Timing { starts, subuh, manual: false }
 }
 
 #[tauri::command]
@@ -224,6 +262,7 @@ fn set_custom_audio(app: AppHandle, fajr: bool, name: String) -> Result<Settings
     timing::clear();
     let dir = settings::data_dir(&app);
     let mut s = current_settings(&app);
+    s.line_timings.remove(&name);
     let target = if fajr { &mut s.custom_audio_fajr } else { &mut s.custom_audio };
     if let Some(old) = target.replace(name.clone()) {
         if old != name {
@@ -260,7 +299,8 @@ fn reset_audio(app: AppHandle, slot: Option<String>) -> Result<Settings, String>
     let mut s = current_settings(&app);
     let target = if slot.as_deref() == Some("fajr") { &mut s.custom_audio_fajr } else { &mut s.custom_audio };
     if let Some(name) = target.take() {
-        let _ = std::fs::remove_file(settings::data_dir(&app).join(name));
+        let _ = std::fs::remove_file(settings::data_dir(&app).join(&name));
+        s.line_timings.remove(&name);
     }
     save_settings(app, s)
 }
@@ -602,6 +642,8 @@ pub fn run() {
             test_azan,
             import_audio,
             azan_timing,
+            save_line_timing,
+            clear_line_timing,
             save_recorded_azan,
             teacher_timing,
             reset_audio,

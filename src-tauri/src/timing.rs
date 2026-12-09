@@ -37,7 +37,7 @@ pub fn starts(path: Option<&Path>, bundled: &'static [u8], lines: usize) -> Vec<
         None => Decoder::new(Cursor::new(bundled)).ok().map(envelope),
     }
     .unwrap_or_default();
-    let v = fit(segments(&env), lines, env.len() as f64 * WIN);
+    let v = detect(&env, lines).unwrap_or_else(|| fit(segments(&env), lines, env.len() as f64 * WIN));
     CACHE.lock().unwrap().get_or_insert_with(HashMap::new).insert(key, v.clone());
     v
 }
@@ -105,6 +105,148 @@ fn segments(env: &[f32]) -> Vec<(f64, f64)> {
     joined
 }
 
+/// Smoothed loudness in dB.
+fn smooth_db(env: &[f32], k: usize) -> Vec<f64> {
+    let db: Vec<f64> = env.iter().map(|r| 20.0 * ((*r as f64) + 1e-9).log10()).collect();
+    let h = k / 2;
+    (0..db.len())
+        .map(|i| {
+            let (a, b) = (i.saturating_sub(h), (i + h + 1).min(db.len()));
+            db[a..b].iter().sum::<f64>() / (b - a) as f64
+        })
+        .collect()
+}
+
+/// Finds line starts using the shape of the azan: most lines come in pairs
+/// that are sung to similar lengths (Allahu akbar x2, the two shahadas,
+/// Hayya 'ala x2, and Subuh's extra line). Candidate breaks are the dips in
+/// loudness; the best set of breaks is the one with the deepest dips whose
+/// paired lines have the most similar lengths. Works with echo, background
+/// noise and reciters who leave almost no pause between lines.
+fn detect(env: &[f32], n: usize) -> Option<Vec<f64>> {
+    if env.len() < 40 {
+        return None;
+    }
+    let sm = smooth_db(env, 7);
+    let mut sorted = sm.clone();
+    sorted.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    let pct = |p: f64| sorted[((sorted.len() - 1) as f64 * p) as usize];
+    let (lo, hi) = (pct(0.1), pct(0.9));
+    let range = (hi - lo).max(1.0);
+    let thr = (lo + hi) / 2.0;
+    let first = sm.iter().position(|v| *v > thr)?;
+    let last = sm.len() - 1 - sm.iter().rev().position(|v| *v > thr)?;
+
+    // Candidate breaks: local minima, scored by how deep the dip is.
+    let r = (0.5 / WIN) as usize;
+    let p = (3.0 / WIN) as usize;
+    let mut cands: Vec<(usize, f64)> = Vec::new();
+    for min_prom in [2.0, 1.0] {
+        cands.clear();
+        for i in first + 1..last {
+            let w = &sm[i.saturating_sub(r).max(first)..(i + r + 1).min(last)];
+            if sm[i] > w.iter().cloned().fold(f64::INFINITY, f64::min) {
+                continue;
+            }
+            let l = sm[i.saturating_sub(p).max(first)..i].iter().cloned().fold(f64::MIN, f64::max);
+            let rr = sm[i + 1..(i + p + 1).min(last + 1)].iter().cloned().fold(f64::MIN, f64::max);
+            let prom = l.min(rr) - sm[i];
+            if prom < min_prom {
+                continue;
+            }
+            match cands.last_mut() {
+                Some(c) if i - c.0 < r => {
+                    if prom > c.1 {
+                        *c = (i, prom);
+                    }
+                }
+                _ => cands.push((i, prom)),
+            }
+        }
+        if cands.len() + 1 >= n {
+            break;
+        }
+    }
+    if cands.len() + 1 < n {
+        return None;
+    }
+
+    // Points: start, candidates, end. Choose n-1 inner breaks.
+    let mut pos = vec![first];
+    let mut prom = vec![0.0];
+    for (i, pr) in &cands {
+        pos.push(*i);
+        prom.push(pr / range);
+    }
+    pos.push(last);
+    prom.push(0.0);
+    let c = pos.len();
+    let min_len = (1.0 / WIN) as usize;
+    // Second line of each pair, compared with the line before it.
+    let paired: Vec<bool> = (0..n).map(|s| s % 2 == 1 && s + 3 <= n).collect();
+    const COST: f64 = 0.35; // a break must be a real dip to be worth taking
+    const PAIR: f64 = 1.0; // weight for similar lengths within a pair
+
+    // dp[(e, i)] = best score with segment ending at point e, previous break at i.
+    let mut back: Vec<HashMap<(usize, usize), usize>> = Vec::with_capacity(n);
+    // Segment 0 starts at point 0.
+    let mut layer: HashMap<(usize, usize), (f64, usize)> = HashMap::new();
+    for e in 1..c {
+        let last_seg = n == 1;
+        if (e == c - 1) != last_seg || pos[e] - pos[0] < min_len {
+            continue;
+        }
+        let sc = if e == c - 1 { 0.0 } else { prom[e] - COST };
+        layer.insert((e, 0), (sc, usize::MAX));
+    }
+    back.push(layer.iter().map(|(k, v)| (*k, v.1)).collect());
+    let mut dp = layer;
+    for s in 1..n {
+        let mut next: HashMap<(usize, usize), (f64, usize)> = HashMap::new();
+        for (&(i, j), &(v, _)) in &dp {
+            for e in i + 1..c {
+                let is_last = s == n - 1;
+                if (e == c - 1) != is_last {
+                    continue;
+                }
+                let d = pos[e] - pos[i];
+                if d < min_len {
+                    continue;
+                }
+                let mut sc = v + if e == c - 1 { 0.0 } else { prom[e] - COST };
+                if paired.get(s) == Some(&true) {
+                    let pd = (pos[i] - pos[j]) as f64;
+                    sc -= PAIR * ((d as f64) / pd).ln().abs();
+                }
+                let key = (e, i);
+                if next.get(&key).is_none_or(|x| sc > x.0) {
+                    next.insert(key, (sc, j));
+                }
+            }
+        }
+        if next.is_empty() {
+            return None;
+        }
+        back.push(next.iter().map(|(k, v)| (*k, v.1)).collect());
+        dp = next;
+    }
+    // Walk back from the best end state.
+    let (&(mut e, mut i), _) = dp.iter().max_by(|a, b| a.1 .0.partial_cmp(&b.1 .0).unwrap())?;
+    let mut ends = vec![e];
+    for s in (1..n).rev() {
+        let j = back[s][&(e, i)];
+        ends.push(i);
+        e = i;
+        i = j;
+    }
+    ends.reverse(); // ends[k] = end point of segment k; segment k starts at ends[k-1]
+    let mut starts = vec![pos[0] as f64 * WIN];
+    for k in 0..n - 1 {
+        starts.push(pos[ends[k]] as f64 * WIN);
+    }
+    Some(starts)
+}
+
 /// Merges or splits sung stretches until there is one per line.
 fn fit(mut segs: Vec<(f64, f64)>, n: usize, dur: f64) -> Vec<f64> {
     if segs.is_empty() {
@@ -149,6 +291,18 @@ mod tests {
         let s = starts(None, bytes, LINES);
         assert!(s.windows(2).all(|w| w[0] < w[1]));
         assert!(s[0] < 2.0 && s[11] > 70.0, "{s:?}");
+    }
+
+    /// Run with AZAN_FILES=a.wav,b.mp3 cargo test --lib detect_files -- --nocapture --ignored
+    #[test]
+    #[ignore]
+    fn detect_files() {
+        for f in std::env::var("AZAN_FILES").unwrap_or_default().split(',').filter(|s| !s.is_empty()) {
+            let env = Decoder::new(BufReader::new(File::open(f).unwrap())).map(envelope).unwrap();
+            let r: Vec<String> = detect(&env, LINES).unwrap_or_default().iter().map(|v| format!("{v:.1}")).collect();
+            let old: Vec<String> = fit(segments(&env), LINES, env.len() as f64 * WIN).iter().map(|v| format!("{v:.1}")).collect();
+            println!("{f}\n  new: {}\n  old: {}", r.join(" "), old.join(" "));
+        }
     }
 
     #[test]
