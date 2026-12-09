@@ -475,6 +475,13 @@ async function analyseAndReport(slot: string) {
   try {
     const a = await invoke<{ lines: number; confident: boolean; duration: number }>("analyse_azan", { slot });
     const len = `${Math.floor(a.duration / 60)}:${String(Math.round(a.duration % 60)).padStart(2, "0")}`;
+    if (a.duration < 60) {
+      showAudioMsg(
+        `This recording is only ${len} long. A full azan is usually 2 to 5 minutes, so this may be a ringtone or a short cut. Please choose the full recording so the words can follow it.`,
+        true,
+      );
+      return;
+    }
     showAudioMsg(
       a.confident
         ? `✓ Found all ${a.lines} lines in your ${what} (${len}). Press Play to see the words follow it.`
