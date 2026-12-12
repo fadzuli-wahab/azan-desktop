@@ -1,0 +1,7 @@
+        b76421e sg.isgn.azan/.AzanWidgetSmall filter ab37aff
+        b76421e sg.isgn.azan/.AzanWidgetSmall filter ab37aff
+        b76421e sg.isgn.azan/.AzanWidgetSmall filter ab37aff
+        b76421e sg.isgn.azan/.AzanWidgetSmall filter ab37aff
+        b76421e sg.isgn.azan/.AzanWidgetSmall filter ab37aff
+        e1f40cc sg.isgn.azan/.AzanWidgetList filter 2d4ef15
+        4c0622a sg.isgn.azan/.AzanWidgetLarge filter a4ec81b
