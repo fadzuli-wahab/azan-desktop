@@ -56,6 +56,7 @@ pub fn setup(app: &AppHandle) {
 
 /// Replaces all pending prayer notifications with the next few days'.
 pub fn schedule(app: &AppHandle, s: &Settings) {
+    write_widget_data(app, s);
     let n = app.notification();
     let _ = n.cancel_all();
     let now = chrono::Utc::now().timestamp();
@@ -117,4 +118,26 @@ pub fn azan_now(app: &AppHandle, name: String) {
         .channel_id("azan")
         .sound("adhan")
         .show();
+}
+
+/// The home-screen widgets (native Android code, android/widget/) read the
+/// next few days' times from this file, so they work while the app is closed.
+fn write_widget_data(app: &AppHandle, s: &Settings) {
+    let today = times::today(s);
+    let days: Vec<serde_json::Value> = (0..DAYS_AHEAD)
+        .map(|d| {
+            let day = times::schedule_for(s, today + Duration::days(d));
+            serde_json::json!({
+                "date": day.date,
+                "prayers": day.prayers.iter().map(|p| serde_json::json!({"key": p.key, "name": p.name, "ts": p.ts})).collect::<Vec<_>>(),
+            })
+        })
+        .collect();
+    let data = serde_json::json!({ "city": s.city, "use_24h": s.use_24h, "days": days });
+    let path = crate::settings::data_dir(app).join("widget.json");
+    let tmp = path.with_extension("tmp");
+    if std::fs::write(&tmp, data.to_string()).is_ok() {
+        let _ = std::fs::rename(&tmp, &path);
+    }
+    println!("widget data: {}", path.display());
 }

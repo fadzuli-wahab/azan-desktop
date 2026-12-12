@@ -1,10 +1,31 @@
 #!/usr/bin/env bash
 # Adds what the generated Android project needs: the azan as a notification
-# sound, permissions, and Android TV launcher support.
+# sound, permissions, Android TV launcher support and home-screen widgets.
 set -euo pipefail
 app=src-tauri/gen/android/app/src/main
 mkdir -p "$app/res/raw"
 cp src-tauri/resources/adhan.mp3 "$app/res/raw/adhan.mp3"
+
+# Home-screen widgets (native code and layouts in android/widget/).
+pkgdir="$app/java/sg/isgn/azan"
+cp android/widget/AzanWidget.kt "$pkgdir/"
+cp -r android/widget/res/. "$app/res/"
+python3 - "$pkgdir/MainActivity.kt" <<'PY'
+import sys
+p = sys.argv[1]
+s = open(p).read()
+hook = """
+  // Redraw the home-screen widgets with the latest times when leaving the app.
+  override fun onPause() {
+    super.onPause()
+    AzanWidget.refreshAll(this)
+  }
+"""
+i = s.rstrip().rfind("}")
+s = s[:i] + hook + s[i:]
+open(p, "w").write(s)
+print(s)
+PY
 
 python3 - "$app/AndroidManifest.xml" <<'PY'
 import sys, re
@@ -23,6 +44,25 @@ s = s.replace("<application", perms + "\n    <application", 1)
 # Show the app in the Android TV launcher too.
 s = s.replace('<category android:name="android.intent.category.LAUNCHER" />',
               '<category android:name="android.intent.category.LAUNCHER" />\n                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />', 1)
+def receiver(name, info, label, extra=""):
+    return f"""
+        <receiver android:name=".{name}" android:exported="false" android:label="@string/{label}">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />{extra}
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/{info}" />
+        </receiver>"""
+system = """
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />"""
+# Home-screen widgets.
+widgets = (receiver("AzanWidgetSmall", "azan_widget_small", "widget_small_label", system)
+           + receiver("AzanWidgetList", "azan_widget_list", "widget_list_label")
+           + receiver("AzanWidgetLarge", "azan_widget_large", "widget_large_label"))
+j = s.rfind("</application>")
+s = s[:j] + widgets + "\n    " + s[j:]
 open(p, "w").write(s)
 print(s)
 PY
