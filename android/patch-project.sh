@@ -57,10 +57,8 @@ system = """
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
                 <action android:name="android.intent.action.BOOT_COMPLETED" />"""
-# Home-screen widgets.
-widgets = (receiver("AzanWidgetSmall", "azan_widget_small", "widget_small_label", system)
-           + receiver("AzanWidgetList", "azan_widget_list", "widget_list_label")
-           + receiver("AzanWidgetLarge", "azan_widget_large", "widget_large_label"))
+# Home-screen widget.
+widgets = receiver("AzanWidgetLarge", "azan_widget_large", "widget_large_label", system)
 j = s.rfind("</application>")
 s = s[:j] + widgets + "\n    " + s[j:]
 open(p, "w").write(s)

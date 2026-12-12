@@ -43,8 +43,6 @@ abstract class AzanWidget : AppWidgetProvider() {
     companion object {
         const val ACTION_REFRESH = "sg.isgn.azan.WIDGET_REFRESH"
         private val kinds = listOf(
-            AzanWidgetSmall::class.java to R.layout.widget_small,
-            AzanWidgetList::class.java to R.layout.widget_list,
             AzanWidgetLarge::class.java to R.layout.widget_large,
         )
 
@@ -112,49 +110,16 @@ abstract class AzanWidget : AppWidgetProvider() {
                     val left = next.ts * 1000 - System.currentTimeMillis()
                     v.setChronometer(R.id.w_count, SystemClock.elapsedRealtime() + left, null, true)
                     if (Build.VERSION.SDK_INT >= 24) v.setChronometerCountDown(R.id.w_count, true)
-                    when (layout) {
-                        R.layout.widget_small -> {
-                            v.setTextViewText(R.id.w_label, "NEXT · ${next.name.uppercase()}")
-                            v.setTextViewText(R.id.w_at, "at ${fmtFull(next.ts, data.use24h)}")
-                        }
-                        R.layout.widget_list -> {
-                            v.setTextViewText(R.id.w_label, "${next.name.uppercase()} IN")
-                            fillList(v, day.filter { it.key != "sunrise" }, next, data.use24h)
-                        }
-                        else -> {
-                            v.setTextViewText(R.id.w_name, next.name)
-                            v.setTextViewText(R.id.w_at, fmtFull(next.ts, data.use24h))
-                            fillCells(v, day, next, nowSec, data.use24h)
-                            val date = SimpleDateFormat("EEE d MMM", Locale.US).format(Date(next.ts * 1000))
-                            v.setTextViewText(R.id.w_date, date)
-                            v.setTextViewText(R.id.w_city, data.city)
-                        }
-                    }
+                    v.setTextViewText(R.id.w_name, next.name)
+                    v.setTextViewText(R.id.w_at, fmtFull(next.ts, data.use24h))
+                    fillCells(v, day, next, nowSec, data.use24h)
+                    val date = SimpleDateFormat("EEE d MMM", Locale.US).format(Date(next.ts * 1000))
+                    v.setTextViewText(R.id.w_date, date)
+                    v.setTextViewText(R.id.w_city, data.city)
                 }
                 manager.updateAppWidget(ids, v)
             }
             scheduleNext(context, next?.ts)
-        }
-
-        private val rows = intArrayOf(R.id.r0, R.id.r1, R.id.r2, R.id.r3, R.id.r4)
-        private val rowNames = intArrayOf(R.id.r0n, R.id.r1n, R.id.r2n, R.id.r3n, R.id.r4n)
-        private val rowTimes = intArrayOf(R.id.r0t, R.id.r1t, R.id.r2t, R.id.r3t, R.id.r4t)
-
-        private fun fillList(v: RemoteViews, prayers: List<Prayer>, next: Prayer, use24h: Boolean) {
-            for (i in rows.indices) {
-                val p = prayers.getOrNull(i)
-                if (p == null) { v.setViewVisibility(rows[i], View.GONE); continue }
-                v.setViewVisibility(rows[i], View.VISIBLE)
-                v.setTextViewText(rowNames[i], p.name)
-                v.setTextViewText(rowTimes[i], fmt(p.ts, use24h))
-                val color = when {
-                    p == next -> 0xFF4B3BC6.toInt()
-                    p.ts < next.ts -> 0x801B1638.toInt()
-                    else -> 0xFF1B1638.toInt()
-                }
-                v.setTextColor(rowNames[i], color)
-                v.setTextColor(rowTimes[i], color)
-            }
         }
 
         private val cells = intArrayOf(R.id.c0, R.id.c1, R.id.c2, R.id.c3, R.id.c4, R.id.c5)
@@ -185,7 +150,7 @@ abstract class AzanWidget : AppWidgetProvider() {
             val am = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
             val pi = PendingIntent.getBroadcast(
                 context, 1,
-                Intent(context, AzanWidgetSmall::class.java).setAction(ACTION_REFRESH),
+                Intent(context, AzanWidgetLarge::class.java).setAction(ACTION_REFRESH),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
             val at = if (nextTs != null) nextTs * 1000 + 1000 else System.currentTimeMillis() + 3600_000
@@ -202,6 +167,4 @@ abstract class AzanWidget : AppWidgetProvider() {
     }
 }
 
-class AzanWidgetSmall : AzanWidget() { override val layout = R.layout.widget_small }
-class AzanWidgetList : AzanWidget() { override val layout = R.layout.widget_list }
 class AzanWidgetLarge : AzanWidget() { override val layout = R.layout.widget_large }

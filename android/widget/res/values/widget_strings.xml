@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_small_desc">Next prayer with a countdown</string>
-    <string name="widget_list_desc">Today\'s prayer times</string>
     <string name="widget_large_desc">Next prayer, countdown and today\'s times</string>
-    <string name="widget_small_label">Azan: next prayer</string>
-    <string name="widget_list_label">Azan: today</string>
-    <string name="widget_large_label">Azan: next prayer and today</string>
+    <string name="widget_large_label">Azan prayer times</string>
 </resources>
