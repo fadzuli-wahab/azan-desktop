@@ -332,6 +332,26 @@ fn toggle_mute_today(app: AppHandle) -> Result<bool, String> {
     Ok(muted)
 }
 
+/// Makes the window large (sized to the screen) while the startup dua shows,
+/// then puts it back to the normal size.
+#[tauri::command]
+fn dua_window(app: AppHandle, big: bool) {
+    let Some(w) = app.get_webview_window("main") else { return };
+    let (width, height) = if big {
+        match w.current_monitor() {
+            Ok(Some(m)) => {
+                let s = m.size().to_logical::<f64>(m.scale_factor());
+                ((s.width * 0.5).clamp(400.0, 900.0), (s.height * 0.8).clamp(680.0, 900.0))
+            }
+            _ => (640.0, 760.0),
+        }
+    } else {
+        (400.0, 680.0)
+    };
+    let _ = w.set_size(tauri::LogicalSize::new(width, height));
+    let _ = w.center();
+}
+
 #[tauri::command]
 async fn get_autostart(app: AppHandle) -> bool {
     if store::is_packaged() {
@@ -630,7 +650,9 @@ pub fn run() {
 
             let from_login =
                 std::env::args().any(|a| a == "--autostart") || store::launched_at_login();
-            if from_login {
+            // At login the app stays in the tray, unless the startup dua is on.
+            let show_dua = app.state::<AppState>().settings.lock().unwrap().dua_on_start;
+            if from_login && !show_dua {
                 #[cfg(target_os = "macos")]
                 let _ = handle.set_activation_policy(tauri::ActivationPolicy::Accessory);
             } else {
@@ -664,6 +686,7 @@ pub fn run() {
             toggle_mute_today,
             hide_window,
             get_autostart,
+            dua_window,
             set_autostart,
             quit_app
         ])

@@ -376,3 +376,18 @@ button.rec.live { background: #d93025; color: #fff; border-color: #d93025; anima
 .sy-done small { color: var(--muted); font-size: 12px; }
 button.sy-auto { opacity: .8; font-size: 12px; }
 button.sy-tap { width: 100%; min-height: 64px; font-size: 17px; border-radius: 18px; }
+
+/* Startup dua */
+.dua { text-align: center; gap: clamp(12px, 2vh, 22px) !important; max-width: min(760px, 92vw) !important; padding: clamp(24px, 4vw, 44px) !important; }
+.dua-tag { font-size: clamp(12px, 1.6vw, 15px); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--primary); }
+.dua-ar { font-family: "Amiri", serif; font-size: clamp(25px, 4.4vw, 46px); line-height: 1.9; color: var(--ar, var(--text)); }
+.dua-tr { font-size: clamp(14px, 2.2vw, 21px); font-weight: 600; line-height: 1.5; }
+.dua-mean { font-size: clamp(13px, 2vw, 19px); color: var(--muted); line-height: 1.5; }
+.dua-src { font-size: clamp(11px, 1.5vw, 14px); color: var(--muted); opacity: .85; }
+.dua-foot { font-size: 11px; color: var(--muted); }
+.dua .row { justify-content: center; }
+.dua .row button { flex: 1; max-width: 360px; }
+.dua-lang { display: inline-flex; align-self: center; gap: 2px; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--text) 8%, transparent); }
+.dua-lang button { min-height: 0; padding: 4px 12px; font-size: 12px; border-radius: 999px; background: transparent; border: 0; box-shadow: none; color: var(--muted); }
+.dua-lang button.on { background: var(--panel); color: var(--text); font-weight: 600; box-shadow: 0 1px 4px rgba(20,15,50,.12); }
+.dua .row button { font-size: clamp(15px, 2vw, 18px); min-height: clamp(44px, 6vh, 56px); }

@@ -1,6 +1,7 @@
 import { azanLines, type Line } from "./azan-text";
 import { renderTrainer } from "./trainer";
 import { renderSync } from "./sync";
+import { DUA, duaCard } from "./dua";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { getVersion } from "@tauri-apps/api/app";
@@ -54,6 +55,7 @@ interface Settings {
   theme: string;
   muted_date: string | null;
   first_run_done: boolean;
+  dua_on_start: boolean;
 }
 interface PrayerTime { key: Key; name: string; ts: number }
 interface Overview {
@@ -360,6 +362,7 @@ async function renderSettings() {
     <div class="field glass"><label>Show notifications <input type="checkbox" id="notif" ${settings.notifications ? "checked" : ""}></label></div>
 
     <h2>General</h2>
+    <div class="field glass"><label>Show a dua when the app starts <input type="checkbox" id="dua" ${settings.dua_on_start !== false ? "checked" : ""}></label></div>
     <div class="field glass"><label>Start when computer starts <input type="checkbox" id="autostart" ${autostart ? "checked" : ""}></label></div>
     <div class="field glass">
       <label>Prayer names
@@ -453,6 +456,7 @@ async function renderSettings() {
   );
   on("popup", "change", (el) => save({ popup: el.checked }));
   on("notif", "change", (el) => save({ notifications: el.checked }));
+  on("dua", "change", (el) => save({ dua_on_start: el.checked }));
   on("autostart", "change", async (el) => {
     el.checked = await invoke<boolean>("set_autostart", { on: el.checked }).catch((e) => {
       console.error(e);
@@ -654,10 +658,30 @@ document.addEventListener("contextmenu", (e) => e.preventDefault());
 $("#tb-min").onclick = () => getCurrentWindow().minimize();
 $("#tb-close").onclick = () => invoke("hide_window");
 
+/** The startup dua card (Taha 20:25-28). */
+function showDua() {
+  const el = $("#dua");
+  el.innerHTML = duaCard(settings.names !== "english", LOGO);
+  el.classList.remove("hidden");
+  invoke("dua_window", { big: true }).catch(() => {});
+  $("#dua-close").onclick = () => {
+    el.classList.add("hidden");
+    invoke("dua_window", { big: false }).catch(() => {});
+  };
+  el.querySelectorAll<HTMLButtonElement>("[data-lang]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        el.querySelectorAll("[data-lang]").forEach((x) => x.classList.toggle("on", x === b));
+        $("#dua-mean").textContent = b.dataset.lang === "ms" ? DUA.ms : DUA.en;
+      }),
+  );
+}
+
 async function init() {
   settings = await invoke<Settings>("get_settings");
   await autoDetect().catch(console.error);
   await refresh();
+  if (settings.dua_on_start !== false) showDua();
 
   await listen<[number, boolean, number | null]>("tick", async (e) => {
     const [t, isPlaying, elapsed] = e.payload;

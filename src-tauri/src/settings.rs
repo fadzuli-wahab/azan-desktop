@@ -47,6 +47,8 @@ pub struct Settings {
     /// Date (YYYY-MM-DD) for which all azans are muted
     pub muted_date: Option<String>,
     pub first_run_done: bool,
+    /// Show the "before work or study" dua when the app starts
+    pub dua_on_start: bool,
 }
 
 impl Default for Settings {
@@ -79,6 +81,7 @@ impl Default for Settings {
             theme: "kaca".into(),
             muted_date: None,
             first_run_done: false,
+            dua_on_start: true,
         }
     }
 }
