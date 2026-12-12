@@ -135,6 +135,23 @@ let now = Math.floor(Date.now() / 1000);
 let playing = false;
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T;
+
+/** Phone or tablet: no tray, no window buttons, no start-at-login. */
+const MOBILE = /Android|iPhone|iPad/i.test(navigator.userAgent);
+document.documentElement.classList.toggle("mobile", MOBILE);
+const DEVICE = MOBILE ? "phone" : "computer";
+
+/** Phones hand out content links, not file paths, so the page reads the file itself. */
+function pickAudioFile(): Promise<File | null> {
+  return new Promise((resolve) => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "audio/*,.mp3,.m4a,.wav";
+    input.onchange = () => resolve(input.files?.[0] ?? null);
+    input.oncancel = () => resolve(null);
+    input.click();
+  });
+}
 const view = $("#view");
 
 function fmtTime(ts: number): string {
@@ -297,7 +314,7 @@ async function renderSettings() {
           <option value="manual" ${!auto ? "selected" : ""}>Choose city</option>
         </select>
       </label>
-      ${auto ? `<small>Using ${settings.city}, from your computer's time zone.</small>` : `
+      ${auto ? `<small>Using ${settings.city}, from your ${DEVICE}'s time zone.</small>` : `
       <label style="margin-top:8px">City
         <select id="city">
           ${CITIES.map((c) => `<option value="${c[0]}" ${c[0] === settings.city ? "selected" : ""}>${c[0]}, ${c[1]}</option>`).join("")}
@@ -358,12 +375,12 @@ async function renderSettings() {
       <p class="hint" style="text-align:left">Only one recording? It plays for every prayer. While the azan plays, the pop-up shows the words and highlights each line.</p>
       <div id="audiomsg" class="msg"></div>
     </div>
-    <div class="field glass"><label>Bring window to front at prayer time <input type="checkbox" id="popup" ${settings.popup ? "checked" : ""}></label></div>
+    ${MOBILE ? "" : `<div class="field glass"><label>Bring window to front at prayer time <input type="checkbox" id="popup" ${settings.popup ? "checked" : ""}></label></div>`}
     <div class="field glass"><label>Show notifications <input type="checkbox" id="notif" ${settings.notifications ? "checked" : ""}></label></div>
 
     <h2>General</h2>
     <div class="field glass"><label>Show a dua when the app starts <input type="checkbox" id="dua" ${settings.dua_on_start !== false ? "checked" : ""}></label></div>
-    <div class="field glass"><label>Start when computer starts <input type="checkbox" id="autostart" ${autostart ? "checked" : ""}></label></div>
+    ${MOBILE ? "" : `<div class="field glass"><label>Start when computer starts <input type="checkbox" id="autostart" ${autostart ? "checked" : ""}></label></div>`}
     <div class="field glass">
       <label>Prayer names
         <select id="names">
@@ -373,10 +390,10 @@ async function renderSettings() {
       </label>
     </div>
     <div class="field glass"><label>24-hour clock <input type="checkbox" id="h24" ${settings.use_24h ? "checked" : ""}></label></div>
-    <div class="row-btns" style="margin-top:16px">
+    ${MOBILE ? "" : `<div class="row-btns" style="margin-top:16px">
       <button id="hide">Hide window</button>
       <button id="quit">Quit Azan</button>
-    </div>`;
+    </div>`}`;
 
   const on = (id: string, ev: string, fn: (el: any) => void) => {
     const el = document.getElementById(id);
@@ -436,6 +453,22 @@ async function renderSettings() {
     (b) =>
       (b.onclick = async () => {
         const slot = b.dataset.import!;
+        if (MOBILE) {
+          const f = await pickAudioFile();
+          if (!f) return;
+          try {
+            showAudioMsg("Loading your recording…", false);
+            const ext = (f.name.split(".").pop() || "mp3").toLowerCase();
+            settings = await invoke<Settings>("import_audio_bytes", new Uint8Array(await f.arrayBuffer()), {
+              headers: { slot: slot === "all" ? "all" : slot, ext },
+            });
+            await refresh();
+            await analyseAndReport(slot);
+          } catch (e) {
+            showAudioMsg(String(e), true);
+          }
+          return;
+        }
         const file = await open({ multiple: false, filters: [{ name: "Audio", extensions: ["mp3", "m4a", "wav"] }] });
         if (!file) return;
         try {

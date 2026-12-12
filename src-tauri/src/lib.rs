@@ -2,6 +2,8 @@
 //! the azan. Tray, scheduler and audio approach adapted from Sajda
 //! (https://github.com/apitlekays/Sajda, MIT, (c) Hafiz Hanif).
 mod audio;
+#[cfg(mobile)]
+mod mobile;
 mod muis;
 mod settings;
 mod store;
@@ -16,16 +18,23 @@ use std::collections::HashSet;
 use std::path::PathBuf;
 use std::sync::Mutex;
 use std::time::Duration;
+#[cfg(desktop)]
 use tauri::menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem};
+#[cfg(desktop)]
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
-use tauri::{AppHandle, Emitter, Manager, WindowEvent, Wry};
+#[cfg(desktop)]
+use tauri::{WindowEvent, Wry};
+use tauri::{AppHandle, Emitter, Manager};
+#[cfg(desktop)]
 use tauri_plugin_autostart::ManagerExt as _;
 use tauri_plugin_notification::NotificationExt;
 
 pub struct AppState {
     settings: Mutex<Settings>,
     triggered: Mutex<HashSet<(String, i64)>>,
+    #[cfg(desktop)]
     mute_item: Mutex<Option<CheckMenuItem<Wry>>>,
+    #[cfg(desktop)]
     next_item: Mutex<Option<MenuItem<Wry>>>,
 }
 
@@ -87,36 +96,40 @@ fn log_line(app: &AppHandle, msg: &str) {
 // ---------- window helpers ----------
 
 pub fn show_main(app: &AppHandle) {
+    #[cfg(desktop)]
     if let Some(w) = app.get_webview_window("main") {
         #[cfg(target_os = "macos")]
         let _ = app.set_activation_policy(tauri::ActivationPolicy::Regular);
         let _ = w.unminimize();
         let _ = w.show();
         let _ = w.set_focus();
-    }
+    };
 }
 
 fn hide_main(app: &AppHandle) {
+    #[cfg(desktop)]
     if let Some(w) = app.get_webview_window("main") {
         let _ = w.set_always_on_top(false);
         let _ = w.hide();
         #[cfg(target_os = "macos")]
         let _ = app.set_activation_policy(tauri::ActivationPolicy::Accessory);
-    }
+    };
 }
 
 fn pop_up(app: &AppHandle) {
+    #[cfg(desktop)]
     if let Some(w) = app.get_webview_window("main") {
         let _ = w.set_always_on_top(true);
         let _ = w.center();
-    }
+    };
     show_main(app);
 }
 
 fn release_on_top(app: &AppHandle) {
+    #[cfg(desktop)]
     if let Some(w) = app.get_webview_window("main") {
         let _ = w.set_always_on_top(false);
-    }
+    };
 }
 
 // ---------- commands ----------
@@ -132,6 +145,8 @@ fn save_settings(app: AppHandle, settings: Settings) -> Result<Settings, String>
     app.state::<Audio>().set_volume(settings.volume);
     *app.state::<AppState>().settings.lock().unwrap() = settings.clone();
     sync_mute_item(&app, &settings);
+    #[cfg(mobile)]
+    mobile::schedule(&app, &settings);
     let _ = app.emit("settings-changed", &settings);
     Ok(settings)
 }
@@ -299,6 +314,30 @@ fn save_recorded_azan(app: AppHandle, request: tauri::ipc::Request<'_>) -> Resul
     set_custom_audio(app, fajr, name)
 }
 
+/// Imports an azan file the page read itself (phones hand out content links,
+/// not file paths). Headers: "slot" (fajr or all) and "ext" (mp3, m4a, wav).
+#[tauri::command]
+fn import_audio_bytes(app: AppHandle, request: tauri::ipc::Request<'_>) -> Result<Settings, String> {
+    let tauri::ipc::InvokeBody::Raw(bytes) = request.body() else {
+        return Err("No file was received".into());
+    };
+    let header = |k: &str| request.headers().get(k).and_then(|v| v.to_str().ok()).map(str::to_string);
+    let fajr = header("slot").as_deref() == Some("fajr");
+    let ext = match header("ext").unwrap_or_default().to_lowercase().as_str() {
+        e @ ("mp3" | "m4a" | "wav" | "aac") => e.to_string(),
+        _ => "mp3".to_string(),
+    };
+    let name = format!("{}.{ext}", if fajr { "custom_adhan_subuh" } else { "custom_adhan" });
+    let tmp = settings::data_dir(&app).join(format!("import.{ext}"));
+    std::fs::write(&tmp, bytes).map_err(|e| e.to_string())?;
+    if let Err(e) = audio::validate(&tmp) {
+        let _ = std::fs::remove_file(&tmp);
+        return Err(e);
+    }
+    std::fs::rename(&tmp, settings::data_dir(&app).join(&name)).map_err(|e| e.to_string())?;
+    set_custom_audio(app, fajr, name)
+}
+
 /// Line timings of the built-in (teacher) azan, for the Azan Trainer.
 #[tauri::command]
 async fn teacher_timing() -> Vec<f64> {
@@ -336,6 +375,10 @@ fn toggle_mute_today(app: AppHandle) -> Result<bool, String> {
 /// then puts it back to the normal size.
 #[tauri::command]
 fn dua_window(app: AppHandle, big: bool) {
+    #[cfg(mobile)]
+    let _ = (app, big);
+    #[cfg(desktop)]
+    {
     let Some(w) = app.get_webview_window("main") else { return };
     let (width, height) = if big {
         match w.current_monitor() {
@@ -350,10 +393,16 @@ fn dua_window(app: AppHandle, big: bool) {
     };
     let _ = w.set_size(tauri::LogicalSize::new(width, height));
     let _ = w.center();
+    };
 }
 
 #[tauri::command]
 async fn get_autostart(app: AppHandle) -> bool {
+    autostart_enabled(&app)
+}
+
+#[cfg(desktop)]
+fn autostart_enabled(app: &AppHandle) -> bool {
     if store::is_packaged() {
         store::startup_enabled()
     } else {
@@ -361,8 +410,18 @@ async fn get_autostart(app: AppHandle) -> bool {
     }
 }
 
+#[cfg(mobile)]
+fn autostart_enabled(_app: &AppHandle) -> bool {
+    false
+}
+
 #[tauri::command]
 async fn set_autostart(app: AppHandle, on: bool) -> Result<bool, String> {
+    set_autostart_inner(&app, on)
+}
+
+#[cfg(desktop)]
+fn set_autostart_inner(app: &AppHandle, on: bool) -> Result<bool, String> {
     if store::is_packaged() {
         store::set_startup(on)
     } else {
@@ -370,6 +429,11 @@ async fn set_autostart(app: AppHandle, on: bool) -> Result<bool, String> {
         if on { l.enable() } else { l.disable() }.map_err(|e| e.to_string())?;
         Ok(l.is_enabled().unwrap_or(on))
     }
+}
+
+#[cfg(mobile)]
+fn set_autostart_inner(_app: &AppHandle, _on: bool) -> Result<bool, String> {
+    Err("Not available on phones".into())
 }
 
 #[tauri::command]
@@ -385,12 +449,16 @@ fn quit_app(app: AppHandle) {
 // ---------- tray ----------
 
 fn sync_mute_item(app: &AppHandle, s: &Settings) {
+    #[cfg(mobile)]
+    let _ = (app, s);
+    #[cfg(desktop)]
     if let Some(item) = app.state::<AppState>().mute_item.lock().unwrap().as_ref() {
         let _ = item.set_checked(s.muted_today());
-    }
+    };
 }
 
 #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+#[cfg(desktop)]
 /// Monospace digits keep the menu bar text from jumping (idea from Sajda).
 fn mono_digits(input: &str) -> String {
     input
@@ -402,11 +470,13 @@ fn mono_digits(input: &str) -> String {
         .collect()
 }
 
+#[cfg_attr(mobile, allow(dead_code))]
 fn countdown(secs: i64) -> String {
     let secs = secs.max(0);
     format!("{}:{:02}:{:02}", secs / 3600, (secs % 3600) / 60, secs % 60)
 }
 
+#[cfg(desktop)]
 fn build_tray(app: &AppHandle) -> tauri::Result<()> {
     let next = MenuItem::with_id(app, "next", "Loading…", false, None::<&str>)?;
     let open = MenuItem::with_id(app, "open", "Open Azan", true, None::<&str>)?;
@@ -481,7 +551,7 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
 fn fire(app: &AppHandle, s: &Settings, p: &times::PrayerTime) {
     let at = fmt_time(p.ts, s.use_24h);
     if p.key == "sunrise" {
-        if s.notifications && s.azan_on("sunrise") {
+        if cfg!(desktop) && s.notifications && s.azan_on("sunrise") {
             let _ = app
                 .notification()
                 .builder()
@@ -492,13 +562,20 @@ fn fire(app: &AppHandle, s: &Settings, p: &times::PrayerTime) {
         return;
     }
 
-    if s.notifications {
+    // On phones the notification is scheduled ahead (see mobile.rs).
+    if cfg!(desktop) && s.notifications {
         let _ = app
             .notification()
             .builder()
             .title(format!("{} {}", p.name, at))
             .body(format!("It is time for {} prayer.", p.name))
             .show();
+    }
+
+    // Phones: the scheduled notification was taken back (the app plays the azan).
+    #[cfg(mobile)]
+    if p.key != "sunrise" && (s.notifications || s.azan_on(&p.key)) {
+        mobile::show_now(app, format!("{} {}", p.name, at), format!("It is time for {} prayer.", p.name));
     }
 
     if s.azan_on(&p.key) && !s.muted_today() {
@@ -508,7 +585,12 @@ fn fire(app: &AppHandle, s: &Settings, p: &times::PrayerTime) {
         // Off the scheduler task: play() waits for the audio thread to confirm.
         std::thread::spawn(move || match app2.state::<Audio>().play(path, vol) {
             Ok(()) => log_line(&app2, &format!("{name}: azan started")),
-            Err(e) => log_line(&app2, &format!("{name}: azan failed: {e}")),
+            Err(e) => {
+                log_line(&app2, &format!("{name}: azan failed: {e}"));
+                // Phones: fall back to the notification with the azan sound.
+                #[cfg(mobile)]
+                mobile::azan_now(&app2, name.clone());
+            }
         });
     }
 
@@ -535,6 +617,13 @@ fn start_scheduler(app: AppHandle) {
             let now = Utc::now().timestamp();
             let window = times::upcoming_window(&s);
 
+            // Phones: the app is open, so it plays the azan itself (with the
+            // highlighted words). Take back the scheduled notification sound.
+            #[cfg(mobile)]
+            for p in window.iter().filter(|p| p.key != "sunrise" && p.ts > now && p.ts - now <= 3) {
+                mobile::cancel(&app, p);
+            }
+
             // Fire anything that started within the last minute.
             for p in window.iter().filter(|p| p.ts <= now && now - p.ts < 60) {
                 let key = (p.key.clone(), p.ts);
@@ -555,10 +644,13 @@ fn start_scheduler(app: AppHandle) {
             if day != last_day {
                 last_day = day;
                 sync_mute_item(&app, &s);
+                #[cfg(mobile)]
+                mobile::schedule(&app, &s);
                 let _ = app.emit("day-changed", ());
             }
 
             // Tray text.
+            #[cfg(desktop)]
             if let Some(next) = window.iter().find(|p| p.ts > now) {
                 let left = countdown(next.ts - now);
                 let at = fmt_time(next.ts, s.use_24h);
@@ -603,14 +695,17 @@ fn start_muis_refresh(app: AppHandle, cache: PathBuf) {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    #[cfg(desktop)]
+    let builder = builder
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             show_main(app);
         }))
         .plugin(tauri_plugin_autostart::init(
             tauri_plugin_autostart::MacosLauncher::LaunchAgent,
             Some(vec!["--autostart"]),
-        ))
+        ));
+    builder
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
@@ -621,6 +716,7 @@ pub fn run() {
             // Start at login is on by default (first run only, user can turn it off).
             if !s.first_run_done {
                 // A Store (MSIX) install uses its StartupTask, enabled in the manifest.
+                #[cfg(desktop)]
                 if !store::is_packaged() {
                     let _ = handle.autolaunch().enable();
                 }
@@ -641,11 +737,16 @@ pub fn run() {
             app.manage(AppState {
                 settings: Mutex::new(s),
                 triggered: Mutex::new(HashSet::new()),
+                #[cfg(desktop)]
                 mute_item: Mutex::new(None),
+                #[cfg(desktop)]
                 next_item: Mutex::new(None),
             });
 
+            #[cfg(desktop)]
             build_tray(&handle)?;
+            #[cfg(mobile)]
+            mobile::setup(&handle);
             start_scheduler(handle.clone());
 
             let from_login =
@@ -662,10 +763,12 @@ pub fn run() {
         })
         .on_window_event(|window, event| {
             // Closing the window keeps the app running in the tray.
+            #[cfg(desktop)]
             if let WindowEvent::CloseRequested { api, .. } = event {
                 api.prevent_close();
                 hide_main(window.app_handle());
-            }
+            };
+            let _ = (window, event);
         })
         .invoke_handler(tauri::generate_handler![
             get_settings,
@@ -681,6 +784,7 @@ pub fn run() {
             analyse_azan,
             clear_line_timing,
             save_recorded_azan,
+            import_audio_bytes,
             teacher_timing,
             reset_audio,
             toggle_mute_today,

@@ -391,3 +391,8 @@ button.sy-tap { width: 100%; min-height: 64px; font-size: 17px; border-radius: 1
 .dua-lang button { min-height: 0; padding: 4px 12px; font-size: 12px; border-radius: 999px; background: transparent; border: 0; box-shadow: none; color: var(--muted); }
 .dua-lang button.on { background: var(--panel); color: var(--text); font-weight: 600; box-shadow: 0 1px 4px rgba(20,15,50,.12); }
 .dua .row button { font-size: clamp(15px, 2vw, 18px); min-height: clamp(44px, 6vh, 56px); }
+
+/* Phones and tablets: no title bar (the system has one), keep clear of the notch and gesture bar. */
+.mobile .titlebar { display: none; }
+.mobile main { height: 100%; padding-top: max(18px, env(safe-area-inset-top)); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+.mobile .alert { padding: max(22px, env(safe-area-inset-top)) 22px max(22px, env(safe-area-inset-bottom)); }
