@@ -1,396 +1,409 @@
-12-12 05:35:48.371   520  1961 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=sg.isgn.azan/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-12-12 05:35:48.466   833   866 V WindowManagerShell: Transition requested: android.os.BinderProxy@983c59f TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=sg.isgn.azan/.MainActivity } baseActivity=ComponentInfo{sg.isgn.azan/sg.isgn.azan.MainActivity} topActivity=ComponentInfo{sg.isgn.azan/sg.isgn.azan.MainActivity} origActivity=null realActivity=ComponentInfo{sg.isgn.azan/sg.isgn.azan.MainActivity} numActivities=1 lastActiveTime=35950 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@b4bc6ec} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{c67cab5 sg.isgn.azan.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-12 05:35:48.571  2738  2738 I sg.isgn.azan: Using CollectorTypeCC GC.
-12-12 05:35:48.572  2738  2738 W sg.isgn.azan: Unexpected CPU variant for x86: x86_64.
-12-12 05:35:48.572  2738  2738 W sg.isgn.azan: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-12 05:35:48.573  2738  2738 E sg.isgn.azan: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:35:48.583   520   551 I ActivityManager: Start proc 2738:sg.isgn.azan/u0a192 for next-top-activity {sg.isgn.azan/sg.isgn.azan.MainActivity}
-12-12 05:35:48.674  2738  2738 D nativeloader: Configuring clns-6 for other apk /data/app/~~HzMT-ldltL0q22YVdH_zeg==/sg.isgn.azan-9taTDMyeJFB847-EGh_ZlQ==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~HzMT-ldltL0q22YVdH_zeg==/sg.isgn.azan-9taTDMyeJFB847-EGh_ZlQ==/lib/x86_64:/data/app/~~HzMT-ldltL0q22YVdH_zeg==/sg.isgn.azan-9taTDMyeJFB847-EGh_ZlQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/sg.isgn.azan
-12-12 05:35:48.674   520   897 D CoreBackPreview: Window{aaaf04 u0 Splash Screen sg.isgn.azan}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@db472d5, mPriority=0, mIsAnimationCallback=false}
-12-12 05:35:48.682   520   540 V WindowManager: Sent Transition #6 createdAt=12-12 05:35:48.343 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=sg.isgn.azan/.MainActivity } baseActivity=ComponentInfo{sg.isgn.azan/sg.isgn.azan.MainActivity} topActivity=ComponentInfo{sg.isgn.azan/sg.isgn.azan.MainActivity} origActivity=null realActivity=ComponentInfo{sg.isgn.azan/sg.isgn.azan.MainActivity} numActivities=1 lastActiveTime=35950 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{b566751 Task{715e8ab #8 type=standard A=10192:sg.isgn.azan}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{eadbb6 sg.isgn.azan.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-12 05:35:48.683   520   540 V WindowManager:     info={id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{b566751 Task{715e8ab #8 type=standard A=10192:sg.isgn.azan}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x4bd51db sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{7b530b7 Task{a84979f #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x1355a2f sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-12-12 05:35:48.696   833   866 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@ffbd8c3, appThread = android.app.IApplicationThread$Stub$Proxy@418e540, debugName = LauncherToDream }}
-12-12 05:35:48.697   833   866 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@3f34c79, appThread = android.app.IApplicationThread$Stub$Proxy@e7a9dbe, debugName = QuickstepLaunchHome }}
-12-12 05:35:48.804  2738  2738 V GraphicsEnvironment: ANGLE GameManagerService for sg.isgn.azan: false
-12-12 05:35:48.804  2738  2738 V GraphicsEnvironment: sg.isgn.azan is not listed in per-application setting
-12-12 05:35:49.074   520  2349 D ConnectivityService: requestNetwork for uid/pid:1000/520 asUid: 10156 activeRequest: null callbackRequest: 66 [NetworkRequest [ REQUEST id=67, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-12 05:35:49.076   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=67, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:35:49.077   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=67, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:35:49.077   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=67, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:35:49.077   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=67, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:35:49.436   520   802 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='sg.isgn.azan, mAppProcessToken='null'}
-12-12 05:35:49.660  2788  2788 E viceentitlement: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:35:49.673   520  2326 D CoreBackPreview: Window{e464f85 u0 sg.isgn.azan/sg.isgn.azan.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@419258a, mPriority=0, mIsAnimationCallback=false}
-12-12 05:35:49.835  1778  2466 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
-12-12 05:35:49.835  1778  2466 I FA      : To enable faster debug mode event logging run:
-12-12 05:35:49.835  1778  2466 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.youtube.music
-12-12 05:35:49.836   520  2363 W InputManager-JNI: Input channel object 'e464f85 sg.isgn.azan/sg.isgn.azan.MainActivity (client)' was disposed without first being removed with the input manager!
-12-12 05:35:49.845   520  2363 I WindowManager: setOnBackInvokedCallback(): No window state for package:sg.isgn.azan
-12-12 05:35:49.856   520   897 D CoreBackPreview: Window{3d7d7aa u0 sg.isgn.azan/sg.isgn.azan.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@caaca77, mPriority=0, mIsAnimationCallback=false}
-12-12 05:35:49.862   520  2375 I WindowManager: finishDrawing of relaunch: Window{3d7d7aa u0 sg.isgn.azan/sg.isgn.azan.MainActivity} 361ms
-12-12 05:35:49.868   520   540 I ActivityTaskManager: Displayed sg.isgn.azan/.MainActivity for user 0: +1s531ms
-12-12 05:35:49.877  2738  2738 I WebViewFactory: Loading com.google.android.webview version 113.0.5672.136 (code 567263637)
-12-12 05:35:49.912  2738  2738 W sg.isgn.azan: Entry not found
-12-12 05:35:49.913  2738  2738 D nativeloader: Configuring clns-7 for other apk /data/app/~~AoeHVXAEGjJ_tnFuyeSyiA==/com.google.android.trichromelibrary_567263637-hjyEGUv72wOWX-drMCZB9Q==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~rJn115RNDoULJ9XMEEp4nA==/com.google.android.webview-ocY8rAn0JH16DMy_kO7Tig==/lib/x86_64:/data/app/~~rJn115RNDoULJ9XMEEp4nA==/com.google.android.webview-ocY8rAn0JH16DMy_kO7Tig==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~AoeHVXAEGjJ_tnFuyeSyiA==/com.google.android.trichromelibrary_567263637-hjyEGUv72wOWX-drMCZB9Q==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-12 05:35:49.914  2738  2738 D nativeloader: Configuring clns-8 for other apk /data/app/~~rJn115RNDoULJ9XMEEp4nA==/com.google.android.webview-ocY8rAn0JH16DMy_kO7Tig==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~rJn115RNDoULJ9XMEEp4nA==/com.google.android.webview-ocY8rAn0JH16DMy_kO7Tig==/lib/x86_64:/data/app/~~rJn115RNDoULJ9XMEEp4nA==/com.google.android.webview-ocY8rAn0JH16DMy_kO7Tig==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~AoeHVXAEGjJ_tnFuyeSyiA==/com.google.android.trichromelibrary_567263637-hjyEGUv72wOWX-drMCZB9Q==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-12 05:35:49.930   520  2349 W InputManager-JNI: Input channel object 'aaaf04 Splash Screen sg.isgn.azan (client)' was disposed without first being removed with the input manager!
-12-12 05:35:49.931   520   921 D CoreBackPreview: Window{aaaf04 u0 Splash Screen sg.isgn.azan EXITING}: Setting back callback null
-12-12 05:35:49.934   520  2348 D ConnectivityService: requestNetwork for uid/pid:10156/1778 activeRequest: null callbackRequest: 68 [NetworkRequest [ REQUEST id=69, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-12 05:35:49.948   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=69, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
-12-12 05:35:49.949   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=69, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
-12-12 05:35:49.949   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=69, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
-12-12 05:35:49.949   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=69, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
-12-12 05:35:50.066  2738  2876 I cr_VariationsUtils: Failed reading seed file "/data/user/0/sg.isgn.azan/app_webview/variations_seed_new"
-12-12 05:35:50.066  2738  2876 I cr_VariationsUtils: Failed reading seed file "/data/user/0/sg.isgn.azan/app_webview/variations_seed"
-12-12 05:35:50.124   520   551 I ActivityManager: Start proc 2900:com.android.chrome/u0a150 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
-12-12 05:35:50.346   520   897 D ConnectivityService: requestNetwork for uid/pid:10139/1862 activeRequest: null callbackRequest: 70 [NetworkRequest [ REQUEST id=71, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-12 05:35:50.347   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=71, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
-12-12 05:35:50.348   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=71, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
-12-12 05:35:50.348   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=71, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
-12-12 05:35:50.348   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=71, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
-12-12 05:35:50.541  2738  2920 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
-12-12 05:35:50.541  2738  2792 I RustStdoutStderr: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
-12-12 05:35:50.561  2900  2900 E .android.chrome: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:35:50.624  1837  2151 I WebViewFactory: Loading com.google.android.webview version 113.0.5672.136 (code 567263637)
-12-12 05:35:50.629  1862  2914 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
-12-12 05:35:50.630  1862  2914 I FA      : To enable faster debug mode event logging run:
-12-12 05:35:50.630  1862  2914 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.youtube
-12-12 05:35:50.777  1837  2151 D nativeloader: Configuring clns-8 for other apk /data/app/~~AoeHVXAEGjJ_tnFuyeSyiA==/com.google.android.trichromelibrary_567263637-hjyEGUv72wOWX-drMCZB9Q==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~rJn115RNDoULJ9XMEEp4nA==/com.google.android.webview-ocY8rAn0JH16DMy_kO7Tig==/lib/x86_64:/data/app/~~rJn115RNDoULJ9XMEEp4nA==/com.google.android.webview-ocY8rAn0JH16DMy_kO7Tig==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~AoeHVXAEGjJ_tnFuyeSyiA==/com.google.android.trichromelibrary_567263637-hjyEGUv72wOWX-drMCZB9Q==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-12 05:35:50.824  1837  2151 D nativeloader: Configuring clns-9 for other apk /data/app/~~rJn115RNDoULJ9XMEEp4nA==/com.google.android.webview-ocY8rAn0JH16DMy_kO7Tig==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~rJn115RNDoULJ9XMEEp4nA==/com.google.android.webview-ocY8rAn0JH16DMy_kO7Tig==/lib/x86_64:/data/app/~~rJn115RNDoULJ9XMEEp4nA==/com.google.android.webview-ocY8rAn0JH16DMy_kO7Tig==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~AoeHVXAEGjJ_tnFuyeSyiA==/com.google.android.trichromelibrary_567263637-hjyEGUv72wOWX-drMCZB9Q==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-12 05:35:51.149   520  2005 I ImeTracker: sg.isgn.azan:efb580bc: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-12 05:35:51.149   520  2005 I ImeTracker: sg.isgn.azan:efb580bc: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-12 05:35:51.161  1513  1513 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sg.isgn.azan fieldId=0 fieldName=null extras=null}, false)
-12-12 05:35:51.229  2960  2960 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:35:51.461   520  1747 D ConnectivityService: registerNetworkAgent NetworkAgentInfo{network{101}  handle{437197393933}  ni{MOBILE[HSPA] CONNECTING extra: epc.tmobile.com} created=2026-12-12T05:35:51.461Z Score(Policies :  ; KeepConnected : 0)   lp{{LinkAddresses: [ ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ ]}}  nc{[ Transports: CELLULAR Capabilities: MMS&SUPL&DUN&FOTA&IMS&CBS&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=14Kbps LinkDnBandwidth>=14Kbps Specifier: <TelephonyNetworkSpecifier [mSubId = 1]> SubscriptionIds: {1} UnderlyingNetworks: Null]}  factorySerialNumber=4}
-12-12 05:35:51.676   520   551 I ActivityManager: Start proc 2960:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {sg.isgn.azan/org.chromium.content.app.SandboxedProcessService0:0}
-12-12 05:35:51.740  2960  2960 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
-12-12 05:35:51.815  1043  1043 D CarrierSvcBindHelper: onPackageAdded: sg.isgn.azan
-12-12 05:35:51.836  3095  3095 E .android.dialer: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:35:51.851  3107  3107 I webview_service: Using CollectorTypeCC GC.
-12-12 05:35:51.851  3107  3107 W webview_service: Unexpected CPU variant for x86: x86_64.
-12-12 05:35:51.851  3107  3107 W webview_service: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-12 05:35:51.883   520   551 I ActivityManager: Start proc 3107:com.google.android.webview:webview_service/u0a133 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
-12-12 05:35:51.900  1043  1342 D ImsResolver: maybeAddedImsService, packageName: sg.isgn.azan
-12-12 05:35:51.902  1043  1043 D CarrierSvcBindHelper: onPackageModified: sg.isgn.azan
-12-12 05:35:51.916  3107  3107 E webview_service: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:35:52.083  1636  1636 D AugmentedAutofillService: handleOnConnected(): debug=true, verbose=false
-12-12 05:35:52.129  3129  3129 E gle.android.tts: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:35:52.193  1043  1342 D ImsResolver: maybeAddedImsService, packageName: sg.isgn.azan
-12-12 05:35:52.526  3191  3191 E id.gms.unstable: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:35:52.707  1636  1636 D AugmentedAutofillService: handleOnConnected(): debug=true, verbose=false
-12-12 05:35:52.790  3107  3107 W webview_service: Entry not found
-12-12 05:35:52.791  3107  3107 D nativeloader: Configuring clns-6 for other apk /data/app/~~AoeHVXAEGjJ_tnFuyeSyiA==/com.google.android.trichromelibrary_567263637-hjyEGUv72wOWX-drMCZB9Q==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~rJn115RNDoULJ9XMEEp4nA==/com.google.android.webview-ocY8rAn0JH16DMy_kO7Tig==/lib/x86_64:/data/app/~~rJn115RNDoULJ9XMEEp4nA==/com.google.android.webview-ocY8rAn0JH16DMy_kO7Tig==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~AoeHVXAEGjJ_tnFuyeSyiA==/com.google.android.trichromelibrary_567263637-hjyEGUv72wOWX-drMCZB9Q==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
-12-12 05:35:53.004  3107  3107 D nativeloader: Configuring clns-7 for other apk /data/app/~~rJn115RNDoULJ9XMEEp4nA==/com.google.android.webview-ocY8rAn0JH16DMy_kO7Tig==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~rJn115RNDoULJ9XMEEp4nA==/com.google.android.webview-ocY8rAn0JH16DMy_kO7Tig==/lib/x86_64:/data/app/~~rJn115RNDoULJ9XMEEp4nA==/com.google.android.webview-ocY8rAn0JH16DMy_kO7Tig==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~AoeHVXAEGjJ_tnFuyeSyiA==/com.google.android.trichromelibrary_567263637-hjyEGUv72wOWX-drMCZB9Q==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
-12-12 05:35:53.218  3107  3107 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.webview: false
-12-12 05:35:53.218  3107  3107 V GraphicsEnvironment: com.google.android.webview is not listed in per-application setting
-12-12 05:35:53.232  1837  3181 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed_new"
-12-12 05:35:53.232  1837  3181 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed"
-12-12 05:35:53.285  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
-12-12 05:35:53.288  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
-12-12 05:35:53.288  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inCircleEdge
-12-12 05:35:53.315  3107  3107 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_service
-12-12 05:35:53.382  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name a_vertex
-12-12 05:35:53.469  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:53.469  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-12 05:35:53.592  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:53.592  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-12 05:35:53.606   835   835 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: sg.isgn.azan, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
-12-12 05:35:53.706  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:53.706  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-12 05:35:53.736   833   866 V WindowManagerShell: Transition requested: android.os.BinderProxy@cf0581 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=sg.isgn.azan/.MainActivity } baseActivity=ComponentInfo{sg.isgn.azan/sg.isgn.azan.MainActivity} topActivity=ComponentInfo{com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} origActivity=null realActivity=ComponentInfo{sg.isgn.azan/sg.isgn.azan.MainActivity} numActivities=2 lastActiveTime=41316 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@e98d626} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{fb6f267 com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-12 05:35:53.896  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:53.897  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-12 05:35:53.983  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:53.995  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-12 05:35:54.054   520   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService
-12-12 05:35:54.082   520   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-12 05:35:54.097  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:54.098  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-12 05:35:54.104   520   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.trust.TrustManagerService
-12-12 05:35:54.104   520   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.trust.TrustManagerService took to complete: 0ms
-12-12 05:35:54.176  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:54.176  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-12 05:35:54.176  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-12 05:35:54.232   520   543 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{2446afa u0 sg.isgn.azan/.MainActivity t8}
-12-12 05:35:54.232   520   543 W ActivityTaskManager: Activity pause timeout for ActivityRecord{2446afa u0 sg.isgn.azan/.MainActivity t8}
-12-12 05:35:54.276  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:54.292  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-12 05:35:54.339   520  2347 D ConnectivityService: requestNetwork for uid/pid:10132/1837 activeRequest: null callbackRequest: 73 [NetworkRequest [ REQUEST id=74, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-12 05:35:54.350   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=74, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
-12-12 05:35:54.351   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=74, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
-12-12 05:35:54.351   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=74, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
-12-12 05:35:54.351   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=74, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
-12-12 05:35:54.388   520  2348 D ConnectivityService: requestNetwork for uid/pid:1000/520 asUid: 10133 activeRequest: null callbackRequest: 75 [NetworkRequest [ REQUEST id=76, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10133 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-12 05:35:54.413  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
-12-12 05:35:54.417  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
-12-12 05:35:54.418  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inTextureCoords
-12-12 05:35:54.446   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=76, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10133 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:35:54.446   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=76, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10133 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:35:54.446   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=76, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10133 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:35:54.446   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=76, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10133 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:35:54.668  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name pts01Attr
-12-12 05:35:54.668  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name pts23Attr
-12-12 05:35:54.668  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name argsAttr
-12-12 05:35:54.793   520   551 I ActivityManager: Start proc 3371:com.google.android.webview:webview_apk/u0a133 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
-12-12 05:35:55.066  3371  3371 I iew:webview_apk: Using CollectorTypeCC GC.
-12-12 05:35:55.067  3371  3371 W iew:webview_apk: Unexpected CPU variant for x86: x86_64.
-12-12 05:35:55.067  3371  3371 W iew:webview_apk: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-12 05:35:55.077  3371  3371 E iew:webview_apk: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:35:55.087  3342  3342 E ackageinstaller: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:35:55.178   520  1749 D ConnectivityService: requestNetwork for uid/pid:1000/520 asUid: 10148 activeRequest: null callbackRequest: 78 [NetworkRequest [ REQUEST id=79, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10148 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-12 05:35:55.179   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=79, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10148 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:35:55.179   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=79, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10148 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:35:55.179   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=79, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10148 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:35:55.179   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=79, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10148 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:35:55.200  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
-12-12 05:35:55.200  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
-12-12 05:35:55.200  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inCircleEdge
-12-12 05:35:55.460  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:55.460  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-12 05:35:55.499   833   866 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@ffbd8c3, appThread = android.app.IApplicationThread$Stub$Proxy@418e540, debugName = LauncherToDream }}
-12-12 05:35:55.499   833   866 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@3f34c79, appThread = android.app.IApplicationThread$Stub$Proxy@e7a9dbe, debugName = QuickstepLaunchHome }}
-12-12 05:35:55.620  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:55.620  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-12 05:35:55.791  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:55.791  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-12 05:35:55.805  2738  3462 D ProfileInstaller: Installing profile for sg.isgn.azan
-12-12 05:35:55.896  3435  3435 E android.traceur: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:35:55.901  3371  3371 W iew:webview_apk: Entry not found
-12-12 05:35:55.902  3371  3371 D nativeloader: Configuring clns-6 for other apk /data/app/~~AoeHVXAEGjJ_tnFuyeSyiA==/com.google.android.trichromelibrary_567263637-hjyEGUv72wOWX-drMCZB9Q==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~rJn115RNDoULJ9XMEEp4nA==/com.google.android.webview-ocY8rAn0JH16DMy_kO7Tig==/lib/x86_64:/data/app/~~rJn115RNDoULJ9XMEEp4nA==/com.google.android.webview-ocY8rAn0JH16DMy_kO7Tig==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~AoeHVXAEGjJ_tnFuyeSyiA==/com.google.android.trichromelibrary_567263637-hjyEGUv72wOWX-drMCZB9Q==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
-12-12 05:35:55.904  3371  3371 D nativeloader: Configuring clns-7 for other apk /data/app/~~rJn115RNDoULJ9XMEEp4nA==/com.google.android.webview-ocY8rAn0JH16DMy_kO7Tig==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~rJn115RNDoULJ9XMEEp4nA==/com.google.android.webview-ocY8rAn0JH16DMy_kO7Tig==/lib/x86_64:/data/app/~~rJn115RNDoULJ9XMEEp4nA==/com.google.android.webview-ocY8rAn0JH16DMy_kO7Tig==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~AoeHVXAEGjJ_tnFuyeSyiA==/com.google.android.trichromelibrary_567263637-hjyEGUv72wOWX-drMCZB9Q==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
-12-12 05:35:55.953  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:55.953  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-12 05:35:56.019  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:56.019  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-12 05:35:56.019  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-12 05:35:56.031  3371  3371 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.webview: false
-12-12 05:35:56.031  3371  3371 V GraphicsEnvironment: com.google.android.webview is not listed in per-application setting
-12-12 05:35:56.089   520   540 V WindowManager: Sent Transition #7 createdAt=12-12 05:35:53.728 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=sg.isgn.azan/.MainActivity } baseActivity=ComponentInfo{sg.isgn.azan/sg.isgn.azan.MainActivity} topActivity=ComponentInfo{com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} origActivity=null realActivity=ComponentInfo{sg.isgn.azan/sg.isgn.azan.MainActivity} numActivities=2 lastActiveTime=41316 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{b566751 Task{715e8ab #8 type=standard A=10192:sg.isgn.azan}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{2f8469b com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-12 05:35:56.124  3371  3371 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_apk
-12-12 05:35:56.272   520  1756 D ConnectivityService: requestNetwork for uid/pid:1000/520 asUid: 10128 activeRequest: null callbackRequest: 80 [NetworkRequest [ REQUEST id=81, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-12 05:35:56.318  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name resolveLevel_and_idx
-12-12 05:35:56.318  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name p01
-12-12 05:35:56.318  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name p23
-12-12 05:35:56.318  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 3 name fanPointAttrib
-12-12 05:35:56.610  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name matrix2d
-12-12 05:35:56.616  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name translate
-12-12 05:35:56.617  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name pathBounds
-12-12 05:35:56.761  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:56.761  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-12 05:35:56.761  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name texSubset
-12-12 05:35:56.912  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:56.913  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-12 05:35:56.913  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-12 05:35:56.913  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 3 name texSubset
-12-12 05:35:57.053  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name radii_selector
-12-12 05:35:57.054  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name corner_and_radius_outsets
-12-12 05:35:57.054  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name aa_bloat_and_coverage
-12-12 05:35:57.054  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 3 name radii_x
-12-12 05:35:57.054  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 4 name radii_y
-12-12 05:35:57.054  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 5 name skew
-12-12 05:35:57.054  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 6 name translate_and_localrotate
-12-12 05:35:57.054  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 7 name color
-12-12 05:35:57.232  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:57.233  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-12 05:35:57.262   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=81, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:35:57.262   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=81, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:35:57.263   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=81, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:35:57.263   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=81, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:35:57.306  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:57.307  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-12 05:35:57.307  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-12 05:35:57.452  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name radii_selector
-12-12 05:35:57.460  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name corner_and_radius_outsets
-12-12 05:35:57.460  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name aa_bloat_and_coverage
-12-12 05:35:57.460  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 3 name radii_x
-12-12 05:35:57.460  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 4 name radii_y
-12-12 05:35:57.460  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 5 name skew
-12-12 05:35:57.460  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 6 name translate_and_localrotate
-12-12 05:35:57.460  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 7 name color
-12-12 05:35:57.668  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name pts01Attr
-12-12 05:35:57.668  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name pts23Attr
-12-12 05:35:57.668  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name argsAttr
-12-12 05:35:57.885  3521  3521 E timeinitializer: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:35:58.105   520   540 I GnssNetworkConnectivityHandler: updateNetworkState, state=CLOSED, connected=true, network=101, capabilities=[ Transports: CELLULAR Capabilities: MMS&SUPL&DUN&FOTA&IMS&CBS&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=14Kbps LinkDnBandwidth>=14Kbps Specifier: <TelephonyNetworkSpecifier [mSubId = 1]> SubscriptionIds: {1} UnderlyingNetworks: Null], availableNetworkCount: 2
-12-12 05:35:58.211  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:58.211  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-12 05:35:58.432   520   820 D ConnectivityService: requestNetwork for uid/pid:10128/3095 activeRequest: null callbackRequest: 83 [NetworkRequest [ REQUEST id=84, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-12 05:35:58.434   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=84, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
-12-12 05:35:58.435   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=84, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
-12-12 05:35:58.435   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=84, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
-12-12 05:35:58.435   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=84, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
-12-12 05:35:58.457  3371  3531 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
-12-12 05:35:58.473  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:58.473  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-12 05:35:58.700  1467  3438 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.gms.trustlet_onbody, using defaults.
-12-12 05:35:58.712  1636  1636 I AiAiEcho: AppFetcherImplV2 updateApps package:[sg.isgn.azan], userId:[0], reason:[package is added.].
-12-12 05:35:58.774  1636  1636 I AiAiEcho: AppFetcherImpl onPackageChanged sg.isgn.azan.
-12-12 05:35:58.777  1636  2966 I AiAiEcho: AppIndexer Package:[sg.isgn.azan] UserProfile:[0] Enabled:[true].
-12-12 05:35:58.777  1636  2966 I AiAiEcho: AppFetcherImplV2 updateApps package:[sg.isgn.azan], userId:[0], reason:[package is updated.].
-12-12 05:35:58.832  3604  3604 E android.camera2: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:35:58.899  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:58.899  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-12 05:35:58.902  2738  2919 W sg.isgn.azan: Long monitor contention with owner EmojiCompatInitializer (3023) at android.content.IContentProvider android.app.ActivityThread.acquireProvider(android.content.Context, java.lang.String, int, boolean)(ActivityThread.java:7330) waiters=0 in android.content.IContentProvider android.app.ActivityThread.acquireProvider(android.content.Context, java.lang.String, int, boolean) for 6.706s
-12-12 05:35:59.011  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name fillBounds
-12-12 05:35:59.011  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-12 05:35:59.011  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name locations
-12-12 05:35:59.011  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 3 name sizeInAtlas
-12-12 05:35:59.085   520  1170 D ConnectivityService: requestNetwork for uid/pid:1000/520 asUid: 10117 activeRequest: null callbackRequest: 85 [NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10117 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-12 05:35:59.092   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10117 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:35:59.093   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10117 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:35:59.093   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10117 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:35:59.093   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10117 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:35:59.133  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:59.133  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-12 05:35:59.250  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:59.250  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-12 05:35:59.327  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name a_vertex
-12-12 05:35:59.328   520  3647 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.webkit.WebViewUpdateService
-12-12 05:35:59.329   520  3647 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-12 05:35:59.341  3191  3265 W id.gms.unstable: Verification of void org.chromium.net.impl.CronetUrlRequestContext.<init>(hr) took 156.662ms (6446.97 bytecodes/s) (27720B approximate peak alloc)
-12-12 05:35:59.355   520  3647 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.trust.TrustManagerService
-12-12 05:35:59.355   520  3647 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.trust.TrustManagerService took to complete: 0ms
-12-12 05:35:59.361   520  2363 D ConnectivityService: requestNetwork for uid/pid:10131/3191 activeRequest: null callbackRequest: 87 [NetworkRequest [ REQUEST id=88, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-12 05:35:59.361   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=88, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
-12-12 05:35:59.362   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=88, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
-12-12 05:35:59.362   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=88, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
-12-12 05:35:59.362   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=88, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
-12-12 05:35:59.493  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:59.493  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-12 05:35:59.588  1420  3298 W bwft    : Succeeded but not registered: com.google.android.gms.trustlet_onbody [CONTEXT service_id=51 ]
-12-12 05:35:59.664  3664  3664 E droid.dynsystem: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:35:59.691  1467  2122 I ModuleSetMgr: Download of container feature multipackage_debug is disabled.
-12-12 05:35:59.691  1467  2122 I ModuleSetMgr: Download of container feature permissions_debug is disabled.
-12-12 05:35:59.691  1467  2122 I ModuleSetMgr: Download of container feature semanticlocation_debug is disabled.
-12-12 05:35:59.879  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:35:59.879  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-12 05:35:59.957  3721  3721 E .intentresolver: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:35:59.961  3725  3725 E ystem:dynsystem: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:36:00.014  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:36:00.014  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-12 05:36:00.135  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:36:00.135  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-12 05:36:00.223  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:36:00.223  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-12 05:36:00.223  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-12 05:36:00.308  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name resolveLevel_and_idx
-12-12 05:36:00.308  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name p01
-12-12 05:36:00.308  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name p23
-12-12 05:36:00.308  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 3 name fanPointAttrib
-12-12 05:36:00.470  3758  3758 E com.android.nfc: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:36:00.552  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:36:00.552  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-12 05:36:00.693  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:36:00.694  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-12 05:36:00.844  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-12 05:36:00.844  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-12 05:36:00.844  2738  2792 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name texSubset
-12-12 05:36:01.099   520  2375 D ConnectivityService: requestNetwork for uid/pid:1000/520 asUid: 10185 activeRequest: null callbackRequest: 90 [NetworkRequest [ REQUEST id=91, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10185 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-12 05:36:01.101   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=91, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10185 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:01.101   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=91, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10185 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:01.102   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=91, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10185 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:01.102   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=91, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10185 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:01.134   520  1747 D ConnectivityService: requestNetwork for uid/pid:10185/1587 activeRequest: null callbackRequest: 92 [NetworkRequest [ REQUEST id=93, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10185 RequestorUid: 10185 RequestorPkg: com.google.android.devicelockcontroller UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-12 05:36:01.144  1587  3792 D DeviceCheckInClient: Creating instance for com.android.devicelockcontroller.debug.DeviceCheckInClientDebug
-12-12 05:36:01.153  3804  3804 E m.android.shell: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:36:01.192  1587  3820 D DeviceCheckInClientDebug: getRegisteredDeviceIdentifier: 
-12-12 05:36:01.192  1587  3820 D DeviceCheckInClientDebug: getDeviceCheckInStatus: 0
-12-12 05:36:01.193  1587  3820 D DeviceCheckInClientDebug: getDeviceCheckInStatus: 0
-12-12 05:36:01.252   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=93, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10185 RequestorUid: 10185 RequestorPkg: com.google.android.devicelockcontroller UnderlyingNetworks: Null] ]
-12-12 05:36:01.252   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=93, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10185 RequestorUid: 10185 RequestorPkg: com.google.android.devicelockcontroller UnderlyingNetworks: Null] ]
-12-12 05:36:01.252   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=93, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10185 RequestorUid: 10185 RequestorPkg: com.google.android.devicelockcontroller UnderlyingNetworks: Null] ]
-12-12 05:36:01.252   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=93, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10185 RequestorUid: 10185 RequestorPkg: com.google.android.devicelockcontroller UnderlyingNetworks: Null] ]
-12-12 05:36:01.330  2738  2792 I RustStdoutStderr: MUIS timetable refreshed: 1096 days
-12-12 05:36:01.466  3849  3849 E d.configupdater: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:36:01.760  1636  1636 D AugmentedAutofillService: handleOnConnected(): debug=true, verbose=false
-12-12 05:36:02.266   520  2347 D ConnectivityService: requestNetwork for uid/pid:10139/1862 activeRequest: null callbackRequest: 94 [NetworkRequest [ REQUEST id=95, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-12 05:36:02.267   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=95, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
-12-12 05:36:02.267   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=95, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
-12-12 05:36:02.267   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=95, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
-12-12 05:36:02.267   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=95, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
-12-12 05:36:02.374  3931  3931 E android.rkpdapp: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:36:02.741  3931  3931 D nativeloader:   com_android_uwb: libuwb_uci_jni_rust.so
-12-12 05:36:02.969   520  1170 D ConnectivityService: requestNetwork for uid/pid:1000/520 asUid: 10170 activeRequest: null callbackRequest: 96 [NetworkRequest [ REQUEST id=97, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10170 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-12 05:36:02.995   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=97, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10170 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:03.001   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=97, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10170 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:03.001   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=97, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10170 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:03.001   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=97, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10170 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:03.018   520   894 D ConnectivityService: requestNetwork for uid/pid:10170/3931 activeRequest: null callbackRequest: 98 [NetworkRequest [ REQUEST id=99, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10170 RequestorUid: 10170 RequestorPkg: com.google.android.rkpdapp UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-12 05:36:03.020   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=99, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10170 RequestorUid: 10170 RequestorPkg: com.google.android.rkpdapp UnderlyingNetworks: Null] ]
-12-12 05:36:03.020   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=99, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10170 RequestorUid: 10170 RequestorPkg: com.google.android.rkpdapp UnderlyingNetworks: Null] ]
-12-12 05:36:03.020   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=99, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10170 RequestorUid: 10170 RequestorPkg: com.google.android.rkpdapp UnderlyingNetworks: Null] ]
-12-12 05:36:03.021   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=99, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10170 RequestorUid: 10170 RequestorPkg: com.google.android.rkpdapp UnderlyingNetworks: Null] ]
-12-12 05:36:04.426   520  2377 D ConnectivityService: requestNetwork for uid/pid:1000/520 asUid: 10141 activeRequest: null callbackRequest: 100 [NetworkRequest [ REQUEST id=101, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-12 05:36:04.427   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=101, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:04.427   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=101, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:04.434   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=101, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:04.434   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=101, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:04.448   520   820 D ConnectivityService: requestNetwork for uid/pid:1000/520 asUid: 10154 activeRequest: null callbackRequest: 102 [NetworkRequest [ REQUEST id=103, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10154 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-12 05:36:04.449   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=103, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10154 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:04.449   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=103, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10154 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:04.450   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=103, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10154 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:04.450   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=103, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10154 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:04.457  4132  4132 E gs.intelligence: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:36:04.535   520  1703 D ConnectivityService: requestNetwork for uid/pid:1000/520 asUid: 10131 activeRequest: null callbackRequest: 104 [NetworkRequest [ REQUEST id=105, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-12 05:36:04.536   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=105, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:04.536   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=105, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:04.537   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=105, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:04.537   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=105, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:05.299  4187  4187 E gs.intelligence: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:36:05.830  1467  1583 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.gms.trustagent.activeunlock.primary#com.google.android.gms, using defaults.
-12-12 05:36:06.183   520  2363 D ConnectivityService: requestNetwork for uid/pid:10132/1837 activeRequest: null callbackRequest: 106 [NetworkRequest [ REQUEST id=107, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-12 05:36:06.288   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=107, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
-12-12 05:36:06.290   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=107, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
-12-12 05:36:06.290   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=107, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
-12-12 05:36:06.290   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=107, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
-12-12 05:36:06.416  1467  3562 I BlockstoreStorage: Clearing Blockstore Data for package sg.isgn.azan [CONTEXT service_id=258 ]
-12-12 05:36:06.775  1837  4304 W earchbox:search: Long monitor contention with owner ThreadPoolForeg (4303) at void org.chromium.net.X509Util.ensureInitialized()(PG:3) waiters=0 in void org.chromium.net.X509Util.ensureInitialized() for 116ms
-12-12 05:36:06.837  1044  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.security.trustagent.TrustAgentsPreferenceController
-12-12 05:36:06.842  1044  1070 V SettingsSearchProvider: com.android.settings.development.WirelessDebuggingFragment$2@9637e02 tried to add an empty non-indexable key
-12-12 05:36:07.197  1420  3760 I FontLog : Package sg.isgn.azan has no metadata [CONTEXT service_id=132 ]
-12-12 05:36:07.595  1044  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.security.trustagent.ManageTrustAgentsPreferenceController
-12-12 05:36:07.701  1044  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
-12-12 05:36:08.510  1044  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.google.android.settings.applications.specialaccess.DebuggingDataPreferenceController
-12-12 05:36:08.626  4358  4358 E droid.emergency: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:36:08.671  4377  4377 E .apps.messaging: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:36:08.791  4388  4388 E marvin.talkback: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:36:08.793  4387  4387 E .android.gms.ui: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:36:09.014  4414  4414 E nect.controller: Not starting debugger since process cannot load the jdwp agent.
-12-12 05:36:09.260   520   612 D ActivityManager: freezing 3371 com.google.android.webview:webview_apk
-12-12 05:36:09.263   520   612 D ActivityManager: freezing 3107 com.google.android.webview:webview_service
-12-12 05:36:09.282  4414  4414 D nativeloader:   com_android_uwb: libuwb_uci_jni_rust.so
-12-12 05:36:09.863   520  1953 D ConnectivityService: requestNetwork for uid/pid:1000/520 asUid: 10130 activeRequest: null callbackRequest: 109 [NetworkRequest [ REQUEST id=110, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-12 05:36:09.867   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=110, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:09.867   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=110, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:09.867   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=110, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:09.867   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=110, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
-12-12 05:36:10.277  1467  3561 I GmsDebugLogger: [53] +tflite_dynamite:-1
-12-12 05:36:10.880  4187  4289 W IndexDataConverter: Skipping index for null-key item IndexData.Builder {title: Wireless debugging,package: com.android.settings}
-12-12 05:36:11.037  4187  4289 W IndexDataConverter: Skipping index for null-key item IndexData.Builder {title: App pinning allows you to keep the current app in view until you unpin it. This feature can be used, for example, to let a trusted friend play a specific game.,package: com.android.settings}
-12-12 05:36:12.135     0     0 W binder_debug: 13 callbacks suppressed
-12-12 05:36:12.492  1467  4522 I ModuleSetMgr: Download of container feature multipackage_debug is disabled.
-12-12 05:36:12.492  1467  4522 I ModuleSetMgr: Download of container feature permissions_debug is disabled.
-12-12 05:36:12.492  1467  4522 I ModuleSetMgr: Download of container feature semanticlocation_debug is disabled.
-12-12 05:36:12.587  1467  3552 I GmsDebugLogger: [53] +maps_core:-1
-12-12 05:36:12.719  1467  3620 I ModuleSetMgr: Download of container feature multipackage_debug is disabled.
-12-12 05:36:12.719  1467  3620 I ModuleSetMgr: Download of container feature permissions_debug is disabled.
-12-12 05:36:12.719  1467  3620 I ModuleSetMgr: Download of container feature semanticlocation_debug is disabled.
-12-12 05:36:12.781   520  2375 D RecoverableKeyStoreMgr: Root of trust for recovery agent + 10131 is assigned for the first time to GoogleCloudKeyVaultServiceV1
-12-12 05:36:13.189  1467  4518 I GmsDebugLogger: [53] +vision.ocr:-1
-12-12 05:36:13.531  1467  3552 I ModuleSetMgr: Download of container feature multipackage_debug is disabled.
-12-12 05:36:13.532  1467  3552 I ModuleSetMgr: Download of container feature permissions_debug is disabled.
-12-12 05:36:13.533  1467  3552 I ModuleSetMgr: Download of container feature semanticlocation_debug is disabled.
-12-12 05:36:13.591  4187  4609 W RankingPostProcessor: A card with invalid score: content://com.google.android.settings.intelligence.modules.contextualcards.slices/suggestion/com.google.android.gms/com.google.android.gms.trustlet.onbody.discovery.OnbodyPromotionActivity
-12-12 05:36:13.988  1467  3620 I ModuleSetMgr: Download of container feature multipackage_debug is disabled.
-12-12 05:36:13.988  1467  3620 I ModuleSetMgr: Download of container feature permissions_debug is disabled.
-12-12 05:36:13.988  1467  3620 I ModuleSetMgr: Download of container feature semanticlocation_debug is disabled.
-12-12 05:36:14.257  1467  3561 I GmsDebugLogger: [101] +mlkit.ocr.common:1
-12-12 05:36:14.278  1467  3554 I PeopleInitIntentOp: Not initializing debuggability [CONTEXT service_id=5 ]
-12-12 05:36:14.408  1467  4524 I GmsDebugLogger: [53] +mlkit.barcode.ui:0
-12-12 05:36:14.622  1467  3562 I TrustedTime: Skip initializing when trusted time feature disabled. [CONTEXT service_id=326 ]
-12-12 05:36:15.257  1467  3562 I ModuleSetMgr: Download of container feature multipackage_debug is disabled.
-12-12 05:36:15.257  1467  3562 I ModuleSetMgr: Download of container feature permissions_debug is disabled.
-12-12 05:36:15.257  1467  3562 I ModuleSetMgr: Download of container feature semanticlocation_debug is disabled.
-12-12 05:36:15.531  1467  3662 I ModuleSetMgr: Download of container feature multipackage_debug is disabled.
-12-12 05:36:15.531  1467  3662 I ModuleSetMgr: Download of container feature permissions_debug is disabled.
-12-12 05:36:15.531  1467  3662 I ModuleSetMgr: Download of container feature semanticlocation_debug is disabled.
+12-12 05:47:09.975   519   808 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='sg.isgn.azan, mAppProcessToken='null'}
+12-12 05:47:10.065   851   851 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: sg.isgn.azan, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-12 05:47:10.099  3221  3221 W webview_service: Entry not found
+12-12 05:47:10.099  3221  3221 D nativeloader: Configuring clns-6 for other apk /data/app/~~hhm9TI-wpbb045hpo7GQ0w==/com.google.android.trichromelibrary_567263637-z_cMkEvMKhBGnoMkP-I9AA==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~qNIw3h2vDKlJcyho0tf7LA==/com.google.android.webview-DforB_ir4ptew_WEbkMOmw==/lib/x86_64:/data/app/~~qNIw3h2vDKlJcyho0tf7LA==/com.google.android.webview-DforB_ir4ptew_WEbkMOmw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~hhm9TI-wpbb045hpo7GQ0w==/com.google.android.trichromelibrary_567263637-z_cMkEvMKhBGnoMkP-I9AA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-12 05:47:10.103  3221  3221 D nativeloader: Configuring clns-7 for other apk /data/app/~~qNIw3h2vDKlJcyho0tf7LA==/com.google.android.webview-DforB_ir4ptew_WEbkMOmw==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~qNIw3h2vDKlJcyho0tf7LA==/com.google.android.webview-DforB_ir4ptew_WEbkMOmw==/lib/x86_64:/data/app/~~qNIw3h2vDKlJcyho0tf7LA==/com.google.android.webview-DforB_ir4ptew_WEbkMOmw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~hhm9TI-wpbb045hpo7GQ0w==/com.google.android.trichromelibrary_567263637-z_cMkEvMKhBGnoMkP-I9AA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-12 05:47:10.145  3308  3308 E ackageinstaller: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:10.174   519  1920 D ConnectivityService: requestNetwork for uid/pid:10132/1724 activeRequest: null callbackRequest: 78 [NetworkRequest [ REQUEST id=79, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-12 05:47:10.176   519   756 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=79, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
+12-12 05:47:10.176   519   756 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=79, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
+12-12 05:47:10.177   519   756 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=79, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
+12-12 05:47:10.177   519   756 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=79, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
+12-12 05:47:10.391  3221  3221 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.webview: false
+12-12 05:47:10.391  3221  3221 V GraphicsEnvironment: com.google.android.webview is not listed in per-application setting
+12-12 05:47:10.429  3221  3221 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_service
+12-12 05:47:10.503   837   870 V WindowManagerShell: Transition requested: android.os.BinderProxy@99f7552 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=sg.isgn.azan/.MainActivity } baseActivity=ComponentInfo{sg.isgn.azan/sg.isgn.azan.MainActivity} topActivity=ComponentInfo{sg.isgn.azan/sg.isgn.azan.MainActivity} origActivity=null realActivity=ComponentInfo{sg.isgn.azan/sg.isgn.azan.MainActivity} numActivities=1 lastActiveTime=47992 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@4ba8920} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{7f452d9 sg.isgn.azan.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-12 05:47:10.514   519  1910 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=sg.isgn.azan/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-12 05:47:10.597   519  2559 D ConnectivityService: registerNetworkAgent NetworkAgentInfo{network{101}  handle{437197393933}  ni{MOBILE[HSPA] CONNECTING extra: epc.tmobile.com} created=2026-12-12T05:47:10.571Z Score(Policies :  ; KeepConnected : 0)   lp{{LinkAddresses: [ ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ ]}}  nc{[ Transports: CELLULAR Capabilities: MMS&SUPL&DUN&FOTA&IMS&CBS&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=14Kbps LinkDnBandwidth>=14Kbps Specifier: <TelephonyNetworkSpecifier [mSubId = 1]> SubscriptionIds: {1} UnderlyingNetworks: Null]}  factorySerialNumber=4}
+12-12 05:47:10.617   519  2400 D ConnectivityService: requestNetwork for uid/pid:1000/519 asUid: 10148 activeRequest: null callbackRequest: 81 [NetworkRequest [ REQUEST id=82, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10148 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-12 05:47:10.643   519   914 D CoreBackPreview: Window{d7e1de2 u0 Splash Screen sg.isgn.azan}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9ad66dd, mPriority=0, mIsAnimationCallback=false}
+12-12 05:47:10.665  3370  3370 I sg.isgn.azan: Using CollectorTypeCC GC.
+12-12 05:47:10.668   519   756 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=82, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10148 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:10.668   519   756 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=82, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10148 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:10.668   519   756 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=82, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10148 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:10.668   519   756 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=82, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10148 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:10.720   519   539 V WindowManager: Sent Transition #6 createdAt=12-12 05:47:10.472 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=sg.isgn.azan/.MainActivity } baseActivity=ComponentInfo{sg.isgn.azan/sg.isgn.azan.MainActivity} topActivity=ComponentInfo{sg.isgn.azan/sg.isgn.azan.MainActivity} origActivity=null realActivity=ComponentInfo{sg.isgn.azan/sg.isgn.azan.MainActivity} numActivities=1 lastActiveTime=47992 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{8c831e5 Task{10f47e0 #8 type=standard A=10192:sg.isgn.azan}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{88f34ba sg.isgn.azan.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-12 05:47:10.722   519   539 V WindowManager:     info={id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{8c831e5 Task{10f47e0 #8 type=standard A=10192:sg.isgn.azan}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x204fc29 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{8e64f6b Task{22e8f10 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x755cd76 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-12 05:47:10.724  3370  3370 W sg.isgn.azan: Unexpected CPU variant for x86: x86_64.
+12-12 05:47:10.724  3370  3370 W sg.isgn.azan: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 05:47:10.725   837   870 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@5a5, appThread = android.app.IApplicationThread$Stub$Proxy@458dd7a, debugName = LauncherToDream }}
+12-12 05:47:10.725   837   870 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@3ada92b, appThread = android.app.IApplicationThread$Stub$Proxy@cbe5188, debugName = QuickstepLaunchHome }}
+12-12 05:47:10.727  3370  3370 E sg.isgn.azan: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:10.812   519   550 I ActivityManager: Start proc 3370:sg.isgn.azan/u0a192 for next-top-activity {sg.isgn.azan/sg.isgn.azan.MainActivity}
+12-12 05:47:10.967  3370  3370 D nativeloader: Configuring clns-6 for other apk /data/app/~~PXBLB60J_L4E9HFbBPzk-g==/sg.isgn.azan-Slt8wb_RCC8h3Q19G5duzA==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~PXBLB60J_L4E9HFbBPzk-g==/sg.isgn.azan-Slt8wb_RCC8h3Q19G5duzA==/lib/x86_64:/data/app/~~PXBLB60J_L4E9HFbBPzk-g==/sg.isgn.azan-Slt8wb_RCC8h3Q19G5duzA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/sg.isgn.azan
+12-12 05:47:10.992   519   549 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService
+12-12 05:47:10.992   519   549 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-12 05:47:11.002  3370  3370 V GraphicsEnvironment: ANGLE GameManagerService for sg.isgn.azan: false
+12-12 05:47:11.003  3370  3370 V GraphicsEnvironment: sg.isgn.azan is not listed in per-application setting
+12-12 05:47:11.055   519   549 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.trust.TrustManagerService
+12-12 05:47:11.055   519   549 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.trust.TrustManagerService took to complete: 0ms
+12-12 05:47:11.822  3418  3418 E android.traceur: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:12.039  1465  3226 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.gms.trustlet_onbody, using defaults.
+12-12 05:47:12.087  1416  3415 W bwft    : Succeeded but not registered: com.google.android.gms.trustlet_onbody [CONTEXT service_id=51 ]
+12-12 05:47:12.088   519  1673 D ConnectivityService: requestNetwork for uid/pid:1000/519 asUid: 10134 activeRequest: null callbackRequest: 84 [NetworkRequest [ REQUEST id=85, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10134 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-12 05:47:12.103   519   756 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=85, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10134 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:12.103   519   756 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=85, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10134 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:12.103   519   756 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=85, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10134 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:12.103   519   756 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=85, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10134 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:12.175   519   914 D CoreBackPreview: Window{df492 u0 sg.isgn.azan/sg.isgn.azan.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5f8a6db, mPriority=0, mIsAnimationCallback=false}
+12-12 05:47:12.502  3481  3481 E timeinitializer: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:12.509   519  2559 D ConnectivityService: requestNetwork for uid/pid:10131/2970 activeRequest: null callbackRequest: 86 [NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-12 05:47:12.511   519   756 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+12-12 05:47:12.513   519   756 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+12-12 05:47:12.526   519   756 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+12-12 05:47:12.526   519   756 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+12-12 05:47:12.629  1465  2974 I ModuleSetMgr: Download of container feature multipackage_debug is disabled.
+12-12 05:47:12.629  1465  2974 I ModuleSetMgr: Download of container feature permissions_debug is disabled.
+12-12 05:47:12.629  1465  2974 I ModuleSetMgr: Download of container feature semanticlocation_debug is disabled.
+12-12 05:47:12.693  1050  1050 D CarrierSvcBindHelper: onPackageAdded: sg.isgn.azan
+12-12 05:47:12.720  1050  1350 D ImsResolver: maybeAddedImsService, packageName: sg.isgn.azan
+12-12 05:47:12.721  1050  1050 D CarrierSvcBindHelper: onPackageModified: sg.isgn.azan
+12-12 05:47:12.855  1050  1350 D ImsResolver: maybeAddedImsService, packageName: sg.isgn.azan
+12-12 05:47:12.971  3370  3370 I WebViewFactory: Loading com.google.android.webview version 113.0.5672.136 (code 567263637)
+12-12 05:47:12.986  3370  3370 W sg.isgn.azan: Entry not found
+12-12 05:47:12.987  3370  3370 D nativeloader: Configuring clns-7 for other apk /data/app/~~hhm9TI-wpbb045hpo7GQ0w==/com.google.android.trichromelibrary_567263637-z_cMkEvMKhBGnoMkP-I9AA==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~qNIw3h2vDKlJcyho0tf7LA==/com.google.android.webview-DforB_ir4ptew_WEbkMOmw==/lib/x86_64:/data/app/~~qNIw3h2vDKlJcyho0tf7LA==/com.google.android.webview-DforB_ir4ptew_WEbkMOmw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~hhm9TI-wpbb045hpo7GQ0w==/com.google.android.trichromelibrary_567263637-z_cMkEvMKhBGnoMkP-I9AA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-12 05:47:13.003  3370  3370 D nativeloader: Configuring clns-8 for other apk /data/app/~~qNIw3h2vDKlJcyho0tf7LA==/com.google.android.webview-DforB_ir4ptew_WEbkMOmw==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~qNIw3h2vDKlJcyho0tf7LA==/com.google.android.webview-DforB_ir4ptew_WEbkMOmw==/lib/x86_64:/data/app/~~qNIw3h2vDKlJcyho0tf7LA==/com.google.android.webview-DforB_ir4ptew_WEbkMOmw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~hhm9TI-wpbb045hpo7GQ0w==/com.google.android.trichromelibrary_567263637-z_cMkEvMKhBGnoMkP-I9AA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-12 05:47:13.013   519   539 I ActivityTaskManager: Displayed sg.isgn.azan/.MainActivity for user 0: +2s478ms
+12-12 05:47:13.032   519  2559 W InputManager-JNI: Input channel object 'd7e1de2 Splash Screen sg.isgn.azan (client)' was disposed without first being removed with the input manager!
+12-12 05:47:13.034   519  1639 D CoreBackPreview: Window{d7e1de2 u0 Splash Screen sg.isgn.azan EXITING}: Setting back callback null
+12-12 05:47:13.499  3370  3553 I cr_VariationsUtils: Failed reading seed file "/data/user/0/sg.isgn.azan/app_webview/variations_seed_new"
+12-12 05:47:13.499  3370  3553 I cr_VariationsUtils: Failed reading seed file "/data/user/0/sg.isgn.azan/app_webview/variations_seed"
+12-12 05:47:13.699  1608  1608 I AiAiEcho: AppFetcherImplV2 updateApps package:[sg.isgn.azan], userId:[0], reason:[package is added.].
+12-12 05:47:13.730  1608  1608 I AiAiEcho: AppFetcherImpl onPackageChanged sg.isgn.azan.
+12-12 05:47:13.731  1608  3412 I AiAiEcho: AppIndexer Package:[sg.isgn.azan] UserProfile:[0] Enabled:[true].
+12-12 05:47:13.731  1608  3412 I AiAiEcho: AppFetcherImplV2 updateApps package:[sg.isgn.azan], userId:[0], reason:[package is updated.].
+12-12 05:47:13.901   519   539 I GnssNetworkConnectivityHandler: updateNetworkState, state=CLOSED, connected=true, network=101, capabilities=[ Transports: CELLULAR Capabilities: MMS&SUPL&DUN&FOTA&IMS&CBS&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=14Kbps LinkDnBandwidth>=14Kbps Specifier: <TelephonyNetworkSpecifier [mSubId = 1]> SubscriptionIds: {1} UnderlyingNetworks: Null], availableNetworkCount: 2
+12-12 05:47:14.151  3579  3579 E android.camera2: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:14.171   983   990 I webview_zygote: Background concurrent copying GC freed 6831(322KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 1966KB/3933KB, paused 88us,4us total 117.672ms
+12-12 05:47:14.229  3370  3608 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-12 05:47:14.229  3370  3448 I RustStdoutStderr: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-12 05:47:14.514   519   550 I ActivityManager: Start proc 3639:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {sg.isgn.azan/org.chromium.content.app.SandboxedProcessService0:0}
+12-12 05:47:14.585   519  1673 D ConnectivityService: requestNetwork for uid/pid:10131/1416 activeRequest: null callbackRequest: 89 [NetworkRequest [ REQUEST id=90, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-12 05:47:14.595   519   756 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=90, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+12-12 05:47:14.597   519   756 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=90, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+12-12 05:47:14.598   519   756 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=90, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+12-12 05:47:14.603   519   756 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=90, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+12-12 05:47:14.607   519  2566 D ConnectivityService: requestNetwork for uid/pid:10128/2662 activeRequest: null callbackRequest: 91 [NetworkRequest [ REQUEST id=92, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-12 05:47:14.688  3639  3639 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:14.739   519   756 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=92, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-12 05:47:14.744   519   756 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=92, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-12 05:47:14.757   519   756 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=92, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-12 05:47:14.800   519   756 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=92, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-12 05:47:14.877  3653  3653 E android.rkpdapp: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:14.884  3673  3673 I iew:webview_apk: Using CollectorTypeCC GC.
+12-12 05:47:14.885  3673  3673 W iew:webview_apk: Unexpected CPU variant for x86: x86_64.
+12-12 05:47:14.885  3673  3673 W iew:webview_apk: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 05:47:14.893  3673  3673 E iew:webview_apk: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:14.902   519   534 D ConnectivityService: requestNetwork for uid/pid:1000/519 asUid: 10117 activeRequest: null callbackRequest: 94 [NetworkRequest [ REQUEST id=95, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10117 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-12 05:47:14.904   519   756 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=95, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10117 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:14.904   519   756 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=95, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10117 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:14.904   519   756 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=95, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10117 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:14.904   519   756 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=95, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10117 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:14.914   519   550 I ActivityManager: Start proc 3673:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-12 05:47:14.998  3673  3673 W iew:webview_apk: Entry not found
+12-12 05:47:14.998  3673  3673 D nativeloader: Configuring clns-6 for other apk /data/app/~~hhm9TI-wpbb045hpo7GQ0w==/com.google.android.trichromelibrary_567263637-z_cMkEvMKhBGnoMkP-I9AA==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~qNIw3h2vDKlJcyho0tf7LA==/com.google.android.webview-DforB_ir4ptew_WEbkMOmw==/lib/x86_64:/data/app/~~qNIw3h2vDKlJcyho0tf7LA==/com.google.android.webview-DforB_ir4ptew_WEbkMOmw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~hhm9TI-wpbb045hpo7GQ0w==/com.google.android.trichromelibrary_567263637-z_cMkEvMKhBGnoMkP-I9AA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-12 05:47:15.005  3673  3673 D nativeloader: Configuring clns-7 for other apk /data/app/~~qNIw3h2vDKlJcyho0tf7LA==/com.google.android.webview-DforB_ir4ptew_WEbkMOmw==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~qNIw3h2vDKlJcyho0tf7LA==/com.google.android.webview-DforB_ir4ptew_WEbkMOmw==/lib/x86_64:/data/app/~~qNIw3h2vDKlJcyho0tf7LA==/com.google.android.webview-DforB_ir4ptew_WEbkMOmw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~hhm9TI-wpbb045hpo7GQ0w==/com.google.android.trichromelibrary_567263637-z_cMkEvMKhBGnoMkP-I9AA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-12 05:47:15.041  3673  3673 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.webview: false
+12-12 05:47:15.042  3673  3673 V GraphicsEnvironment: com.google.android.webview is not listed in per-application setting
+12-12 05:47:15.143  3639  3639 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-12 05:47:15.165  3653  3653 D nativeloader:   com_android_uwb: libuwb_uci_jni_rust.so
+12-12 05:47:15.176  3707  3707 E droid.dynsystem: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:15.184  3673  3673 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_apk
+12-12 05:47:15.228  1608  1608 D AugmentedAutofillService: handleOnConnected(): debug=true, verbose=false
+12-12 05:47:15.268   519   623 I InputDispatcher: df492 sg.isgn.azan/sg.isgn.azan.MainActivity (server) spent 2244ms processing FocusEvent(hasFocus=true)
+12-12 05:47:15.618   519  2260 I ImeTracker: sg.isgn.azan:461f14a: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 05:47:15.618   519  2260 I ImeTracker: sg.isgn.azan:461f14a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 05:47:15.629  1551  1551 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sg.isgn.azan fieldId=0 fieldName=null extras=null}, false)
+12-12 05:47:15.814  3795  3795 E ystem:dynsystem: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:16.050  3673  3830 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-12 05:47:16.067  3852  3852 E .intentresolver: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:16.521   519  3878 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.webkit.WebViewUpdateService
+12-12 05:47:16.521   519  3878 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-12 05:47:16.634  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
+12-12 05:47:16.638  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
+12-12 05:47:16.638  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inCircleEdge
+12-12 05:47:16.711   519  3879 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.trust.TrustManagerService
+12-12 05:47:16.711   519  3879 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.trust.TrustManagerService took to complete: 0ms
+12-12 05:47:16.763  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name a_vertex
+12-12 05:47:16.884  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:16.887  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:17.131  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:17.131  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:17.311  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:17.311  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:17.453  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:17.453  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:17.536  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:17.536  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
+12-12 05:47:17.536  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
+12-12 05:47:17.683  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:17.683  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:17.705  3905  3905 E com.android.nfc: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:17.868  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name resolveLevel_and_idx
+12-12 05:47:17.868  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name p01
+12-12 05:47:17.869  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name p23
+12-12 05:47:17.869  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 3 name fanPointAttrib
+12-12 05:47:17.869  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:17.869  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:18.090  3370  3370 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(186)] Invalid first_paint (unset) for first_contentful_paint 1.862 s
+12-12 05:47:18.091  3370  3448 I RustStdoutStderr: [ERROR:page_load_metrics_update_dispatcher.cc(186)] Invalid first_paint (unset) for first_contentful_paint 1.862 s
+12-12 05:47:18.126  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:18.127  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
+12-12 05:47:18.278  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:18.278  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
+12-12 05:47:18.310   837   870 V WindowManagerShell: Transition requested: android.os.BinderProxy@12fda30 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=sg.isgn.azan/.MainActivity } baseActivity=ComponentInfo{sg.isgn.azan/sg.isgn.azan.MainActivity} topActivity=ComponentInfo{com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} origActivity=null realActivity=ComponentInfo{sg.isgn.azan/sg.isgn.azan.MainActivity} numActivities=2 lastActiveTime=55822 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@6fab6a9} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{c1d742e com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-12 05:47:18.319  3370  3370 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(186)] Invalid first_paint (unset) for first_contentful_paint 1.862 s
+12-12 05:47:18.319  3370  3448 I RustStdoutStderr: [ERROR:page_load_metrics_update_dispatcher.cc(186)] Invalid first_paint (unset) for first_contentful_paint 1.862 s
+12-12 05:47:18.363  3370  3948 D ProfileInstaller: Installing profile for sg.isgn.azan
+12-12 05:47:18.395  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name fillBounds
+12-12 05:47:18.398  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
+12-12 05:47:18.398  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name locations
+12-12 05:47:18.399  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 3 name sizeInAtlas
+12-12 05:47:18.522  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:18.524  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:18.630  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
+12-12 05:47:18.631  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
+12-12 05:47:18.631  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inTextureCoords
+12-12 05:47:19.003  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name pts01Attr
+12-12 05:47:19.003  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name pts23Attr
+12-12 05:47:19.003  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name argsAttr
+12-12 05:47:19.564   837   870 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@5a5, appThread = android.app.IApplicationThread$Stub$Proxy@458dd7a, debugName = LauncherToDream }}
+12-12 05:47:19.564   837   870 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@3ada92b, appThread = android.app.IApplicationThread$Stub$Proxy@cbe5188, debugName = QuickstepLaunchHome }}
+12-12 05:47:19.606   519   539 V WindowManager: Sent Transition #7 createdAt=12-12 05:47:18.212 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=sg.isgn.azan/.MainActivity } baseActivity=ComponentInfo{sg.isgn.azan/sg.isgn.azan.MainActivity} topActivity=ComponentInfo{com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} origActivity=null realActivity=ComponentInfo{sg.isgn.azan/sg.isgn.azan.MainActivity} numActivities=2 lastActiveTime=55822 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{8c831e5 Task{10f47e0 #8 type=standard A=10192:sg.isgn.azan}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{fe80191 com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-12 05:47:19.808  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
+12-12 05:47:19.808  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
+12-12 05:47:19.808  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inCircleEdge
+12-12 05:47:20.417  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:20.417  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:20.650  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:20.650  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:20.958  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:20.958  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:21.127  4001  4001 E m.android.shell: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:21.217  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:21.217  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:21.572  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:21.572  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
+12-12 05:47:21.775  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:21.775  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
+12-12 05:47:21.775  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
+12-12 05:47:22.044  4025  4025 E d.configupdater: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:22.189  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name matrix2d
+12-12 05:47:22.189  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name translate
+12-12 05:47:22.189  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name pathBounds
+12-12 05:47:22.252   519  1673 D ConnectivityService: requestNetwork for uid/pid:1000/519 asUid: 10190 activeRequest: null callbackRequest: 96 [NetworkRequest [ REQUEST id=97, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10190 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-12 05:47:22.255   519   756 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=97, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10190 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:22.256   519   756 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=97, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10190 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:22.256   519   756 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=97, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10190 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:22.256   519   756 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=97, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10190 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:22.297   519  1925 D ConnectivityService: requestNetwork for uid/pid:10190/1682 activeRequest: null callbackRequest: 98 [NetworkRequest [ REQUEST id=99, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10190 RequestorUid: 10190 RequestorPkg: com.google.android.devicelockcontroller UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-12 05:47:22.304   519   756 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=99, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10190 RequestorUid: 10190 RequestorPkg: com.google.android.devicelockcontroller UnderlyingNetworks: Null] ]
+12-12 05:47:22.304  1682  4036 D DeviceCheckInClient: Creating instance for com.android.devicelockcontroller.debug.DeviceCheckInClientDebug
+12-12 05:47:22.304   519   756 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=99, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10190 RequestorUid: 10190 RequestorPkg: com.google.android.devicelockcontroller UnderlyingNetworks: Null] ]
+12-12 05:47:22.304   519   756 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=99, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10190 RequestorUid: 10190 RequestorPkg: com.google.android.devicelockcontroller UnderlyingNetworks: Null] ]
+12-12 05:47:22.313  1682  4093 D DeviceCheckInClientDebug: getRegisteredDeviceIdentifier: 
+12-12 05:47:22.315  1682  4093 D DeviceCheckInClientDebug: getDeviceCheckInStatus: 0
+12-12 05:47:22.315  1682  4093 D DeviceCheckInClientDebug: getDeviceCheckInStatus: 0
+12-12 05:47:22.374   519   756 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=99, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10190 RequestorUid: 10190 RequestorPkg: com.google.android.devicelockcontroller UnderlyingNetworks: Null] ]
+12-12 05:47:22.417  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:22.417  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:22.417  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name texSubset
+12-12 05:47:22.609  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:22.609  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
+12-12 05:47:22.609  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
+12-12 05:47:22.609  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 3 name texSubset
+12-12 05:47:22.677   519  2582 D ConnectivityService: requestNetwork for uid/pid:1000/519 asUid: 10178 activeRequest: null callbackRequest: 100 [NetworkRequest [ REQUEST id=101, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10178 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-12 05:47:22.678   519   756 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=101, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10178 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:22.678   519   756 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=101, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10178 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:22.678   519   756 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=101, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10178 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:22.678   519   756 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=101, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10178 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:22.691   519   915 D ConnectivityService: requestNetwork for uid/pid:10178/3653 activeRequest: null callbackRequest: 102 [NetworkRequest [ REQUEST id=103, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10178 RequestorUid: 10178 RequestorPkg: com.google.android.rkpdapp UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-12 05:47:22.693   519   756 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=103, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10178 RequestorUid: 10178 RequestorPkg: com.google.android.rkpdapp UnderlyingNetworks: Null] ]
+12-12 05:47:22.693   519   756 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=103, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10178 RequestorUid: 10178 RequestorPkg: com.google.android.rkpdapp UnderlyingNetworks: Null] ]
+12-12 05:47:22.693   519   756 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=103, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10178 RequestorUid: 10178 RequestorPkg: com.google.android.rkpdapp UnderlyingNetworks: Null] ]
+12-12 05:47:22.693   519   756 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=103, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10178 RequestorUid: 10178 RequestorPkg: com.google.android.rkpdapp UnderlyingNetworks: Null] ]
+12-12 05:47:22.804  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name radii_selector
+12-12 05:47:22.804  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name corner_and_radius_outsets
+12-12 05:47:22.804  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name aa_bloat_and_coverage
+12-12 05:47:22.804  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 3 name radii_x
+12-12 05:47:22.804  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 4 name radii_y
+12-12 05:47:22.804  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 5 name skew
+12-12 05:47:22.804  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 6 name translate_and_localrotate
+12-12 05:47:22.804  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 7 name color
+12-12 05:47:23.126  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:23.126  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:23.216  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:23.216  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
+12-12 05:47:23.216  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
+12-12 05:47:23.388   519   623 W InputDispatcher: Window df492 sg.isgn.azan/sg.isgn.azan.MainActivity (server) is unresponsive: df492 sg.isgn.azan/sg.isgn.azan.MainActivity (server) is not responding. Waited 5007ms for FocusEvent(hasFocus=false)
+12-12 05:47:23.388   519   623 W InputDispatcher: Canceling events for df492 sg.isgn.azan/sg.isgn.azan.MainActivity (server) because it is unresponsive
+12-12 05:47:23.393   519  1723 D ConnectivityService: requestNetwork for uid/pid:1000/519 asUid: 10131 activeRequest: null callbackRequest: 104 [NetworkRequest [ REQUEST id=105, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-12 05:47:23.395   519   756 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=105, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:23.398   519   756 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=105, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:23.398   519   756 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=105, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:23.399   519   756 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=105, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:23.407  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name radii_selector
+12-12 05:47:23.407  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name corner_and_radius_outsets
+12-12 05:47:23.407  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name aa_bloat_and_coverage
+12-12 05:47:23.407  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 3 name radii_x
+12-12 05:47:23.407  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 4 name radii_y
+12-12 05:47:23.407  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 5 name skew
+12-12 05:47:23.407  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 6 name translate_and_localrotate
+12-12 05:47:23.407  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 7 name color
+12-12 05:47:23.437   519   623 I WindowManager: ANR in Window{df492 u0 sg.isgn.azan/sg.isgn.azan.MainActivity}. Reason:Input dispatching timed out (df492 sg.isgn.azan/sg.isgn.azan.MainActivity (server) is not responding. Waited 5007ms for FocusEvent(hasFocus=false))
+12-12 05:47:23.456   519  2596 D ConnectivityService: requestNetwork for uid/pid:10139/1728 activeRequest: null callbackRequest: 106 [NetworkRequest [ REQUEST id=107, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-12 05:47:23.469   519   756 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=107, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-12 05:47:23.469   519   756 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=107, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-12 05:47:23.469   519   756 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=107, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-12 05:47:23.469   519   756 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=107, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-12 05:47:23.668   519  4152 I system_server: libdebuggerd_client: started dumping process 3370
+12-12 05:47:23.681  4159  4159 E gs.intelligence: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:23.681   192   192 I tombstoned: registered intercept for pid 3370 and type kDebuggerdJavaBacktrace
+12-12 05:47:23.682  1608  1608 D AugmentedAutofillService: handleOnConnected(): debug=true, verbose=false
+12-12 05:47:23.685  3370  3379 I sg.isgn.azan: Thread[2,tid=3379,WaitingInMainSignalCatcherLoop,Thread*=0x79e786a6d7b0,peer=0x12d400f0,"Signal Catcher"]: reacting to signal 3
+12-12 05:47:23.685  3370  3379 I sg.isgn.azan: 
+12-12 05:47:23.826  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name pts01Attr
+12-12 05:47:23.826  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name pts23Attr
+12-12 05:47:23.826  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name argsAttr
+12-12 05:47:23.955   192   192 I tombstoned: found intercept fd 512 for pid 3370 and type kDebuggerdJavaBacktrace
+12-12 05:47:23.956  3370  3379 I sg.isgn.azan: Wrote stack traces to tombstoned
+12-12 05:47:23.960   519  4152 I system_server: libdebuggerd_client: done dumping process 3370
+12-12 05:47:23.966   519  4153 I system_server: libdebuggerd_client: started dumping process 519
+12-12 05:47:23.966   192   192 I tombstoned: registered intercept for pid 519 and type kDebuggerdJavaBacktrace
+12-12 05:47:24.201   192   192 I tombstoned: found intercept fd 512 for pid 519 and type kDebuggerdJavaBacktrace
+12-12 05:47:24.202   519  4153 I system_server: libdebuggerd_client: done dumping process 519
+12-12 05:47:24.208   519  4153 I system_server: libdebuggerd_client: started dumping process 1677
+12-12 05:47:24.208   192   192 I tombstoned: registered intercept for pid 1677 and type kDebuggerdJavaBacktrace
+12-12 05:47:24.361   192   192 I tombstoned: found intercept fd 512 for pid 1677 and type kDebuggerdJavaBacktrace
+12-12 05:47:24.362   519  4153 I system_server: libdebuggerd_client: done dumping process 1677
+12-12 05:47:24.364   519  4153 I system_server: libdebuggerd_client: started dumping process 1050
+12-12 05:47:24.364   192   192 I tombstoned: registered intercept for pid 1050 and type kDebuggerdJavaBacktrace
+12-12 05:47:24.429   192   192 I tombstoned: found intercept fd 512 for pid 1050 and type kDebuggerdJavaBacktrace
+12-12 05:47:24.430   519  4153 I system_server: libdebuggerd_client: done dumping process 1050
+12-12 05:47:24.432   519  4153 I system_server: libdebuggerd_client: started dumping process 1027
+12-12 05:47:24.432   192   192 I tombstoned: registered intercept for pid 1027 and type kDebuggerdJavaBacktrace
+12-12 05:47:24.446   192   192 I tombstoned: found intercept fd 512 for pid 1027 and type kDebuggerdJavaBacktrace
+12-12 05:47:24.447   519  4153 I system_server: libdebuggerd_client: done dumping process 1027
+12-12 05:47:24.448   519  4153 I system_server: libdebuggerd_client: started dumping process 1002
+12-12 05:47:24.448   192   192 I tombstoned: registered intercept for pid 1002 and type kDebuggerdJavaBacktrace
+12-12 05:47:24.465   192   192 I tombstoned: found intercept fd 512 for pid 1002 and type kDebuggerdJavaBacktrace
+12-12 05:47:24.466   519  4153 I system_server: libdebuggerd_client: done dumping process 1002
+12-12 05:47:24.476   519  4153 I system_server: libdebuggerd_client: started dumping process 837
+12-12 05:47:24.481   192   192 I tombstoned: registered intercept for pid 837 and type kDebuggerdJavaBacktrace
+12-12 05:47:24.611  1465  3919 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.gms.trustagent.activeunlock.primary#com.google.android.gms, using defaults.
+12-12 05:47:24.665  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:24.665  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
+12-12 05:47:24.740   192   192 I tombstoned: found intercept fd 512 for pid 837 and type kDebuggerdJavaBacktrace
+12-12 05:47:24.741   519  4153 I system_server: libdebuggerd_client: done dumping process 837
+12-12 05:47:24.745   519  4153 I system_server: libdebuggerd_client: started dumping process 1465
+12-12 05:47:24.745   192   192 I tombstoned: registered intercept for pid 1465 and type kDebuggerdJavaBacktrace
+12-12 05:47:24.869   192   192 I tombstoned: found intercept fd 512 for pid 1465 and type kDebuggerdJavaBacktrace
+12-12 05:47:24.870   519  4153 I system_server: libdebuggerd_client: done dumping process 1465
+12-12 05:47:24.874   519  4153 I system_server: libdebuggerd_client: started dumping process 1416
+12-12 05:47:24.874   192   192 I tombstoned: registered intercept for pid 1416 and type kDebuggerdJavaBacktrace
+12-12 05:47:24.943  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
+12-12 05:47:24.943  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
+12-12 05:47:24.943  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inCircleEdge
+12-12 05:47:25.011   192   192 I tombstoned: found intercept fd 512 for pid 1416 and type kDebuggerdJavaBacktrace
+12-12 05:47:25.020   519  4153 I system_server: libdebuggerd_client: done dumping process 1416
+12-12 05:47:25.031   519  4153 E ActivityManager: ANR in sg.isgn.azan (sg.isgn.azan/.MainActivity)
+12-12 05:47:25.031   519  4153 E ActivityManager: Reason: Input dispatching timed out (df492 sg.isgn.azan/sg.isgn.azan.MainActivity (server) is not responding. Waited 5007ms for FocusEvent(hasFocus=false))
+12-12 05:47:25.031   519  4153 E ActivityManager: Parent: sg.isgn.azan/.MainActivity
+12-12 05:47:25.031   519  4153 E ActivityManager:   87% 3370/sg.isgn.azan: 13% user + 73% kernel / faults: 1082 minor 134 major
+12-12 05:47:25.032   519  4153 E ActivityManager:     2.6% 3461/ChromiumNet: 2.6% user + 0% kernel
+12-12 05:47:25.044  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:25.044  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:25.126   519  4153 D ActivityManager: Completed ANR of sg.isgn.azan in 1578ms, latency 112ms
+12-12 05:47:25.180  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:25.180  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:25.324   519   540 D CoreBackPreview: Window{3a69643 u0 Application Not Responding: sg.isgn.azan}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.WindowOnBackInvokedDispatcher$OnBackInvokedCallbackWrapper@c817b31, mPriority=0, mIsAnimationCallback=false}
+12-12 05:47:25.527  4271  4271 E gs.intelligence: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:25.562  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:25.562  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:25.562  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name texSubset
+12-12 05:47:25.832  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:25.832  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
+12-12 05:47:25.921  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name a_vertex
+12-12 05:47:26.018  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:26.018  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:26.100  3370  3448 I RustStdoutStderr: MUIS timetable refreshed: 1096 days
+12-12 05:47:26.425   519  4285 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[azan]#0) as ready
+12-12 05:47:26.428   519  4285 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[azan]#1) as ready
+12-12 05:47:26.431   519  1826 D ConnectivityService: requestNetwork for uid/pid:1000/519 asUid: 10154 activeRequest: null callbackRequest: 108 [NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10154 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-12 05:47:26.458   519   756 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10154 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:26.459   519   756 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10154 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:26.460   519   756 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10154 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:26.460   519   756 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10154 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:26.475   519   610 D ActivityManager: freezing 3673 com.google.android.webview:webview_apk
+12-12 05:47:26.475   519   610 D ActivityManager: freezing 3221 com.google.android.webview:webview_service
+12-12 05:47:26.764  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:26.764  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:27.127  1051  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
+12-12 05:47:27.216  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:27.216  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:27.355  1051  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.security.trustagent.TrustAgentsPreferenceController
+12-12 05:47:27.365  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:27.365  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:27.431  1051  1070 V SettingsSearchProvider: com.android.settings.development.WirelessDebuggingFragment$2@f419496 tried to add an empty non-indexable key
+12-12 05:47:27.441  1051  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.security.trustagent.ManageTrustAgentsPreferenceController
+12-12 05:47:27.469  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:27.469  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
+12-12 05:47:27.469  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
+12-12 05:47:27.488  1051  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.google.android.settings.applications.specialaccess.DebuggingDataPreferenceController
+12-12 05:47:27.585  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name resolveLevel_and_idx
+12-12 05:47:27.587  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name p01
+12-12 05:47:27.587  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name p23
+12-12 05:47:27.587  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 3 name fanPointAttrib
+12-12 05:47:27.889  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:27.889  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:28.045  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+12-12 05:47:28.045  3370  3448 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+12-12 05:47:28.157   519   912 D ConnectivityService: requestNetwork for uid/pid:1000/519 asUid: 10140 activeRequest: null callbackRequest: 110 [NetworkRequest [ REQUEST id=111, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10140 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-12 05:47:28.161   519   756 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=111, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10140 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:28.162   519   756 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=111, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10140 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:28.163   519   756 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=111, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10140 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:28.163   519   756 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=111, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10140 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:28.223  3370  3370 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(186)] Invalid first_paint 2.528 s for first_contentful_paint 1.862 s
+12-12 05:47:28.223   519   623 I InputDispatcher: df492 sg.isgn.azan/sg.isgn.azan.MainActivity (server) spent 9858ms processing FocusEvent(hasFocus=false)
+12-12 05:47:28.224   519   540 D CoreBackPreview: Window{3a69643 u0 Application Not Responding: sg.isgn.azan}: Setting back callback null
+12-12 05:47:28.227   519   540 W InputManager-JNI: Input channel object '3a69643 Application Not Responding: sg.isgn.azan (client)' was disposed without first being removed with the input manager!
+12-12 05:47:28.228  3370  3448 I RustStdoutStderr: [ERROR:page_load_metrics_update_dispatcher.cc(186)] Invalid first_paint 2.528 s for first_contentful_paint 1.862 s
+12-12 05:47:28.627  1416  4193 I FontLog : Package sg.isgn.azan has no metadata [CONTEXT service_id=132 ]
+12-12 05:47:28.646  1465  3225 I BlockstoreStorage: Clearing Blockstore Data for package sg.isgn.azan [CONTEXT service_id=258 ]
+12-12 05:47:29.413  4415  4415 E droid.emergency: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:29.415  4422  4422 E .apps.messaging: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:29.595  4431  4431 E .android.gms.ui: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:29.607  4435  4435 E nect.controller: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:29.610  4438  4438 E marvin.talkback: Not starting debugger since process cannot load the jdwp agent.
+12-12 05:47:29.765  4435  4435 D nativeloader:   com_android_uwb: libuwb_uci_jni_rust.so
+12-12 05:47:30.756   519  2582 D ConnectivityService: requestNetwork for uid/pid:1000/519 asUid: 10129 activeRequest: null callbackRequest: 112 [NetworkRequest [ REQUEST id=113, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10129 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-12 05:47:30.760   519   756 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=113, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10129 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:30.760   519   756 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=113, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10129 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:30.760   519   756 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=113, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10129 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:30.760   519   756 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=113, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10129 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 05:47:31.356  1465  4232 I GmsDebugLogger: [53] +tflite_dynamite:-1
+12-12 05:47:31.951  4271  4336 W IndexDataConverter: Skipping index for null-key item IndexData.Builder {title: Wireless debugging,package: com.android.settings}
+12-12 05:47:32.159  4271  4336 W IndexDataConverter: Skipping index for null-key item IndexData.Builder {title: App pinning allows you to keep the current app in view until you unpin it. This feature can be used, for example, to let a trusted friend play a specific game.,package: com.android.settings}
+12-12 05:47:32.755     0     0 W binder_debug: 11 callbacks suppressed
+12-12 05:47:33.654  1465  3915 I GmsDebugLogger: [53] +maps_core:-1
+12-12 05:47:34.078  4271  4642 W RankingPostProcessor: A card with invalid score: content://com.google.android.settings.intelligence.modules.contextualcards.slices/suggestion/com.google.android.gms/com.google.android.gms.trustlet.onbody.discovery.OnbodyPromotionActivity
+12-12 05:47:34.583  1465  3915 I PeopleInitIntentOp: Not initializing debuggability [CONTEXT service_id=5 ]
+12-12 05:47:34.605  1465  4601 I GmsDebugLogger: [53] +mlkit.barcode.ui:0
+12-12 05:47:34.778  1465  3919 I TrustedTime: Skip initializing when trusted time feature disabled. [CONTEXT service_id=326 ]
+12-12 05:47:35.398  1465  3919 I ModuleSetMgr: Download of container feature multipackage_debug is disabled.
+12-12 05:47:35.399  1465  3919 I ModuleSetMgr: Download of container feature permissions_debug is disabled.
+12-12 05:47:35.399  1465  3919 I ModuleSetMgr: Download of container feature semanticlocation_debug is disabled.
+12-12 05:47:35.816  1465  2164 I ModuleSetMgr: Download of container feature multipackage_debug is disabled.
+12-12 05:47:35.816  1465  2164 I ModuleSetMgr: Download of container feature permissions_debug is disabled.
+12-12 05:47:35.816  1465  2164 I ModuleSetMgr: Download of container feature semanticlocation_debug is disabled.
+12-12 05:47:35.904  1465  4661 I GmsDebugLogger: [53] +vision.ocr:-1
+12-12 05:47:36.027   519  2714 D RecoverableKeyStoreMgr: Root of trust for recovery agent + 10131 is assigned for the first time to GoogleCloudKeyVaultServiceV1
+12-12 05:47:36.045  1465  4661 I GmsDebugLogger: [101] +mlkit.ocr.common:1
+12-12 05:47:38.759  4271  4356 W AllowlistedPackageIdentifiers: Is debuggable: false
+12-12 05:47:38.892  1465  3919 I ModuleSetMgr: Download of container feature multipackage_debug is disabled.
+12-12 05:47:38.892  1465  3919 I ModuleSetMgr: Download of container feature permissions_debug is disabled.
+12-12 05:47:38.892  1465  3919 I ModuleSetMgr: Download of container feature semanticlocation_debug is disabled.
+12-12 05:47:39.350  1465  2974 I ModuleSetMgr: Download of container feature multipackage_debug is disabled.
+12-12 05:47:39.350  1465  2974 I ModuleSetMgr: Download of container feature permissions_debug is disabled.
+12-12 05:47:39.350  1465  2974 I ModuleSetMgr: Download of container feature semanticlocation_debug is disabled.
+12-12 05:47:39.728  3370  3382 I sg.isgn.azan: Background concurrent copying GC freed 67849(3167KB) AllocSpace objects, 19(744KB) LOS objects, 49% free, 3707KB/7415KB, paused 26us,10us total 103.332ms
