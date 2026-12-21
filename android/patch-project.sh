@@ -10,6 +10,12 @@ cp src-tauri/resources/adhan.mp3 "$app/res/raw/adhan.mp3"
 pkgdir="$app/java/sg/isgn/azan"
 cp android/widget/AzanWidget.kt "$pkgdir/"
 cp -r android/widget/res/. "$app/res/"
+cp -r android/tv/res/. "$app/res/"
+
+# Google Play requires new apps to target Android 16 (API 36) from 31 Aug 2026.
+gradle=src-tauri/gen/android/app/build.gradle.kts
+sed -i -E 's/compileSdk = [0-9]+/compileSdk = 36/; s/targetSdk = [0-9]+/targetSdk = 36/' "$gradle"
+grep -nE 'compileSdk|targetSdk|minSdk|versionCode' "$gradle" || true
 python3 - "$pkgdir/MainActivity.kt" <<'PY'
 import sys
 p = sys.argv[1]
@@ -34,13 +40,14 @@ s = open(p).read()
 perms = """
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
-    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
 """
 s = s.replace("<application", perms + "\n    <application", 1)
+# Android TV launcher banner (320x180dp), required for TV on Google Play.
+s = s.replace("<application", '<application android:banner="@drawable/tv_banner"', 1)
 # Show the app in the Android TV launcher too.
 s = s.replace('<category android:name="android.intent.category.LAUNCHER" />',
               '<category android:name="android.intent.category.LAUNCHER" />\n                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />', 1)

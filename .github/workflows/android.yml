@@ -8,7 +8,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: ["claude/project-thread-m5lu86"]
+    branches: ["claude/project-thread-m5lu86", "claude/project-thread-9yoa3f"]
 
 permissions:
   contents: write
@@ -102,6 +102,30 @@ jobs:
             4. Open Azan and allow notifications, so the azan can play at prayer time even when the app is closed.
 
             Newer test builds install over this one; your settings are kept.
+
+      # Google Play bundle. Built unsigned here; it is signed with the private
+      # upload key outside GitHub (the key is never committed).
+      - name: Build Play bundle (AAB)
+        if: ${{ contains(github.event.head_commit.message, '[play-aab]') }}
+        id: aab
+        run: |
+          export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          npx tauri android build --aab --target aarch64 --target armv7 --target x86_64
+          in=$(find src-tauri/gen/android/app/build/outputs/bundle -name '*.aab' | head -1)
+          out="Azan-${{ steps.sign.outputs.version }}-play-unsigned.aab"
+          cp "$in" "$out"
+          ls -la "$out"
+          echo "aab=$out" >> "$GITHUB_OUTPUT"
+
+      - name: Attach bundle to a draft release (not public)
+        if: ${{ contains(github.event.head_commit.message, '[play-aab]') }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: play-aab-v${{ steps.sign.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          name: "Azan Play bundle v${{ steps.sign.outputs.version }} (unsigned, for Google Play)"
+          draft: true
+          files: ${{ steps.aab.outputs.aab }}
 
   emulator:
     # Opens the APK on an Android emulator and commits the log and a screenshot
