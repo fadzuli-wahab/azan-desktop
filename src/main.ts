@@ -2,6 +2,7 @@ import { azanLines, type Line } from "./azan-text";
 import { renderTrainer } from "./trainer";
 import { renderSync } from "./sync";
 import { DUA, duaCard } from "./dua";
+import duaAudioUrl from "./assets/dua-taha-20-25-28.mp3";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { getVersion } from "@tauri-apps/api/app";
@@ -379,6 +380,17 @@ async function renderSettings() {
     </div>
     <p class="version">Version ${__APP_VERSION__}</p>`;
 
+  invoke<[string, number][]>("short_recordings")
+    .then((short) => {
+      for (const [slot, len] of short) {
+        const note = document.createElement("div");
+        note.className = "msg err";
+        note.textContent = `This recording is only ${Math.round(len)} seconds long, so the default azan plays instead. Please choose the full recording.`;
+        view.querySelector(`[data-import="${slot}"]`)?.closest(".slot")?.appendChild(note);
+      }
+    })
+    .catch(() => {});
+
   const on = (id: string, ev: string, fn: (el: any) => void) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener(ev, () => fn(el));
@@ -618,11 +630,13 @@ function showAlert(name: string, ts: number, key: Key = "dhuhr") {
       ${LOGO}
     </div>`;
   el.classList.remove("hidden");
+  invoke("big_window", { big: true }).catch(() => {});
   if (playing) loadLyrics(key);
   const close = async () => {
     lyric = null;
     await invoke("stop_azan");
     el.classList.add("hidden");
+    invoke("big_window", { big: false }).catch(() => {});
     await refresh();
   };
   $("#alert-stop").onclick = close;
@@ -655,6 +669,7 @@ function go(next: string) {
   render();
 }
 
+if (/Mac/i.test(navigator.userAgent)) document.documentElement.classList.add("mac");
 document.addEventListener("contextmenu", (e) => e.preventDefault());
 $("#tb-min").onclick = () => getCurrentWindow().minimize();
 $("#tb-close").onclick = () => invoke("hide_window");
@@ -664,10 +679,25 @@ function showDua() {
   const el = $("#dua");
   el.innerHTML = duaCard(settings.names !== "english", LOGO);
   el.classList.remove("hidden");
-  invoke("dua_window", { big: true }).catch(() => {});
+  invoke("big_window", { big: true }).catch(() => {});
+  const audio = new Audio(duaAudioUrl);
+  audio.volume = Math.min(1, Math.max(0, settings.volume ?? 0.8));
+  const play = $("#dua-play");
+  audio.onended = () => (play.textContent = "▶ Listen");
+  play.onclick = () => {
+    if (audio.paused) {
+      audio.currentTime = 0;
+      audio.play().catch(console.error);
+      play.textContent = "■ Stop";
+    } else {
+      audio.pause();
+      play.textContent = "▶ Listen";
+    }
+  };
   $("#dua-close").onclick = () => {
+    audio.pause();
     el.classList.add("hidden");
-    invoke("dua_window", { big: false }).catch(() => {});
+    invoke("big_window", { big: false }).catch(() => {});
   };
   el.querySelectorAll<HTMLButtonElement>("[data-lang]").forEach(
     (b) =>
@@ -705,6 +735,7 @@ async function init() {
         if (!playing && !el.classList.contains("hidden")) {
           await invoke("dismiss_alert");
           el.classList.add("hidden");
+          invoke("big_window", { big: false }).catch(() => {});
           await refresh();
         }
       }, 20000);

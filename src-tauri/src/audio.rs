@@ -214,6 +214,16 @@ fn open(path: Option<&PathBuf>, vol: f32) -> Result<(OutputStream, Sink, Option<
     Ok((stream, sink, length))
 }
 
+/// Shortest recording accepted as a full azan.
+pub const MIN_AZAN_SECS: f64 = 60.0;
+
+/// Length of a recording in seconds, by decoding it (works when the file has no length header).
+pub fn length_secs(path: &PathBuf) -> Option<f64> {
+    let d = Decoder::new(BufReader::new(File::open(path).ok()?)).ok()?;
+    let (rate, ch) = (d.sample_rate() as f64, d.channels() as f64);
+    Some(d.count() as f64 / rate / ch)
+}
+
 /// Checks that a file can be decoded as audio.
 pub fn validate(path: &PathBuf) -> Result<(), String> {
     let file = File::open(path).map_err(|e| e.to_string())?;
