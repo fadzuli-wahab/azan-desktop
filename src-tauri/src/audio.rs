@@ -1,7 +1,7 @@
 //! Azan playback on a dedicated thread (the audio output is not Send).
 //! A fresh output stream is opened for each azan so a changed default
 //! device (headphones, monitor speakers) is picked up.
-use rodio::{Decoder, OutputStream, Sink};
+use rodio::{Decoder, OutputStream, Sink, Source};
 use std::fs::File;
 use std::io::{BufReader, Cursor};
 use std::path::PathBuf;
@@ -18,9 +18,13 @@ type Reply = Sender<Result<(), String>>;
 enum Cmd {
     /// None = the bundled azan.
     Play(Option<PathBuf>, f32, Option<Reply>),
-    Stop,
+    /// The reason is written to the log.
+    Stop(&'static str),
     Volume(f32),
 }
+
+/// Writes a line to the app's log file.
+pub type Log = Box<dyn Fn(&str) + Send + 'static>;
 
 pub struct Audio {
     tx: Mutex<Sender<Cmd>>,
@@ -30,13 +34,13 @@ pub struct Audio {
 }
 
 impl Audio {
-    pub fn start() -> Self {
+    pub fn start(log: Log) -> Self {
         let (tx, rx) = channel();
         let playing = Arc::new(AtomicBool::new(false));
         let flag = playing.clone();
         std::thread::Builder::new()
             .name("azan-audio".into())
-            .spawn(move || audio_loop(rx, flag))
+            .spawn(move || audio_loop(rx, flag, log))
             .expect("audio thread");
         Audio {
             tx: Mutex::new(tx),
@@ -64,8 +68,8 @@ impl Audio {
         res
     }
 
-    pub fn stop(&self) {
-        self.send(Cmd::Stop);
+    pub fn stop(&self, reason: &'static str) {
+        self.send(Cmd::Stop(reason));
     }
 
     pub fn set_volume(&self, v: f32) {
@@ -85,58 +89,129 @@ impl Audio {
     }
 }
 
-fn audio_loop(rx: Receiver<Cmd>, playing: Arc<AtomicBool>) {
-    let mut current: Option<(OutputStream, Sink)> = None;
+/// What is playing now.
+struct Current {
+    stream: OutputStream,
+    sink: Sink,
+    path: Option<PathBuf>,
+    vol: f32,
+    started: Instant,
+    /// Length of the recording, if the file says.
+    length: Option<Duration>,
+    /// Last playback position seen moving, and when.
+    last_pos: Duration,
+    last_move: Instant,
+}
+
+fn secs(d: Duration) -> String {
+    format!("{:.0}s", d.as_secs_f64())
+}
+
+fn audio_loop(rx: Receiver<Cmd>, playing: Arc<AtomicBool>, log: Log) {
+    let mut current: Option<Current> = None;
     loop {
         match rx.recv_timeout(Duration::from_millis(300)) {
             Ok(Cmd::Play(path, vol, reply)) => {
-                current = None;
+                if let Some(c) = current.take() {
+                    log(&format!("azan restarted after {}", secs(c.sink.get_pos())));
+                }
                 // A custom file that fails falls back to the bundled azan.
                 let res = match &path {
-                    Some(p) => open(Some(p), vol).or_else(|e| {
-                        eprintln!("audio: {e}; using bundled azan");
-                        open(None, vol)
+                    Some(p) => open(Some(p), vol).map(|o| (o, path.clone())).or_else(|e| {
+                        log(&format!("{e}; using the bundled azan"));
+                        open(None, vol).map(|o| (o, None))
                     }),
-                    None => open(None, vol),
+                    None => open(None, vol).map(|o| (o, None)),
                 };
-                let res = res.map(|pair| current = Some(pair));
+                let res = res.map(|((stream, sink, length), path)| {
+                    current = Some(Current {
+                        stream,
+                        sink,
+                        path,
+                        vol,
+                        started: Instant::now(),
+                        length,
+                        last_pos: Duration::ZERO,
+                        last_move: Instant::now(),
+                    })
+                });
                 if let Err(e) = &res {
-                    eprintln!("audio: {e}");
+                    log(&format!("audio: {e}"));
                 }
                 if let Some(r) = reply {
                     let _ = r.send(res);
                 }
             }
-            Ok(Cmd::Stop) => current = None,
+            Ok(Cmd::Stop(reason)) => {
+                if let Some(c) = current.take() {
+                    log(&format!("azan stopped after {} ({reason})", secs(c.sink.get_pos())));
+                }
+            }
             Ok(Cmd::Volume(v)) => {
-                if let Some((_, sink)) = &current {
-                    sink.set_volume(v.clamp(0.0, 1.0));
+                if let Some(c) = &mut current {
+                    c.vol = v.clamp(0.0, 1.0);
+                    c.sink.set_volume(c.vol);
                 }
             }
             Err(RecvTimeoutError::Timeout) => {}
             Err(RecvTimeoutError::Disconnected) => return,
         }
-        if current.as_ref().map(|(_, s)| s.empty()).unwrap_or(true) {
-            current = None;
+        if let Some(c) = &mut current {
+            if c.sink.empty() {
+                let len = c.length.map(|l| format!(" of {}", secs(l))).unwrap_or_default();
+                log(&format!(
+                    "azan finished: played {}{len} in {}",
+                    secs(c.sink.get_pos()),
+                    secs(c.started.elapsed())
+                ));
+                current = None;
+            } else {
+                let pos = c.sink.get_pos();
+                if pos > c.last_pos {
+                    c.last_pos = pos;
+                    c.last_move = Instant::now();
+                } else if c.last_move.elapsed() > Duration::from_secs(3) {
+                    // The sound device went away or stalled (sleep, headphones,
+                    // monitor speakers): reopen on the current default device
+                    // and carry on from the same place.
+                    log(&format!("sound output stalled at {}; reopening", secs(pos)));
+                    match open(c.path.as_ref(), c.vol) {
+                        Ok((stream, sink, _)) => {
+                            let _ = sink.try_seek(pos);
+                            c.stream = stream;
+                            c.sink = sink;
+                        }
+                        Err(e) => log(&format!("could not reopen sound output: {e}")),
+                    }
+                    c.last_move = Instant::now();
+                }
+            }
         }
         playing.store(current.is_some(), Ordering::SeqCst);
     }
 }
 
-fn open(path: Option<&PathBuf>, vol: f32) -> Result<(OutputStream, Sink), String> {
+fn open(path: Option<&PathBuf>, vol: f32) -> Result<(OutputStream, Sink, Option<Duration>), String> {
     let (stream, handle) =
         OutputStream::try_default().map_err(|e| format!("No sound output device: {e}"))?;
     let sink = Sink::try_new(&handle).map_err(|e| format!("Sound output error: {e}"))?;
+    let length;
     match path {
         Some(p) => {
             let file = File::open(p).map_err(|e| format!("{}: {e}", p.display()))?;
-            sink.append(Decoder::new(BufReader::new(file)).map_err(|e| e.to_string())?);
+            let d = Decoder::new(BufReader::new(file)).map_err(|e| e.to_string())?;
+            length = d.total_duration();
+            sink.append(d);
         }
-        None => sink.append(Decoder::new(Cursor::new(BUNDLED)).map_err(|e| e.to_string())?),
+        None => {
+            let d = Decoder::new(Cursor::new(BUNDLED)).map_err(|e| e.to_string())?;
+            length = d.total_duration();
+            sink.append(d);
+        }
     }
     sink.set_volume(vol.clamp(0.0, 1.0));
     sink.play();
-    Ok((stream, sink))
+    Ok((stream, sink, length))
 }
 
 /// Checks that a file can be decoded as audio.
@@ -156,3 +231,4 @@ mod tests {
         assert!(n > 40000, "decoded {n} samples");
     }
 }
+

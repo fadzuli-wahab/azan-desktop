@@ -158,7 +158,7 @@ fn get_schedule_for(app: AppHandle, date: String) -> Result<times::DaySchedule, 
 
 #[tauri::command]
 fn stop_azan(app: AppHandle) {
-    app.state::<Audio>().stop();
+    app.state::<Audio>().stop("Stop pressed");
     release_on_top(&app);
 }
 
@@ -325,7 +325,7 @@ fn toggle_mute_today(app: AppHandle) -> Result<bool, String> {
         s.muted_date = None;
     } else {
         s.muted_date = Some(Local::now().format("%Y-%m-%d").to_string());
-        app.state::<Audio>().stop();
+        app.state::<Audio>().stop("muted for today");
     }
     let muted = s.muted_today();
     save_settings(app, s)?;
@@ -440,7 +440,7 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
         .on_menu_event(|app, event| match event.id().as_ref() {
             "open" => show_main(app),
             "stop" => {
-                app.state::<Audio>().stop();
+                app.state::<Audio>().stop("Stop azan in the tray menu");
                 release_on_top(app);
             }
             "mute" => {
@@ -456,13 +456,9 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
                 ..
             } = event
             {
-                let app = tray.app_handle();
-                let audio = app.state::<Audio>();
-                if audio.is_playing() {
-                    audio.stop();
-                    release_on_top(app);
-                }
-                show_main(app);
+                // Only opens the window. It used to stop a playing azan too,
+                // which cut the azan short when someone clicked the icon to look.
+                show_main(tray.app_handle());
             }
         });
 
@@ -633,7 +629,8 @@ pub fn run() {
             muis::load_cache(&cache);
             start_muis_refresh(handle.clone(), cache);
 
-            app.manage(Audio::start());
+            let log_app = handle.clone();
+            app.manage(Audio::start(Box::new(move |m: &str| log_line(&log_app, m))));
             // Work out the word timings for the bundled azan ahead of time.
             std::thread::spawn(|| {
                 timing::starts(None, audio::BUNDLED, timing::LINES);
