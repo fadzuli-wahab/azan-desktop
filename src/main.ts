@@ -376,7 +376,8 @@ async function renderSettings() {
     <div class="row-btns" style="margin-top:16px">
       <button id="hide">Hide window</button>
       <button id="quit">Quit Azan</button>
-    </div>`;
+    </div>
+    <p class="version">Version ${__APP_VERSION__}</p>`;
 
   const on = (id: string, ev: string, fn: (el: any) => void) => {
     const el = document.getElementById(id);
