@@ -3,32 +3,30 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 07:30:00.000
   package: sg.isgn.azan
     Historical Process Exit for uid=10122
         ApplicationExitInfo #0:
-          timestamp=2026-12-23 13:58:33.421 pid=2740 realUid=10122 packageUid=10122 definingUid=10122 user=0
+          timestamp=2026-12-23 14:12:07.668 pid=2815 realUid=99000 packageUid=10122 definingUid=10093 user=0
+          process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=1 (EXIT_SELF) subreason=17 (ISOLATED NOT NEEDED) status=0
+          importance=400 pss=39MB rss=137MB description=isolated not needed state=empty trace=null
+        ApplicationExitInfo #1:
+          timestamp=2026-12-23 14:12:07.585 pid=2623 realUid=10122 packageUid=10122 definingUid=10122 user=0
           process=sg.isgn.azan reason=12 (DEPENDENCY DIED) subreason=0 (UNKNOWN) status=0
-          importance=100 pss=74MB rss=184MB description=depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000) state=empty trace=null
-    Historical Process Exit for uid=99000
-        ApplicationExitInfo #0:
-          timestamp=2026-12-23 13:58:33.466 pid=2949 realUid=99000 packageUid=10122 definingUid=10092 user=0
-          process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0
-          importance=100 pss=0.00 rss=0.00 description=null state=empty trace=null
+          importance=100 pss=79MB rss=210MB description=depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000) state=empty trace=null
 ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
 Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 07:30:00.000
   package: sg.isgn.azan
     Historical Process Exit for uid=10122
         ApplicationExitInfo #0:
-          timestamp=2026-12-23 16:30:04.518 pid=4510 realUid=99001 packageUid=10122 definingUid=10092 user=0
+          timestamp=2026-12-23 16:30:04.960 pid=4135 realUid=99001 packageUid=10122 definingUid=10093 user=0
           process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
-          importance=300 pss=61MB rss=146MB description=isolated not needed state=empty trace=null
+          importance=300 pss=56MB rss=147MB description=isolated not needed state=empty trace=null
         ApplicationExitInfo #1:
-          timestamp=2026-12-23 16:30:04.517 pid=4467 realUid=10122 packageUid=10122 definingUid=10122 user=0
+          timestamp=2026-12-23 16:30:04.958 pid=4054 realUid=10122 packageUid=10122 definingUid=10122 user=0
           process=sg.isgn.azan reason=10 (USER REQUESTED) subreason=24 (KILL BACKGROUND) status=0
-          importance=400 pss=86MB rss=202MB description=kill background state=empty trace=null
+          importance=400 pss=85MB rss=205MB description=kill background state=empty trace=null
         ApplicationExitInfo #2:
-          timestamp=2026-12-23 13:58:33.421 pid=2740 realUid=10122 packageUid=10122 definingUid=10122 user=0
+          timestamp=2026-12-23 14:12:07.668 pid=2815 realUid=99000 packageUid=10122 definingUid=10093 user=0
+          process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=1 (EXIT_SELF) subreason=17 (ISOLATED NOT NEEDED) status=0
+          importance=400 pss=39MB rss=137MB description=isolated not needed state=empty trace=null
+        ApplicationExitInfo #3:
+          timestamp=2026-12-23 14:12:07.585 pid=2623 realUid=10122 packageUid=10122 definingUid=10122 user=0
           process=sg.isgn.azan reason=12 (DEPENDENCY DIED) subreason=0 (UNKNOWN) status=0
-          importance=100 pss=74MB rss=184MB description=depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000) state=empty trace=null
-    Historical Process Exit for uid=99000
-        ApplicationExitInfo #0:
-          timestamp=2026-12-23 13:58:33.466 pid=2949 realUid=99000 packageUid=10122 definingUid=10092 user=0
-          process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0
-          importance=100 pss=0.00 rss=0.00 description=null state=empty trace=null
+          importance=100 pss=79MB rss=210MB description=depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000) state=empty trace=null

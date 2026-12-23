@@ -1,17 +1,17 @@
-    RTC #14: Alarm{c0efb4a type 1 origWhen 1798014600000 whenElapsed 9134178 sg.isgn.azan}
+    RTC #16: Alarm{3de37b5 type 1 origWhen 1798014600000 whenElapsed 8334257 sg.isgn.azan}
       tag=*alarm*:sg.isgn.azan.TV_AZAN
       type=RTC origWhen=2026-12-23 16:30:00.000 window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x20
-      policyWhenElapsed: requester=+2h30m30s325ms app_standby=-6s701ms device_idle=-- battery_saver=-6s701ms tare=-6s701ms
-      whenElapsed=+2h30m30s325ms maxWhenElapsed=+3h30m30s325ms
-      operation=PendingIntent{82dbabb: PendingIntentRecord{1ffabd8 sg.isgn.azan broadcastIntent}}
+      policyWhenElapsed: requester=+2h16m55s536ms app_standby=-4s944ms device_idle=-- battery_saver=-4s944ms tare=-4s944ms
+      whenElapsed=+2h16m55s536ms maxWhenElapsed=+3h16m55s536ms
+      operation=PendingIntent{5950e4a: PendingIntentRecord{20dd1bb sg.isgn.azan broadcastIntent}}
       idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
-    RTC #15: Alarm{1482b31 type 1 origWhen 1798014601000 whenElapsed 9135178 sg.isgn.azan}
+    RTC #17: Alarm{76b76d8 type 1 origWhen 1798014601000 whenElapsed 8335257 sg.isgn.azan}
       tag=*alarm*:sg.isgn.azan.WIDGET_REFRESH
       type=RTC origWhen=2026-12-23 16:30:01.000 window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x20
-      policyWhenElapsed: requester=+2h30m31s325ms app_standby=-6s710ms device_idle=-- battery_saver=-6s710ms tare=-6s710ms
-      whenElapsed=+2h30m31s325ms maxWhenElapsed=+3h30m31s325ms
-      operation=PendingIntent{1c98216: PendingIntentRecord{b734797 sg.isgn.azan broadcastIntent}}
+      policyWhenElapsed: requester=+2h16m56s536ms app_standby=-4s982ms device_idle=-- battery_saver=-4s982ms tare=-4s982ms
+      whenElapsed=+2h16m56s536ms maxWhenElapsed=+3h16m56s536ms
+      operation=PendingIntent{a079a31: PendingIntentRecord{91dc516 sg.isgn.azan broadcastIntent}}
       idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
-    ELAPSED #16: Alarm{5afad84 type 3 origWhen 14454938 whenElapsed 14454938 com.google.android.gms}
+    ELAPSED #18: Alarm{8bdce97 type 3 origWhen 14467241 whenElapsed 14467241 com.google.android.gms}
       tag=*alarm*:CMAlarm
-      type=ELAPSED origWhen=+3h59m11s85ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+      type=ELAPSED origWhen=+3h59m8s520ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0

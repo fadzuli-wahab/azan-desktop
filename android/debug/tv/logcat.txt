@@ -1,54 +1,87 @@
-12-23 13:58:17.189   485  1343 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10000000 cmp=sg.isgn.azan/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-12-23 13:58:17.307   485   585 I ActivityManager: Start proc 2740:sg.isgn.azan/u0a122 for next-top-activity {sg.isgn.azan/sg.isgn.azan.MainActivity}
-12-23 13:58:18.066   485   574 I ActivityTaskManager: Displayed sg.isgn.azan/.MainActivity for user 0: +838ms
-12-23 13:58:18.408  2740  2833 I RustStdoutStderr: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
-12-23 13:58:18.482   485   585 I ActivityManager: Start proc 2949:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {sg.isgn.azan/org.chromium.content.app.SandboxedProcessService0:0}
-12-23 13:58:18.727  2740  2833 I RustStdoutStderr: widget data: /data/user/0/sg.isgn.azan/widget.json
-12-23 13:58:25.929  1242  3404 E chromium: [FTL:1242:3404:ERROR:action_processor.cc(537)] Module "feedback" tried to
-12-23 13:58:26.386  1242  3404 E chromium: [FTL:1242:3404:ERROR:action_processor.cc(537)] Module "feedback" tried to
-12-23 13:58:28.857  2740  2833 I RustStdoutStderr: MUIS timetable refreshed: 1461 days
-12-23 13:58:31.744   485   584 I ActivityManager: Killing 2624:com.android.vending:instant_app_installer/u0a84 (adj 905): stop com.android.vending due to installPackageLI
-12-23 13:58:31.750   485   584 I ActivityManager: Killing 2425:com.android.vending/u0a84 (adj 227): stop com.android.vending due to installPackageLI
-12-23 13:58:31.755   485   584 I ActivityManager: Killing 2778:com.android.vending:background/u0a84 (adj 0): stop com.android.vending due to installPackageLI
-12-23 13:58:31.756   485   584 I ActivityManager: Killing 3286:com.android.vending:quick_launch/u0a84 (adj 0): stop com.android.vending due to installPackageLI
-12-23 13:58:33.421   485  3125 I ActivityManager: Killing 2740:sg.isgn.azan/u0a122 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
-12-23 13:58:33.466   485  1215 W ActivityManager: Scheduling restart of crashed service sg.isgn.azan/org.chromium.content.app.SandboxedProcessService0:0 in 190981ms for connection
-12-23 13:58:33.483   485  1685 W ActivityTaskManager: Force removing ActivityRecord{c0d5158 u0 sg.isgn.azan/.MainActivity t6}: app died, no saved state
-12-23 13:58:49.734   485  3408 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10000000 cmp=sg.isgn.azan/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-12-23 13:58:49.784   485   585 I ActivityManager: Start proc 4467:sg.isgn.azan/u0a122 for next-top-activity {sg.isgn.azan/sg.isgn.azan.MainActivity}
-12-23 13:58:50.159   485   574 I ActivityTaskManager: Displayed sg.isgn.azan/.MainActivity for user 0: +448ms
-12-23 13:58:50.351   485   585 I ActivityManager: Start proc 4510:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {sg.isgn.azan/org.chromium.content.app.SandboxedProcessService0:0}
-12-23 13:58:50.381  4467  4488 I RustStdoutStderr: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
-12-23 13:58:50.655  4467  4488 I RustStdoutStderr: widget data: /data/user/0/sg.isgn.azan/widget.json
-12-23 13:58:50.834  4510  4562 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
-12-23 13:58:50.834  4510  4562 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
-12-23 13:59:00.584  4467  4488 I RustStdoutStderr: MUIS timetable refreshed: 1461 days
-12-23 13:59:09.281   485  3455 I ActivityTaskManager: START u0 {act=android.settings.action.MANAGE_OVERLAY_PERMISSION dat=package: cmp=com.android.tv.settings/.device.apps.specialaccess.SystemAlertActivity} with LAUNCH_MULTIPLE from uid 10122 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-23 13:59:09.326  4467  4467 I AzanTv  : next azan: Asar in 9050s, exact=false at=1798014600000
-12-23 13:59:16.621  4467  4488 I RustStdoutStderr: widget data: /data/user/0/sg.isgn.azan/widget.json
-12-23 13:59:22.938   485  3637 I ActivityTaskManager: moveTaskToBack: Task{b77f9a6 #7 type=standard A=10122:sg.isgn.azan}
-12-23 13:59:22.981  4467  4467 I AzanTv  : next azan: Asar in 9037s, exact=false at=1798014600000
-12-23 13:59:25.267   485   575 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.tvlauncher/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
-12-23 13:59:29.710  4467  4467 I AzanTv  : next azan: Asar in 9030s, exact=true at=1798014600000
-12-23 16:29:40.081  4467  4467 I AzanTv  : next azan: Asar in 19s, exact=true at=1798014600000
-12-23 16:30:00.005  4467  4467 I AzanTv  : next azan: Maghrib in 9359s, exact=true at=1798023960000
-12-23 16:30:00.005  4467  4467 I AzanTv  : alarm: due=Asar front=false on=true overlay=false
-12-23 16:30:00.006   485  3455 I ActivityManager: Background started FGS: Allowed [callingPackage: sg.isgn.azan; callingUid: 10122; uidState: RCVR; uidBFSL: n/a; intent: Intent { cmp=sg.isgn.azan/.AzanTvService (has extras) }; code:ALARM_MANAGER_WHILE_IDLE; tempAllowListReason:<c4fd663 sg.isgn.azan.TV_AZAN/u0,reasonCode:ALARM_MANAGER_WHILE_IDLE,duration:10000,callingUid:10122>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
-12-23 16:30:00.017   485   914 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service sg.isgn.azan/.AzanTvService
-12-23 16:30:00.080  4467  4467 I AzanTv  : service playing the azan for Asar
-12-23 16:30:04.517   485   618 I ActivityManager: Killing 4467:sg.isgn.azan/u0a122 (adj 700): kill background
-12-23 16:30:04.518   485   618 I ActivityManager: Killing 4510:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a122i1 (adj 0): isolated not needed
-12-23 16:30:04.528   485  2687 V ActivityManager: Got obituary of 4467:sg.isgn.azan
-12-23 19:05:40.053   485   585 I ActivityManager: Start proc 4971:sg.isgn.azan/u0a122 for broadcast {sg.isgn.azan/sg.isgn.azan.AzanWidgetLarge}
-12-23 19:05:40.137  4971  4971 I AzanTv  : next azan: Maghrib in 19s, exact=true at=1798023960000
-12-23 19:06:00.004  4971  4971 I AzanTv  : next azan: Isyak in 4499s, exact=true at=1798028460000
-12-23 19:06:00.004  4971  4971 I AzanTv  : alarm: due=Maghrib front=false on=true overlay=true
-12-23 19:06:00.005   485  3408 I ActivityManager: Background started FGS: Allowed [callingPackage: sg.isgn.azan; callingUid: 10122; uidState: RCVR; uidBFSL: n/a; intent: Intent { cmp=sg.isgn.azan/.AzanTvService (has extras) }; code:SYSTEM_ALERT_WINDOW_PERMISSION; tempAllowListReason:<ce06e5b sg.isgn.azan.TV_AZAN/u0,reasonCode:ALARM_MANAGER_WHILE_IDLE,duration:10000,callingUid:10122>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
-12-23 19:06:00.042   485  3408 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service sg.isgn.azan/.AzanTvService
-12-23 19:06:00.044   485  3408 W ActivityTaskManager: Background activity start for sg.isgn.azan allowed because SYSTEM_ALERT_WINDOW permission is granted.
-12-23 19:06:00.054   485  3408 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN flg=0x30000000 cmp=sg.isgn.azan/.MainActivity} with LAUNCH_SINGLE_TASK from uid 10122 (BAL_ALLOW_SAW_PERMISSION) result code=2
-12-23 19:06:00.230   485   585 I ActivityManager: Start proc 5009:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {sg.isgn.azan/org.chromium.content.app.SandboxedProcessService0:0}
-12-23 19:06:00.246  4971  4998 I RustStdoutStderr: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
-12-23 19:06:00.470   485   574 I ActivityTaskManager: Displayed sg.isgn.azan/.MainActivity for user 0: +414ms
-12-23 19:06:00.654  4971  4998 I RustStdoutStderr: widget data: /data/user/0/sg.isgn.azan/widget.json
-12-23 19:06:10.426  4971  4998 I RustStdoutStderr: MUIS timetable refreshed: 1461 days
+12-23 14:11:48.767   489  1413 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10000000 cmp=sg.isgn.azan/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-23 14:11:48.952   489   518 I ActivityManager: Start proc 2623:sg.isgn.azan/u0a122 for next-top-activity {sg.isgn.azan/sg.isgn.azan.MainActivity}
+12-23 14:11:49.471  2623  2623 W AzanTv  : no prayer times yet
+12-23 14:11:49.471  2623  2623 W AzanTv  : java.io.FileNotFoundException: /data/user/0/sg.isgn.azan/widget.json: open failed: ENOENT (No such file or directory)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at java.io.FileInputStream.<init>(FileInputStream.java:160)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at ov.o(r8-map-id-37eda685be7dc7d43530becec63b09d24afa64989f8697a9ebc1532c3c497c33:10)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at sg.isgn.azan.AzanTv.a(r8-map-id-37eda685be7dc7d43530becec63b09d24afa64989f8697a9ebc1532c3c497c33:16)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at sg.isgn.azan.AzanTv.d(r8-map-id-37eda685be7dc7d43530becec63b09d24afa64989f8697a9ebc1532c3c497c33:45)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at sg.isgn.azan.MainActivity.onPause(r8-map-id-37eda685be7dc7d43530becec63b09d24afa64989f8697a9ebc1532c3c497c33:30)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at android.app.Activity.performPause(Activity.java:8790)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at android.app.Instrumentation.callActivityOnPause(Instrumentation.java:1657)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at android.app.ActivityThread.performPauseActivityIfNeeded(ActivityThread.java:5252)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at android.app.ActivityThread.performPauseActivity(ActivityThread.java:5213)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:5917)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:5842)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:76)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:45)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:139)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:96)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at android.os.Looper.loop(Looper.java:294)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-23 14:11:49.471  2623  2623 W AzanTv  : Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at libcore.io.Linux.open(Native Method)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8063)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-23 14:11:49.471  2623  2623 W AzanTv  : 	... 23 more
+12-23 14:11:50.161   489   518 I ActivityManager: Start proc 2815:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {sg.isgn.azan/org.chromium.content.app.SandboxedProcessService0:0}
+12-23 14:11:50.584  2623  2723 I RustStdoutStderr: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-23 14:11:51.376  2623  2723 I RustStdoutStderr: widget data: /data/user/0/sg.isgn.azan/widget.json
+12-23 14:11:51.385   489   506 I ActivityTaskManager: Displayed sg.isgn.azan/.MainActivity for user 0: +2s610ms
+12-23 14:11:58.400  1268  3253 E chromium: [FTL:1268:3253:ERROR:action_processor.cc(537)] Module "feedback" tried to
+12-23 14:11:58.828  1268  3253 E chromium: [FTL:1268:3253:ERROR:action_processor.cc(537)] Module "feedback" tried to
+12-23 14:12:01.044  2623  2723 I RustStdoutStderr: MUIS timetable refreshed: 1461 days
+12-23 14:12:07.585   489   503 I ActivityManager: Killing 2623:sg.isgn.azan/u0a122 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+12-23 14:12:07.667   489  2551 W ActivityManager: Exception when unbinding service sg.isgn.azan/org.chromium.content.app.SandboxedProcessService0:0
+12-23 14:12:07.668   489  2551 I ActivityManager: Killing 2815:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a122i0 (adj 900): isolated not needed
+12-23 14:12:07.727   489  2551 W ActivityTaskManager: Force removing ActivityRecord{20ff35d u0 sg.isgn.azan/.MainActivity t6}: app died, no saved state
+12-23 14:12:15.626   489   517 I ActivityManager: Killing 2642:com.android.vending:instant_app_installer/u0a84 (adj 925): stop com.android.vending due to installPackageLI
+12-23 14:12:15.628   489   517 I ActivityManager: Killing 2436:com.android.vending/u0a84 (adj 0): stop com.android.vending due to installPackageLI
+12-23 14:12:15.636   489   517 I ActivityManager: Killing 2703:com.android.vending:background/u0a84 (adj 0): stop com.android.vending due to installPackageLI
+12-23 14:12:15.643   489   517 I ActivityManager: Killing 3341:com.android.vending:quick_launch/u0a84 (adj 0): stop com.android.vending due to installPackageLI
+12-23 14:12:22.207   489  2554 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10000000 cmp=sg.isgn.azan/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-23 14:12:22.222   489   518 I ActivityManager: Start proc 4054:sg.isgn.azan/u0a122 for next-top-activity {sg.isgn.azan/sg.isgn.azan.MainActivity}
+12-23 14:12:22.925   489   506 I ActivityTaskManager: Displayed sg.isgn.azan/.MainActivity for user 0: +689ms
+12-23 14:12:23.113   489   518 I ActivityManager: Start proc 4135:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {sg.isgn.azan/org.chromium.content.app.SandboxedProcessService0:0}
+12-23 14:12:23.193  4054  4097 I RustStdoutStderr: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-23 14:12:23.744  4054  4097 I RustStdoutStderr: widget data: /data/user/0/sg.isgn.azan/widget.json
+12-23 14:12:33.578  4054  4097 I RustStdoutStderr: MUIS timetable refreshed: 1461 days
+12-23 14:12:43.578   489  2554 I ActivityTaskManager: START u0 {act=android.settings.REQUEST_SCHEDULE_EXACT_ALARM dat=package: cmp=com.android.tv.settings/.device.apps.specialaccess.AlarmsAndRemindersActivity} with LAUNCH_MULTIPLE from uid 10122 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-23 14:12:43.623  4054  4054 I AzanTv  : next azan: Asar in 8236s, exact=false at=1798014600000
+12-23 14:12:51.081   489  2619 I ActivityTaskManager: START u0 {act=android.settings.action.MANAGE_OVERLAY_PERMISSION dat=package: cmp=com.android.tv.settings/.device.apps.specialaccess.SystemAlertActivity} with LAUNCH_MULTIPLE from uid 10122 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-23 14:12:51.099  4054  4054 I AzanTv  : next azan: Asar in 8228s, exact=false at=1798014600000
+12-23 14:12:59.399   489   507 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.tvlauncher/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+12-23 14:12:59.521  4054  4054 I AzanTv  : next azan: Asar in 8220s, exact=false at=1798014600000
+12-23 14:13:04.519  4054  4054 I AzanTv  : next azan: Asar in 8215s, exact=true at=1798014600000
+12-23 16:29:40.162  4054  4054 I AzanTv  : next azan: Asar in 19s, exact=true at=1798014600000
+12-23 16:30:00.009  4054  4054 I AzanTv  : next azan: Maghrib in 9359s, exact=true at=1798023960000
+12-23 16:30:00.009  4054  4054 I AzanTv  : alarm: due=Asar front=false on=true overlay=false
+12-23 16:30:00.010   489   764 I ActivityManager: Background started FGS: Allowed [callingPackage: sg.isgn.azan; callingUid: 10122; uidState: RCVR; uidBFSL: n/a; intent: Intent { cmp=sg.isgn.azan/.AzanTvService (has extras) }; code:ALARM_MANAGER_WHILE_IDLE; tempAllowListReason:<b87d70c sg.isgn.azan.TV_AZAN/u0,reasonCode:ALARM_MANAGER_WHILE_IDLE,duration:10000,callingUid:10122>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-23 16:30:00.031   489   764 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service sg.isgn.azan/.AzanTvService
+12-23 16:30:00.131  4054  4054 I AzanTv  : service playing the azan for Asar
+12-23 16:30:04.958   489  2619 I ActivityManager: Killing 4054:sg.isgn.azan/u0a122 (adj 700): kill background
+12-23 16:30:04.960   489  2619 I ActivityManager: Killing 4135:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a122i1 (adj 0): isolated not needed
+12-23 16:30:04.972   489  2558 V ActivityManager: Got obituary of 4054:sg.isgn.azan
+12-23 19:05:40.068   489   518 I ActivityManager: Start proc 4947:sg.isgn.azan/u0a122 for broadcast {sg.isgn.azan/sg.isgn.azan.AzanWidgetLarge}
+12-23 19:05:40.248  4947  4947 I AzanTv  : next azan: Maghrib in 19s, exact=true at=1798023960000
+12-23 19:06:00.010  4947  4947 I AzanTv  : next azan: Isyak in 4499s, exact=true at=1798028460000
+12-23 19:06:00.011  4947  4947 I AzanTv  : alarm: due=Maghrib front=false on=true overlay=true
+12-23 19:06:00.011   489  2548 I ActivityManager: Background started FGS: Allowed [callingPackage: sg.isgn.azan; callingUid: 10122; uidState: RCVR; uidBFSL: n/a; intent: Intent { cmp=sg.isgn.azan/.AzanTvService (has extras) }; code:SYSTEM_ALERT_WINDOW_PERMISSION; tempAllowListReason:<676f91c sg.isgn.azan.TV_AZAN/u0,reasonCode:ALARM_MANAGER_WHILE_IDLE,duration:10000,callingUid:10122>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-23 19:06:00.019   489  2619 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service sg.isgn.azan/.AzanTvService
+12-23 19:06:00.024   489  2619 W ActivityTaskManager: Background activity start for sg.isgn.azan allowed because SYSTEM_ALERT_WINDOW permission is granted.
+12-23 19:06:00.038   489  2619 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN flg=0x30000000 cmp=sg.isgn.azan/.MainActivity} with LAUNCH_SINGLE_TASK from uid 10122 (BAL_ALLOW_SAW_PERMISSION) result code=2
+12-23 19:06:00.378   489   518 I ActivityManager: Start proc 5001:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {sg.isgn.azan/org.chromium.content.app.SandboxedProcessService0:0}
+12-23 19:06:00.390  4947  4990 I RustStdoutStderr: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-23 19:06:00.703   489   506 I ActivityTaskManager: Displayed sg.isgn.azan/.MainActivity for user 0: +644ms
+12-23 19:06:00.884  4947  4990 I RustStdoutStderr: widget data: /data/user/0/sg.isgn.azan/widget.json
+12-23 19:06:10.761  4947  4990 I RustStdoutStderr: MUIS timetable refreshed: 1461 days

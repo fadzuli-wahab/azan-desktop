@@ -1,17 +1,17 @@
-  * ServiceRecord{35f75bf u0 sg.isgn.azan/.AzanTvService}
+  * ServiceRecord{388826a u0 sg.isgn.azan/.AzanTvService}
     isForeground=true foregroundId=7 types=00000002 foregroundNoti=Notification(channel=azan-tv shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x60 color=0x00000000 category=transport actions=1 vis=PRIVATE)
-  * ServiceRecord{3b41c08 u0 sg.isgn.azan/org.chromium.content.app.SandboxedProcessService0:0}
+  * ServiceRecord{97937c2 u0 sg.isgn.azan/org.chromium.content.app.SandboxedProcessService0:0}
   Media button session is sg.isgn.azan/azan (userId=0)
   Sessions Stack - have 3 sessions:
     azan sg.isgn.azan/azan (userId=0)
-      ownerPid=4467, ownerUid=10122, userId=0
+      ownerPid=4054, ownerUid=10122, userId=0
       package=sg.isgn.azan
       launchIntent=null
       mediaButtonReceiver=null
       active=true
       flags=0
       rating type=0
-      controllers: 6
+      controllers: 8
 --
   uid=10122 packages=sg.isgn.azan 
 Media session config:
