@@ -164,6 +164,19 @@ fn save_settings(app: AppHandle, settings: Settings) -> Result<Settings, String>
     Ok(settings)
 }
 
+/// Phones: schedule the next days' prayer notifications again, e.g. when the
+/// app comes back to the front after the user allowed exact alarms.
+#[tauri::command]
+fn refresh_schedule(app: AppHandle) {
+    #[cfg(mobile)]
+    {
+        let s = current_settings(&app);
+        mobile::schedule(&app, &s);
+    }
+    #[cfg(desktop)]
+    let _ = app;
+}
+
 #[tauri::command]
 fn get_overview(app: AppHandle) -> Overview {
     let s = current_settings(&app);
@@ -834,6 +847,7 @@ pub fn run() {
             hide_window,
             get_autostart,
             big_window,
+            refresh_schedule,
             set_autostart,
             quit_app
         ])

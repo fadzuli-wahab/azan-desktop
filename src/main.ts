@@ -141,6 +141,13 @@ const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as
 const MOBILE = /Android|iPhone|iPad/i.test(navigator.userAgent);
 document.documentElement.classList.toggle("mobile", MOBILE);
 const DEVICE = MOBILE ? "phone" : "computer";
+// Phones: coming back to the app (for example after allowing "Alarms & reminders")
+// schedules the prayer notifications again, so they use exact alarms.
+if (MOBILE) {
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") invoke("refresh_schedule").catch(() => {});
+  });
+}
 
 /** Phones hand out content links, not file paths, so the page reads the file itself. */
 function pickAudioFile(): Promise<File | null> {

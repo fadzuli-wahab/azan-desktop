@@ -26,6 +26,33 @@ hook = """
     super.onPause()
     AzanWidget.refreshAll(this)
   }
+
+  // Android 12+: "Alarms & reminders" lets the azan notification fire exactly on
+  // time. It is off by default on Android 14+, so ask once each time the app opens
+  // until it is allowed. The app reschedules when it comes back to the front.
+  private var askedExactAlarm = false
+  override fun onResume() {
+    super.onResume()
+    if (android.os.Build.VERSION.SDK_INT < 31 || askedExactAlarm) return
+    val am = getSystemService(android.app.AlarmManager::class.java) ?: return
+    if (am.canScheduleExactAlarms()) return
+    val intent = android.content.Intent(
+      android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+      android.net.Uri.parse("package:" + packageName))
+    if (intent.resolveActivity(packageManager) == null) return
+    askedExactAlarm = true
+    android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+      if (isFinishing || am.canScheduleExactAlarms()) return@postDelayed
+      android.app.AlertDialog.Builder(this)
+        .setTitle("Play the azan on time")
+        .setMessage("Please allow Azan to set alarms and reminders. Then the azan plays exactly at each prayer time, even when the app is closed.")
+        .setPositiveButton("Allow") { _, _ ->
+          try { startActivity(intent) } catch (e: Exception) {}
+        }
+        .setNegativeButton("Not now", null)
+        .show()
+    }, 3000)
+  }
 """
 i = s.rstrip().rfind("}")
 s = s[:i] + hook + s[i:]
