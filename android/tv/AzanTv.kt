@@ -129,7 +129,7 @@ object AzanTv {
         } catch (e: SecurityException) {
             am.setAndAllowWhileIdle(AlarmManager.RTC, next.at, pi)
         }
-        Log.i(TAG, "next azan: ${next.name} in ${(next.at - System.currentTimeMillis()) / 1000}s, exact=${canExact(c)}")
+        Log.i(TAG, "next azan: ${next.name} in ${(next.at - System.currentTimeMillis()) / 1000}s, exact=${canExact(c)} at=${next.at}")
     }
 
     fun onAlarm(c: Context) {

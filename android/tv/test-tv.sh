@@ -8,19 +8,17 @@ rm -rf "$out"; mkdir -p "$out"
 pkg=sg.isgn.azan
 shot() { adb exec-out screencap -p > "$out/$1.png"; }
 key() { for k in "$@"; do adb shell input keyevent "$k"; sleep 1; done; }
-# Sets the TV's clock to 20 seconds before the next alarm the app has set.
+# Sets the TV's clock to 20 seconds before the next alarm the app has set
+# (TV images don't allow root, so the time comes from the app's log).
 to_next_azan() {
   local at
-  at=$(adb shell cat /data/data/$pkg/widget.json | python3 -c '
-import json,sys,time
-now=float(sys.argv[1])
-print(min(p["ts"] for d in json.load(sys.stdin)["days"] for p in d["prayers"] if p["azan"] and p["ts"]>now+30)-20)' "$(adb shell date +%s | tr -d '\r')")
-  adb shell date "@$at"
+  at=$(adb logcat -d -s AzanTv | grep -o 'at=[0-9]*' | tail -1 | cut -d= -f2)
+  adb shell cmd alarm set-time $((at - 20000))
+  { echo "alarm at $at"; adb shell date; } >> "$out/clock.txt"
 }
 adb wait-for-device
-adb root; sleep 5; adb wait-for-device
 adb shell settings put global auto_time 0
-adb shell setprop persist.sys.timezone Asia/Singapore
+adb shell cmd alarm set-timezone Asia/Singapore
 adb install -r "$apk"
 adb logcat -c
 adb shell am start -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER -n $pkg/.MainActivity
@@ -47,5 +45,4 @@ to_next_azan; sleep 50; shot 8-opened-by-azan
 key DPAD_CENTER; sleep 2; shot 9-stopped
 adb logcat -d > /tmp/tv-log.txt
 grep -E "AzanTv|AndroidRuntime|FATAL|RustStdoutStderr|chromium.*(ERROR|Uncaught)|Tauri/Console| F DEBUG" /tmp/tv-log.txt | tail -300 > "$out/logcat.txt"
-adb shell cat /data/data/$pkg/azan.log > "$out/azan.log"
 ls -la "$out"

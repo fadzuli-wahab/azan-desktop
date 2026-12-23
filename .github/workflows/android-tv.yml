@@ -58,4 +58,5 @@ jobs:
           git config user.email "41898469+github-actions[bot]@users.noreply.github.com"
           git add -f android/debug/tv || true
           git commit -m "Android TV emulator check (run ${{ github.run_id }})" || exit 0
+          git reset -q --hard && git clean -fdq
           git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}"
