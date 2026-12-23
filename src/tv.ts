@@ -74,6 +74,8 @@ export async function tvRedraw(draw: () => unknown) {
   if (!TV) return void draw();
   const key = keyOf(document.activeElement);
   await draw();
+  // The TV's on-screen keyboard would take over the remote: numbers change with left and right.
+  document.querySelectorAll<HTMLInputElement>("input[type=number]").forEach((el) => (el.readOnly = true));
   const root = scope();
   if (root.contains(document.activeElement)) return;
   focusOn((root.id === "view" && key ? items(root).find((el) => el.matches(key)) : null) ?? first(root));

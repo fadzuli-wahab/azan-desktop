@@ -351,7 +351,7 @@ async function renderSettings() {
       <div class="offsets">
         ${KEYS.map((k) => `<label>${names[k]} <input type="number" step="1" min="-30" max="30" data-offset="${k}" value="${settings.offsets[k] ?? 0}"></label>`).join("")}
       </div>
-      <small>Add or subtract minutes to match your local mosque.</small>
+      <small>Add or subtract minutes to match your local mosque.${TV ? " Press left or right to change." : ""}</small>
     </div>
     <div class="field glass">
       <label>Hijri date
