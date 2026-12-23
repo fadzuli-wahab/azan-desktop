@@ -1,272 +1,49 @@
-12-23 13:35:09.507  2612  2664 I RustStdoutStderr: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
-12-23 13:35:09.950  2612  2664 I RustStdoutStderr: widget data: /data/user/0/sg.isgn.azan/widget.json
-12-23 13:35:10.556  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name resolveLevel_and_idx
-12-23 13:35:10.556  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name p01
-12-23 13:35:10.556  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name p23
-12-23 13:35:10.556  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 3 name fanPointAttrib
-12-23 13:35:10.743  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:10.743  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:10.836  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
-12-23 13:35:10.836  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
-12-23 13:35:10.836  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inTextureCoords
-12-23 13:35:10.902  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name fillBounds
-12-23 13:35:10.902  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:10.902  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name locations
-12-23 13:35:10.987  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
-12-23 13:35:10.987  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
-12-23 13:35:10.987  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inCircleEdge
-12-23 13:35:11.044  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:11.044  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:11.085  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:11.087  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:11.087  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-23 13:35:11.150  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:11.150  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 13:35:11.246  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:11.246  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:11.246  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-23 13:35:11.350  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:11.350  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 13:35:11.399  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
-12-23 13:35:11.401  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
-12-23 13:35:11.401  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inTextureCoords
-12-23 13:35:11.496  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inputPoint
-12-23 13:35:11.554  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name resolveLevel_and_idx
-12-23 13:35:11.554  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name p01
-12-23 13:35:11.554  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name p23
-12-23 13:35:11.739  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name fillBounds
-12-23 13:35:11.739  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:11.739  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name locations
-12-23 13:35:11.739  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 3 name sizeInAtlas
-12-23 13:35:11.817  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:11.818  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:11.818  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-23 13:35:11.882  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
-12-23 13:35:11.882  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
-12-23 13:35:11.882  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inCircleEdge
-12-23 13:35:11.931  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name a_vertex
-12-23 13:35:11.988  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:11.988  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 13:35:12.069  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:12.072  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 13:35:12.136  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:12.138  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 13:35:12.202  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:12.202  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 13:35:12.245  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:12.248  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:12.248  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-23 13:35:12.295  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:12.295  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:12.345  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:12.345  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:12.382  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:12.382  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:12.427  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:12.427  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:12.557  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:12.557  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 13:35:13.136  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
-12-23 13:35:13.137  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
-12-23 13:35:13.137  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inCircleEdge
-12-23 13:35:13.216  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:13.216  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 13:35:13.279  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:13.279  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:13.374  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
-12-23 13:35:13.374  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
-12-23 13:35:13.374  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inCircleEdge
-12-23 13:35:13.476  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:13.476  2612  2664 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:14.288  1315  3088 E chromium: [FTL:1315:3088:ERROR:action_processor.cc(537)] Module "feedback" tried to
-12-23 13:35:14.629  1315  3088 E chromium: [FTL:1315:3088:ERROR:action_processor.cc(537)] Module "feedback" tried to
-12-23 13:35:19.888  2612  2664 I RustStdoutStderr: MUIS timetable refreshed: 1461 days
-12-23 13:35:48.882  4247  4265 I RustStdoutStderr: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
-12-23 13:35:49.108  4247  4265 I RustStdoutStderr: widget data: /data/user/0/sg.isgn.azan/widget.json
-12-23 13:35:49.271  4281  4332 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
-12-23 13:35:49.271  4281  4332 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
-12-23 13:35:49.375  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name resolveLevel_and_idx
-12-23 13:35:49.375  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name p01
-12-23 13:35:49.375  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name p23
-12-23 13:35:49.375  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 3 name fanPointAttrib
-12-23 13:35:49.548  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:49.548  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:49.658  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
-12-23 13:35:49.659  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
-12-23 13:35:49.659  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inTextureCoords
-12-23 13:35:49.723  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:49.723  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:49.775  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name fillBounds
-12-23 13:35:49.775  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:49.775  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name locations
-12-23 13:35:49.839  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:49.839  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:49.839  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-23 13:35:49.975  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:49.975  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 13:35:49.976  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
-12-23 13:35:49.977  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
-12-23 13:35:49.977  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inCircleEdge
-12-23 13:35:50.112  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:50.116  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:50.169  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:50.169  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:50.169  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-23 13:35:50.220  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:50.220  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 13:35:50.270  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:50.270  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 13:35:50.314  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
-12-23 13:35:50.314  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
-12-23 13:35:50.314  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inTextureCoords
-12-23 13:35:50.384  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inputPoint
-12-23 13:35:50.422  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name resolveLevel_and_idx
-12-23 13:35:50.422  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name p01
-12-23 13:35:50.422  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name p23
-12-23 13:35:50.570  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name fillBounds
-12-23 13:35:50.570  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:50.570  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name locations
-12-23 13:35:50.570  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 3 name sizeInAtlas
-12-23 13:35:50.649  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:50.649  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:50.649  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-23 13:35:50.718  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
-12-23 13:35:50.718  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
-12-23 13:35:50.718  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inCircleEdge
-12-23 13:35:50.767  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name a_vertex
-12-23 13:35:50.816  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:50.817  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 13:35:50.899  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:50.899  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 13:35:50.958  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:50.958  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 13:35:51.025  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:51.025  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 13:35:51.066  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:51.066  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:51.066  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-23 13:35:51.104  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:51.104  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:51.161  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:51.161  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:51.208  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:51.208  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:51.262  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 13:35:51.262  4247  4265 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 13:35:51.945  4247  4247 I AzanTv  : next azan: Asar in 10448s, exact=false at=1798014600000
-12-23 13:35:58.159  4247  4247 I AzanTv  : next azan: Asar in 10441s, exact=true at=1798014600000
-12-23 13:35:59.282  4247  4265 I RustStdoutStderr: MUIS timetable refreshed: 1461 days
-12-23 16:29:40.095  4247  4247 I AzanTv  : next azan: Asar in 19s, exact=true at=1798014600000
-12-23 16:30:00.006  4247  4247 I AzanTv  : next azan: Maghrib in 9359s, exact=true at=1798023960000
-12-23 16:30:00.007  4247  4247 I AzanTv  : alarm: due=Asar front=false on=true overlay=false
-12-23 16:30:00.007   483   498 I ActivityManager: Background started FGS: Allowed [callingPackage: sg.isgn.azan; callingUid: 10122; uidState: RCVR; uidBFSL: n/a; intent: Intent { cmp=sg.isgn.azan/.AzanTvService (has extras) }; code:ALARM_MANAGER_WHILE_IDLE; tempAllowListReason:<22f2cfb sg.isgn.azan.TV_AZAN/u0,reasonCode:ALARM_MANAGER_WHILE_IDLE,duration:10000,callingUid:10122>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
-12-23 16:30:00.023   483  2224 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service sg.isgn.azan/.AzanTvService
-12-23 16:30:00.145  4247  4247 I AzanTv  : service playing the azan for Asar
-12-23 19:05:40.234  4547  4547 I AzanTv  : next azan: Maghrib in 19s, exact=true at=1798023960000
-12-23 19:06:00.005  4547  4547 I AzanTv  : next azan: Isyak in 4499s, exact=true at=1798028460000
-12-23 19:06:00.006  4547  4547 I AzanTv  : alarm: due=Maghrib front=false on=true overlay=true
-12-23 19:06:00.006   483   861 I ActivityManager: Background started FGS: Allowed [callingPackage: sg.isgn.azan; callingUid: 10122; uidState: RCVR; uidBFSL: n/a; intent: Intent { cmp=sg.isgn.azan/.AzanTvService (has extras) }; code:SYSTEM_ALERT_WINDOW_PERMISSION; tempAllowListReason:<30e2636 sg.isgn.azan.TV_AZAN/u0,reasonCode:ALARM_MANAGER_WHILE_IDLE,duration:10000,callingUid:10122>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
-12-23 19:06:00.013   483  2571 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service sg.isgn.azan/.AzanTvService
-12-23 19:06:00.469  4547  4615 I RustStdoutStderr: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
-12-23 19:06:00.644  4547  4615 I RustStdoutStderr: widget data: /data/user/0/sg.isgn.azan/widget.json
-12-23 19:06:00.793  4684  4734 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
-12-23 19:06:00.793  4684  4734 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
-12-23 19:06:00.860  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name resolveLevel_and_idx
-12-23 19:06:00.860  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name p01
-12-23 19:06:00.860  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name p23
-12-23 19:06:00.860  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 3 name fanPointAttrib
-12-23 19:06:01.016  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:01.016  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 19:06:01.086  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
-12-23 19:06:01.086  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
-12-23 19:06:01.086  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inTextureCoords
-12-23 19:06:01.137  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:01.137  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 19:06:01.179  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name fillBounds
-12-23 19:06:01.179  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 19:06:01.179  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name locations
-12-23 19:06:01.240  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:01.240  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 19:06:01.240  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-23 19:06:01.241  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:01.241  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 19:06:01.507  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
-12-23 19:06:01.507  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
-12-23 19:06:01.507  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inCircleEdge
-12-23 19:06:01.575  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:01.575  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 19:06:01.643  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:01.643  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 19:06:01.643  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-23 19:06:01.699  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:01.699  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 19:06:01.750  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:01.750  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 19:06:01.794  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
-12-23 19:06:01.794  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
-12-23 19:06:01.794  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inTextureCoords
-12-23 19:06:01.863  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inputPoint
-12-23 19:06:01.900  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name resolveLevel_and_idx
-12-23 19:06:01.900  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name p01
-12-23 19:06:01.900  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name p23
-12-23 19:06:02.032  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name fillBounds
-12-23 19:06:02.032  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 19:06:02.032  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name locations
-12-23 19:06:02.032  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 3 name sizeInAtlas
-12-23 19:06:02.086  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:02.086  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 19:06:02.086  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-23 19:06:02.140  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
-12-23 19:06:02.140  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
-12-23 19:06:02.140  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inCircleEdge
-12-23 19:06:02.175  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name a_vertex
-12-23 19:06:02.209  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:02.209  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 19:06:02.283  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:02.283  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 19:06:02.343  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:02.343  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 19:06:02.400  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:02.400  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 19:06:02.442  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:02.442  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 19:06:02.442  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-23 19:06:02.478  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:02.478  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 19:06:02.523  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:02.523  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 19:06:02.557  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:02.557  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 19:06:02.595  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:02.595  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 19:06:02.789  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
-12-23 19:06:02.789  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
-12-23 19:06:02.789  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inCircleEdge
-12-23 19:06:02.828  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:02.828  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
-12-23 19:06:02.872  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:02.872  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 19:06:02.982  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
-12-23 19:06:02.982  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
-12-23 19:06:02.982  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inQuadEdge
-12-23 19:06:03.055  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:03.055  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 19:06:03.129  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:03.129  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 19:06:03.129  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-23 19:06:03.139  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:03.139  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 19:06:03.353  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:03.354  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 19:06:03.354  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-23 19:06:03.437  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:03.437  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 19:06:03.437  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-23 19:06:03.917  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
-12-23 19:06:03.917  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
-12-23 19:06:03.917  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
-12-23 19:06:03.917  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 3 name texSubset
-12-23 19:06:04.117  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
-12-23 19:06:04.117  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
-12-23 19:06:04.117  4547  4615 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inCircleEdge
-12-23 19:06:10.693  4547  4615 I RustStdoutStderr: MUIS timetable refreshed: 1461 days
+12-23 13:46:56.359   489  2619 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10000000 cmp=sg.isgn.azan/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-23 13:46:56.387   489   519 I ActivityManager: Start proc 2720:sg.isgn.azan/u0a122 for next-top-activity {sg.isgn.azan/sg.isgn.azan.MainActivity}
+12-23 13:46:57.152   489   508 I ActivityTaskManager: Displayed sg.isgn.azan/.MainActivity for user 0: +1s147ms
+12-23 13:46:57.496  2720  2800 I RustStdoutStderr: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-23 13:46:57.583   489   519 I ActivityManager: Start proc 2925:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {sg.isgn.azan/org.chromium.content.app.SandboxedProcessService0:0}
+12-23 13:46:57.860  2720  2800 I RustStdoutStderr: widget data: /data/user/0/sg.isgn.azan/widget.json
+12-23 13:47:02.419  1169  3213 E chromium: [FTL:1169:3213:ERROR:action_processor.cc(537)] Module "feedback" tried to
+12-23 13:47:03.029  1169  3213 E chromium: [FTL:1169:3213:ERROR:action_processor.cc(537)] Module "feedback" tried to
+12-23 13:47:07.902  2720  2800 I RustStdoutStderr: MUIS timetable refreshed: 1461 days
+12-23 13:47:13.256   489   518 I ActivityManager: Killing 2571:com.android.vending:instant_app_installer/u0a84 (adj 915): stop com.android.vending due to installPackageLI
+12-23 13:47:13.263   489   518 I ActivityManager: Killing 2302:com.android.vending/u0a84 (adj 227): stop com.android.vending due to installPackageLI
+12-23 13:47:13.276   489   518 I ActivityManager: Killing 2747:com.android.vending:background/u0a84 (adj 0): stop com.android.vending due to installPackageLI
+12-23 13:47:13.277   489   518 I ActivityManager: Killing 3325:com.android.vending:quick_launch/u0a84 (adj 0): stop com.android.vending due to installPackageLI
+12-23 13:47:13.604   489   517 I ActivityManager: Killing 2720:sg.isgn.azan/u0a122 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+12-23 13:47:13.653   489  2630 W ActivityManager: Scheduling restart of crashed service sg.isgn.azan/org.chromium.content.app.SandboxedProcessService0:0 in 210940ms for connection
+12-23 13:47:13.658   489  1212 W ActivityTaskManager: Force removing ActivityRecord{3c14dae u0 sg.isgn.azan/.MainActivity t6}: app died, no saved state
+12-23 13:47:29.850   489  2631 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10000000 cmp=sg.isgn.azan/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-23 13:47:29.878   489   519 I ActivityManager: Start proc 4333:sg.isgn.azan/u0a122 for next-top-activity {sg.isgn.azan/sg.isgn.azan.MainActivity}
+12-23 13:47:30.608   489   508 I ActivityTaskManager: Displayed sg.isgn.azan/.MainActivity for user 0: +721ms
+12-23 13:47:30.765   489   519 I ActivityManager: Start proc 4403:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {sg.isgn.azan/org.chromium.content.app.SandboxedProcessService0:0}
+12-23 13:47:30.772  4333  4377 I RustStdoutStderr: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-23 13:47:31.161  4333  4377 I RustStdoutStderr: widget data: /data/user/0/sg.isgn.azan/widget.json
+12-23 13:47:41.076  4333  4377 I RustStdoutStderr: MUIS timetable refreshed: 1461 days
+12-23 13:48:04.793  4333  4377 I RustStdoutStderr: widget data: /data/user/0/sg.isgn.azan/widget.json
+12-23 13:48:06.481   489   509 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.tvlauncher/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+12-23 13:48:06.525  4333  4333 I AzanTv  : next azan: Asar in 9713s, exact=false at=1798014600000
+12-23 13:48:11.344  4333  4333 I AzanTv  : next azan: Asar in 9708s, exact=true at=1798014600000
+12-23 16:29:40.091  4333  4333 I AzanTv  : next azan: Asar in 19s, exact=true at=1798014600000
+12-23 16:30:00.007  4333  4333 I AzanTv  : next azan: Maghrib in 9359s, exact=true at=1798023960000
+12-23 16:30:00.007  4333  4333 I AzanTv  : alarm: due=Asar front=false on=true overlay=false
+12-23 16:30:00.007   489  2632 I ActivityManager: Background started FGS: Allowed [callingPackage: sg.isgn.azan; callingUid: 10122; uidState: RCVR; uidBFSL: n/a; intent: Intent { cmp=sg.isgn.azan/.AzanTvService (has extras) }; code:ALARM_MANAGER_WHILE_IDLE; tempAllowListReason:<456b8ad sg.isgn.azan.TV_AZAN/u0,reasonCode:ALARM_MANAGER_WHILE_IDLE,duration:10000,callingUid:10122>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-23 16:30:00.018   489  2619 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service sg.isgn.azan/.AzanTvService
+12-23 16:30:00.098  4333  4333 I AzanTv  : service playing the azan for Asar
+12-23 16:30:04.726   489   760 I ActivityManager: Killing 4333:sg.isgn.azan/u0a122 (adj 700): kill background
+12-23 16:30:04.726   489   760 I ActivityManager: Killing 4403:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a122i1 (adj 0): isolated not needed
+12-23 16:30:04.738   489  2628 V ActivityManager: Got obituary of 4333:sg.isgn.azan
+12-23 19:05:40.035   489   519 I ActivityManager: Start proc 4889:sg.isgn.azan/u0a122 for broadcast {sg.isgn.azan/sg.isgn.azan.AzanWidgetLarge}
+12-23 19:05:40.127  4889  4889 I AzanTv  : next azan: Maghrib in 19s, exact=true at=1798023960000
+12-23 19:06:00.004  4889  4889 I AzanTv  : next azan: Isyak in 4499s, exact=true at=1798028460000
+12-23 19:06:00.010  4889  4889 I AzanTv  : alarm: due=Maghrib front=false on=true overlay=true
+12-23 19:06:00.013   489   760 I ActivityManager: Background started FGS: Allowed [callingPackage: sg.isgn.azan; callingUid: 10122; uidState: RCVR; uidBFSL: n/a; intent: Intent { cmp=sg.isgn.azan/.AzanTvService (has extras) }; code:SYSTEM_ALERT_WINDOW_PERMISSION; tempAllowListReason:<bd5ca3f sg.isgn.azan.TV_AZAN/u0,reasonCode:ALARM_MANAGER_WHILE_IDLE,duration:10000,callingUid:10122>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-23 19:06:00.020   489  1048 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service sg.isgn.azan/.AzanTvService
+12-23 19:06:00.022   489   760 W ActivityTaskManager: Background activity start for sg.isgn.azan allowed because SYSTEM_ALERT_WINDOW permission is granted.
+12-23 19:06:00.033   489   760 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN flg=0x30000000 cmp=sg.isgn.azan/.MainActivity} with LAUNCH_SINGLE_TASK from uid 10122 (BAL_ALLOW_SAW_PERMISSION) result code=2
+12-23 19:06:00.284   489   519 I ActivityManager: Start proc 4939:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {sg.isgn.azan/org.chromium.content.app.SandboxedProcessService0:0}
+12-23 19:06:00.297  4889  4927 I RustStdoutStderr: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-23 19:06:00.526   489   508 I ActivityTaskManager: Displayed sg.isgn.azan/.MainActivity for user 0: +491ms
+12-23 19:06:00.701  4889  4927 I RustStdoutStderr: widget data: /data/user/0/sg.isgn.azan/widget.json
+12-23 19:06:10.918  4889  4927 I RustStdoutStderr: MUIS timetable refreshed: 1461 days
