@@ -32,7 +32,7 @@ key DPAD_CENTER; sleep 1; shot 2b-dua-closed
 key DPAD_CENTER; sleep 2; shot 3-settings
 key DPAD_CENTER; sleep 1; shot 4-design-list
 key BACK
-for i in $(seq 16); do adb shell input keyevent DPAD_DOWN; done; sleep 1; shot 4b-play-when-closed
+for i in $(seq 15); do adb shell input keyevent DPAD_DOWN; done; sleep 1; shot 4b-play-when-closed
 key DPAD_CENTER; sleep 3; shot 4c-exact-alarm-page
 key BACK; sleep 1; key DPAD_DOWN DPAD_CENTER; sleep 3; shot 4d-overlay-page
 key BACK; sleep 1; key BACK; shot 5-back-to-today
