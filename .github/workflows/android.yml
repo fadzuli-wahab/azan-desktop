@@ -8,7 +8,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: ["claude/project-thread-m5lu86", "claude/project-thread-9yoa3f", "claude/project-thread-ojulaq"]
+    branches: ["claude/project-thread-m5lu86", "claude/project-thread-9yoa3f"]
 
 permissions:
   contents: write
