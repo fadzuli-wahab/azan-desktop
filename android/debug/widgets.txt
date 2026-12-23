@@ -1,5 +1,5 @@
-        80fb4e5 sg.isgn.azan/.AzanWidgetLarge filter 5ebfbba
-        80fb4e5 sg.isgn.azan/.AzanWidgetLarge filter 5ebfbba
-        80fb4e5 sg.isgn.azan/.AzanWidgetLarge filter 5ebfbba
-        80fb4e5 sg.isgn.azan/.AzanWidgetLarge filter 5ebfbba
-        80fb4e5 sg.isgn.azan/.AzanWidgetLarge filter 5ebfbba
+        61d106d sg.isgn.azan/.AzanWidgetLarge filter 6af64a2
+        61d106d sg.isgn.azan/.AzanWidgetLarge filter 6af64a2
+        61d106d sg.isgn.azan/.AzanWidgetLarge filter 6af64a2
+        61d106d sg.isgn.azan/.AzanWidgetLarge filter 6af64a2
+        61d106d sg.isgn.azan/.AzanWidgetLarge filter 6af64a2
