@@ -15,9 +15,11 @@ export function duaCard(malay: boolean, logo: string) {
     <div class="dua-tr">${DUA.tr}</div>
     <div class="dua-lang" role="group" aria-label="Meaning language"><button data-lang="ms" class="${malay ? "on" : ""}">Melayu</button><button data-lang="en" class="${malay ? "" : "on"}">English</button></div>
     <div class="dua-mean" id="dua-mean">${malay ? DUA.ms : DUA.en}</div>
+    <button id="dua-play" class="dua-play">▶ Listen</button>
     <div class="dua-src">${DUA.source}</div>
     <div class="row"><button id="dua-close" class="primary">Bismillah</button></div>
     <small class="dua-foot">You can turn this off in Settings.</small>
+    <small class="dua-credit">Recitation: Aaqib Azeez (CC0, Wikimedia Commons)</small>
     ${logo}
   </div>`;
 }

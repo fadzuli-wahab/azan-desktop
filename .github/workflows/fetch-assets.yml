@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install pdftotext
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - name: Download MUIS timetable (and audio if missing)
         run: |
           if [ -s src-tauri/resources/adhan.mp3 ] && [ $(stat -c%s src-tauri/resources/adhan.mp3) -gt 500000 ]; then

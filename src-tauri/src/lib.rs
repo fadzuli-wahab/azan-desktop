@@ -84,6 +84,19 @@ fn azan_path(app: &AppHandle, s: &Settings, key: &str) -> Option<PathBuf> {
     existing(&s.custom_audio)
 }
 
+/// The recording to play: a custom file only if it is long enough to be a full azan,
+/// otherwise the bundled azan (a short clip, like a ringtone cut, used to end the azan early).
+fn playable_path(app: &AppHandle, s: &Settings, key: &str) -> Option<PathBuf> {
+    let p = azan_path(app, s, key)?;
+    match audio::length_secs(&p) {
+        Some(len) if len < audio::MIN_AZAN_SECS => {
+            log_line(app, &format!("{} is only {len:.0}s; playing the bundled azan", p.display()));
+            None
+        }
+        _ => Some(p),
+    }
+}
+
 /// Appends a line to azan.log in the app data folder, for troubleshooting.
 fn log_line(app: &AppHandle, msg: &str) {
     use std::io::Write;
@@ -186,7 +199,7 @@ fn dismiss_alert(app: AppHandle) {
 async fn test_azan(app: AppHandle, slot: Option<String>) -> Result<(), String> {
     let s = current_settings(&app);
     let key = slot.unwrap_or_else(|| "dhuhr".into());
-    let res = app.state::<Audio>().play(azan_path(&app, &s, &key), s.volume);
+    let res = app.state::<Audio>().play(playable_path(&app, &s, &key), s.volume);
     if let Err(e) = &res {
         log_line(&app, &format!("test azan failed: {e}"));
     }
@@ -225,6 +238,25 @@ async fn analyse_azan(app: AppHandle, slot: String) -> Result<timing::Analysis, 
         .map_err(|e| e.to_string())
 }
 
+/// Custom recordings too short to be a full azan (the bundled azan plays instead):
+/// slot ("all" / "fajr") and length in seconds.
+#[tauri::command]
+async fn short_recordings(app: AppHandle) -> Vec<(String, f64)> {
+    let s = current_settings(&app);
+    let dir = settings::data_dir(&app);
+    tauri::async_runtime::spawn_blocking(move || {
+        [("all", &s.custom_audio), ("fajr", &s.custom_audio_fajr)]
+            .into_iter()
+            .filter_map(|(slot, f)| {
+                let len = audio::length_secs(&dir.join(f.as_ref()?))?;
+                (len < audio::MIN_AZAN_SECS).then(|| (slot.to_string(), len))
+            })
+            .collect()
+    })
+    .await
+    .unwrap_or_default()
+}
+
 /// Saves line start times tapped by the user for the recording in a slot.
 #[tauri::command]
 fn save_line_timing(app: AppHandle, slot: String, starts: Vec<f64>) -> Result<Settings, String> {
@@ -252,7 +284,10 @@ fn clear_line_timing(app: AppHandle, slot: String) -> Result<Settings, String> {
 #[tauri::command]
 async fn azan_timing(app: AppHandle, key: String) -> Timing {
     let s = current_settings(&app);
-    let path = azan_path(&app, &s, &key);
+    let (app2, s2, key2) = (app.clone(), s.clone(), key.clone());
+    let path = tauri::async_runtime::spawn_blocking(move || playable_path(&app2, &s2, &key2))
+        .await
+        .unwrap_or(None);
     let subuh = key == "fajr"
         && s.custom_audio_fajr.is_some()
         && path.as_ref().and_then(|p| p.file_name()).map(|n| n.to_string_lossy().into_owned())
@@ -275,6 +310,13 @@ fn import_audio(app: AppHandle, path: String, slot: Option<String>) -> Result<Se
     let fajr = slot.as_deref() == Some("fajr");
     let src = PathBuf::from(&path);
     audio::validate(&src)?;
+    if let Some(len) = audio::length_secs(&src).filter(|l| *l < audio::MIN_AZAN_SECS) {
+        return Err(format!(
+            "This recording is only {}:{:02} long. A full azan is usually 2 to 5 minutes, so this may be a ringtone or a short cut. Please choose the full recording.",
+            len as u64 / 60,
+            len as u64 % 60
+        ));
+    }
     let ext = src
         .extension()
         .and_then(|e| e.to_str())
@@ -371,10 +413,10 @@ fn toggle_mute_today(app: AppHandle) -> Result<bool, String> {
     Ok(muted)
 }
 
-/// Makes the window large (sized to the screen) while the startup dua shows,
-/// then puts it back to the normal size.
+/// Makes the window large (sized to the screen) while the startup dua or the
+/// azan pop-up shows, then puts it back to the normal size.
 #[tauri::command]
-fn dua_window(app: AppHandle, big: bool) {
+fn big_window(app: AppHandle, big: bool) {
     #[cfg(mobile)]
     let _ = (app, big);
     #[cfg(desktop)]
@@ -576,16 +618,19 @@ fn fire(app: &AppHandle, s: &Settings, p: &times::PrayerTime) {
 
     if s.azan_on(&p.key) && !s.muted_today() {
         let app2 = app.clone();
-        let path = azan_path(app, s, &p.key);
+        let (s2, key) = (s.clone(), p.key.clone());
         let (vol, name) = (s.volume, p.name.clone());
         // Off the scheduler task: play() waits for the audio thread to confirm.
-        std::thread::spawn(move || match app2.state::<Audio>().play(path, vol) {
-            Ok(()) => log_line(&app2, &format!("{name}: azan started")),
-            Err(e) => {
-                log_line(&app2, &format!("{name}: azan failed: {e}"));
-                // Phones: fall back to the notification with the azan sound.
-                #[cfg(mobile)]
-                mobile::azan_now(&app2, name.clone());
+        std::thread::spawn(move || {
+            let path = playable_path(&app2, &s2, &key);
+            match app2.state::<Audio>().play(path, vol) {
+                Ok(()) => log_line(&app2, &format!("{name}: azan started")),
+                Err(e) => {
+                    log_line(&app2, &format!("{name}: azan failed: {e}"));
+                    // Phones: fall back to the notification with the azan sound.
+                    #[cfg(mobile)]
+                    mobile::azan_now(&app2, name.clone());
+                }
             }
         });
     }
@@ -779,6 +824,7 @@ pub fn run() {
             azan_timing,
             save_line_timing,
             analyse_azan,
+            short_recordings,
             clear_line_timing,
             save_recorded_azan,
             import_audio_bytes,
@@ -787,7 +833,7 @@ pub fn run() {
             toggle_mute_today,
             hide_window,
             get_autostart,
-            dua_window,
+            big_window,
             set_autostart,
             quit_app
         ])
