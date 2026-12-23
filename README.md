@@ -28,7 +28,7 @@ The warnings appear because the app is not yet code-signed (that costs money; it
 
 ## Updating the MUIS timetable
 
-MUIS publishes a new timetable each year on data.gov.sg (collection 2312). The **Update MUIS timetable and audio** workflow checks on the 1st of every month and commits any new data to `src-tauri/resources/muis.csv`. The app downloads that file from this repo once a day, caches it, and uses it straight away, so **no new release is needed** for a new year. If a year's timetable is not out yet, the app shows estimated times (Singapore 20°/18° calculation, which matched MUIS within 1 minute on every day of 2024 to 2026) and says so on the main screen.
+MUIS publishes a new timetable each year on data.gov.sg (collection 2312) and as a PDF on muis.gov.sg. The PDF often comes first, so the updater reads it when data.gov.sg does not have the year yet. The **Update MUIS timetable and audio** workflow checks on the 1st of every month and commits any new data to `src-tauri/resources/muis.csv`. The app downloads that file from this repo once a day, caches it, and uses it straight away, so **no new release is needed** for a new year. If a year's timetable is not out yet, the app shows estimated times (Singapore 20°/18° calculation, which matched MUIS within 1 minute on every day of 2024 to 2026) and says so on the main screen.
 
 You can also run the workflow by hand: Actions > Update MUIS timetable and audio > Run workflow.
 
