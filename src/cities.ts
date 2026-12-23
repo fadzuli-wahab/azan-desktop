@@ -176,9 +176,9 @@ export function methodFor(country: string): string {
   return m[country] ?? "MWL";
 }
 
-/** Default Asr (mazhab) for a country. */
+/** Default Asr (mazhab) for a country. Turkey is not listed: Diyanet publishes the standard Asr. */
 export function madhabFor(country: string): string {
-  return ["PK", "IN", "BD", "AF", "TR", "UZ", "TJ", "KZ", "KG", "TM", "AZ"].includes(country) ? "hanafi" : "shafi";
+  return ["PK", "IN", "BD", "AF", "UZ", "TJ", "KZ", "KG", "TM", "AZ"].includes(country) ? "hanafi" : "shafi";
 }
 
 /** Best guess of the user's city from the computer's time zone (offline). */
