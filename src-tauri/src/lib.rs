@@ -32,6 +32,7 @@ use tauri_plugin_notification::NotificationExt;
 pub struct AppState {
     settings: Mutex<Settings>,
     triggered: Mutex<HashSet<(String, i64)>>,
+    last_alert: Mutex<Option<Alert>>,
     #[cfg(desktop)]
     mute_item: Mutex<Option<CheckMenuItem<Wry>>>,
     #[cfg(desktop)]
@@ -182,6 +183,16 @@ fn get_overview(app: AppHandle) -> Overview {
 fn get_schedule_for(app: AppHandle, date: String) -> Result<times::DaySchedule, String> {
     let d = chrono::NaiveDate::parse_from_str(&date, "%Y-%m-%d").map_err(|e| e.to_string())?;
     Ok(times::schedule_for(&current_settings(&app), d))
+}
+
+/// The prayer whose azan is playing now, for a page that loads after it started.
+#[tauri::command]
+fn get_alert(app: AppHandle) -> Option<Alert> {
+    let now = Utc::now().timestamp();
+    let playing = app.state::<Audio>().is_playing();
+    let state = app.state::<AppState>();
+    let last = state.last_alert.lock().unwrap().clone();
+    last.filter(|a| now - a.ts < if playing { 15 * 60 } else { 10 })
 }
 
 #[tauri::command]
@@ -638,14 +649,13 @@ fn fire(app: &AppHandle, s: &Settings, p: &times::PrayerTime) {
     if s.popup {
         pop_up(app);
     }
-    let _ = app.emit(
-        "prayer-alert",
-        Alert {
-            key: p.key.clone(),
-            name: p.name.clone(),
-            ts: p.ts,
-        },
-    );
+    let alert = Alert {
+        key: p.key.clone(),
+        name: p.name.clone(),
+        ts: p.ts,
+    };
+    *app.state::<AppState>().last_alert.lock().unwrap() = Some(alert.clone());
+    let _ = app.emit("prayer-alert", alert);
 }
 
 fn start_scheduler(app: AppHandle) {
@@ -663,6 +673,16 @@ fn start_scheduler(app: AppHandle) {
             #[cfg(mobile)]
             for p in window.iter().filter(|p| p.key != "sunrise" && p.ts > now && p.ts - now <= 3) {
                 mobile::cancel(&app, p);
+            }
+
+            // TV: while another app is on screen the native side plays the azan
+            // or opens this app (android/tv/AzanTv.kt), so wait to be on screen.
+            #[cfg(mobile)]
+            if mobile::tv_in_background(&app) {
+                if app.state::<Audio>().is_playing() {
+                    app.state::<Audio>().stop("left the app on a TV");
+                }
+                continue;
             }
 
             // Fire anything that started within the last minute.
@@ -779,6 +799,7 @@ pub fn run() {
             app.manage(AppState {
                 settings: Mutex::new(s),
                 triggered: Mutex::new(HashSet::new()),
+                last_alert: Mutex::new(None),
                 #[cfg(desktop)]
                 mute_item: Mutex::new(None),
                 #[cfg(desktop)]
@@ -817,6 +838,7 @@ pub fn run() {
             save_settings,
             get_overview,
             get_schedule_for,
+            get_alert,
             stop_azan,
             dismiss_alert,
             test_azan,

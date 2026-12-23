@@ -402,3 +402,94 @@ button.sy-tap { width: 100%; min-height: 64px; font-size: 17px; border-radius: 1
 .mobile .alert { padding: max(22px, env(safe-area-inset-top)) 22px max(22px, env(safe-area-inset-bottom)); }
 .dua-play { align-self: center; display: inline-flex; align-items: center; gap: 6px; font-size: clamp(13px, 1.7vw, 16px); }
 .dua-credit { font-size: 10px; color: var(--muted); opacity: .8; }
+
+/* Android TV / Google TV: sizes follow the screen (--u is 1px on a 960x540
+   page, the usual size of a TV's web page) and everything stays inside the
+   outer 5% that some TVs cut off. */
+.tv { --u: calc(100vw / 960); }
+.tv body { font-size: calc(14 * var(--u)); cursor: none; }
+.tv .glass, .tv .alert { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.tv main { height: 100%; padding: calc(27 * var(--u)) calc(48 * var(--u)); gap: calc(14 * var(--u)); transform: translate(var(--nx, 0), var(--ny, 0)); scrollbar-width: none; }
+.tv main::-webkit-scrollbar { display: none; }
+.tv .decor span { display: none; }
+.tv[data-theme="kaca"] .decor { background:
+  radial-gradient(60% 90% at 5% 0%, rgba(124,108,242,.6), transparent 70%),
+  radial-gradient(60% 90% at 45% 110%, rgba(43,179,192,.5), transparent 70%),
+  radial-gradient(50% 90% at 100% 15%, rgba(240,139,180,.5), transparent 70%); }
+.tv button { min-height: calc(38 * var(--u)); padding: 0 calc(18 * var(--u)); font-size: calc(14 * var(--u)); }
+.tv button svg, .tv .place svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+
+.tv :focus { outline: calc(3 * var(--u)) solid var(--focus); outline-offset: calc(3 * var(--u)); }
+.tv.idle :focus { outline-color: transparent; }
+.tv { --focus: #1b1638; }
+.tv[data-theme="sejuk"] { --focus: #0f766e; }
+.tv[data-theme="malam"], .tv[data-theme="zellige"] { --focus: #ffffff; }
+.tv[data-theme="kampung"] { --focus: #3a2418; }
+
+.tv .top { font-size: calc(16 * var(--u)); line-height: 1.4; }
+.tv .top .place { font-size: calc(16 * var(--u)); gap: calc(6 * var(--u)); }
+.tv .hero { flex: 1; display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: 1fr auto auto auto 1fr; column-gap: calc(32 * var(--u)); padding: calc(12 * var(--u)) calc(32 * var(--u)); text-align: left; }
+.tv .hero .eyebrow { font-size: calc(14 * var(--u)); margin: 0 !important; align-self: end; }
+.tv .hero .count { grid-area: 1 / 1 / 6 / 2; align-self: center; font-size: calc(104 * var(--u)); margin: 0; white-space: nowrap; letter-spacing: -.03em; }
+.tv .hero .sec { font-size: .3em; letter-spacing: 0; }
+.tv .hero .eyebrow:nth-of-type(1) { grid-area: 1 / 2; }
+.tv .hero .name { grid-area: 2 / 2; font-size: calc(34 * var(--u)); justify-content: flex-start; margin-top: calc(4 * var(--u)); flex-wrap: wrap; column-gap: calc(12 * var(--u)); }
+.tv .hero .name .ar { font-size: calc(30 * var(--u)); }
+.tv .hero .left { grid-area: 3 / 2; font-size: calc(22 * var(--u)); }
+.tv .hero .at, .tv .hero .eyebrow ~ .eyebrow { display: none; }
+.tv .tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: calc(12 * var(--u)); }
+.tv button.tile { min-height: calc(82 * var(--u)); padding: calc(13 * var(--u)) calc(14 * var(--u)); border-bottom: 1px solid var(--tile-line) !important; }
+.tv .tile .tname { font-size: calc(15 * var(--u)); }
+.tv .tile .ar { display: none; }
+.tv .tile .ttime { font-size: calc(24 * var(--u)); margin-top: calc(6 * var(--u)); white-space: nowrap; }
+.tv .tile .tbell { top: calc(12 * var(--u)); right: calc(12 * var(--u)); }
+.tv[data-theme="sejuk"] { --tile: #f4f7f6; --tile-line: #e3e8e6; --past-bg: #fafbfb; --past-text: #66716e; }
+.tv[data-theme="zellige"] { --tile: rgba(10,42,33,.55); --tile-line: rgba(217,180,74,.35); --tile-radius: 6px; }
+.tv[data-theme="kampung"] { --tile: #f3e6d0; --tile-line: #e0ccaa; --past-bg: #f8eedd; }
+.tv .hint { font-size: calc(13 * var(--u)); }
+.tv .bar { margin-top: 0; gap: calc(12 * var(--u)); }
+.tv .logo { height: calc(26 * var(--u)); }
+
+/* Settings on a TV: one readable column, scrolled by the remote. */
+.tv .head, .tv main > h2, .tv main > .field, .tv main > .hint, .tv main > .version { width: calc(640 * var(--u)); max-width: 100%; margin-left: auto; margin-right: auto; }
+.tv main > .hint { flex: none; }
+.tv main > .hero + .tiles + .hint { width: auto; margin: 0; }
+.tv .head h1 { font-size: calc(26 * var(--u)); }
+.tv h2 { font-size: calc(13 * var(--u)); margin-bottom: calc(-4 * var(--u)); }
+.tv .field { padding: calc(14 * var(--u)) calc(18 * var(--u)); flex: none; }
+.tv .field label { font-size: calc(16 * var(--u)); min-height: calc(38 * var(--u)); }
+.tv .field small, .tv .slot small { font-size: calc(13 * var(--u)); }
+.tv .slot-head, .tv .slot-head span { font-size: calc(15 * var(--u)); }
+.tv select, .tv input[type=number] { font-size: calc(15 * var(--u)); padding: calc(8 * var(--u)) calc(14 * var(--u)); appearance: none; -webkit-appearance: none; }
+.tv input[type=number] { width: calc(90 * var(--u)); text-align: center; }
+.tv input[type=number]::-webkit-inner-spin-button { display: none; }
+.tv input[type=number]:focus { background: var(--primary); color: var(--primary-text); }
+.tv input[type=checkbox] { width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
+.tv .version { font-size: calc(13 * var(--u)); }
+
+/* Pick a value: a full-height list. */
+.tv .alert { padding: calc(27 * var(--u)) calc(48 * var(--u)); background: color-mix(in srgb, var(--bg) 80%, transparent); }
+.tv .alert .card { background: var(--bg); max-height: 100%; max-width: calc(760 * var(--u)); padding: calc(26 * var(--u)) calc(34 * var(--u)); gap: calc(12 * var(--u)); }
+#tv-picker { z-index: 20; }
+.tv #tv-picker .card { max-width: calc(520 * var(--u)); height: 100%; }
+.tv #tv-picker h1 { font-family: var(--font-display); font-size: calc(24 * var(--u)); margin: 0; }
+.tv-list { flex: 1; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: calc(8 * var(--u)); padding: calc(8 * var(--u)); margin: 0 calc(-8 * var(--u)); }
+.tv-list button { flex: none; justify-content: flex-start; min-height: calc(44 * var(--u)); font-size: calc(16 * var(--u)); }
+.tv-list button.on::after { content: "✓"; margin-left: auto; font-weight: 700; }
+.tv .alert .title { font-size: calc(36 * var(--u)); }
+.tv .alert .lyrics { max-height: calc(250 * var(--u)); padding: calc(60 * var(--u)) calc(6 * var(--u)); }
+.tv .ly-ar { font-size: calc(28 * var(--u)); }
+.tv .ly.on .ly-ar { font-size: calc(42 * var(--u)); }
+.tv .ly-tr { font-size: calc(17 * var(--u)); }
+.tv .ly-mean { font-size: calc(15 * var(--u)); }
+.tv .dua-ar { font-size: calc(32 * var(--u)); line-height: 1.75; }
+.tv .dua-tr { font-size: calc(16 * var(--u)); }
+.tv .dua-mean { font-size: calc(15 * var(--u)); }
+.tv .dua-tag, .tv .dua-src, .tv .dua-foot, .tv .dua-credit { font-size: calc(12 * var(--u)); }
+.tv .dua .row button { font-size: calc(15 * var(--u)); min-height: calc(40 * var(--u)); }
+.tv .dua-lang button, .tv .dua-play { font-size: calc(13 * var(--u)); min-height: calc(32 * var(--u)); }
+.tv select { padding-right: calc(34 * var(--u)); background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-size: calc(6 * var(--u)) calc(6 * var(--u)); background-position: right calc(18 * var(--u)) center, right calc(12 * var(--u)) center; background-repeat: no-repeat; }
+.tv .hero .count { font-size: calc(116 * var(--u)); }
+.tv .dua { gap: calc(9 * var(--u)) !important; padding: calc(22 * var(--u)) calc(34 * var(--u)) !important; }
+.tv .dua-foot, .tv .dua .logo { display: none; }
+.tv .offsets { grid-template-columns: 1fr; }

@@ -1,0 +1,61 @@
+name: Android TV check
+
+# Runs the app on an Android TV emulator with remote control keys, and commits
+# screenshots and the log to android/debug/tv/. TV emulator images are 32-bit
+# x86, so this builds its own APK; nothing here is published.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/project-thread-ojulaq"]
+
+permissions:
+  contents: write
+
+jobs:
+  tv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: i686-linux-android }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: "./src-tauri -> target", key: android-tv }
+      - run: npm ci
+      - name: Build the test APK
+        run: |
+          export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          npx tauri android init --ci
+          npx tauri icon src-tauri/icons/icon.png
+          bash android/patch-project.sh
+          npx tauri android build --apk --target i686
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          in=$(find src-tauri/gen/android/app/build/outputs/apk -name '*-release-unsigned.apk' | head -1)
+          "$bt/zipalign" -f -p 4 "$in" aligned.apk
+          "$bt/apksigner" sign --ks android/test-signing.jks --ks-key-alias azan-test \
+            --ks-pass pass:azantest --key-pass pass:azantest --out tv.apk aligned.apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86
+          target: android-tv
+          profile: tv_1080p
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: bash android/tv/test-tv.sh tv.apk
+      - name: Save the result to the branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898469+github-actions[bot]@users.noreply.github.com"
+          git add -f android/debug/tv || true
+          git commit -m "Android TV emulator check (run ${{ github.run_id }})" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}"

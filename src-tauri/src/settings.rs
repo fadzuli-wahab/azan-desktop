@@ -49,6 +49,8 @@ pub struct Settings {
     pub first_run_done: bool,
     /// Show the "before work or study" dua when the app starts
     pub dua_on_start: bool,
+    /// Android TV: no screensaver while the app is open
+    pub tv_keep_on: bool,
 }
 
 impl Default for Settings {
@@ -82,6 +84,7 @@ impl Default for Settings {
             muted_date: None,
             first_run_done: false,
             dua_on_start: true,
+            tv_keep_on: false,
         }
     }
 }

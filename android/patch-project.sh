@@ -9,6 +9,7 @@ cp src-tauri/resources/adhan.mp3 "$app/res/raw/adhan.mp3"
 # Home-screen widgets (native code and layouts in android/widget/).
 pkgdir="$app/java/sg/isgn/azan"
 cp android/widget/AzanWidget.kt "$pkgdir/"
+cp android/tv/AzanTv.kt "$pkgdir/"
 cp -r android/widget/res/. "$app/res/"
 cp -r android/tv/res/. "$app/res/"
 
@@ -25,8 +26,22 @@ hook = """
   override fun onPause() {
     super.onPause()
     AzanWidget.refreshAll(this)
+    AzanTv.onPause(this)
+  }
+
+  // Android TV: see AzanTv.kt (does nothing on phones).
+  override fun onResume() {
+    AzanTv.onResume(this)
+    super.onResume()
+  }
+
+  override fun onWebViewCreate(webView: android.webkit.WebView) {
+    super.onWebViewCreate(webView)
+    AzanTv.onWebViewCreate(this, webView)
   }
 """
+s = s.replace("super.onCreate(savedInstanceState)", "AzanTv.onCreate(this)\n    super.onCreate(savedInstanceState)", 1)
+assert "AzanTv.onCreate" in s
 i = s.rstrip().rfind("}")
 s = s[:i] + hook + s[i:]
 open(p, "w").write(s)
@@ -41,6 +56,9 @@ perms = """
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
@@ -66,6 +84,18 @@ system = """
                 <action android:name="android.intent.action.BOOT_COMPLETED" />"""
 # Home-screen widget.
 widgets = receiver("AzanWidgetLarge", "azan_widget_large", "widget_large_label", system)
+# Android TV: azan alarms and playback while another app is on screen.
+widgets += """
+        <receiver android:name=".AzanTvReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <service android:name=".AzanTvService" android:exported="false" android:foregroundServiceType="mediaPlayback" />"""
 j = s.rfind("</application>")
 s = s[:j] + widgets + "\n    " + s[j:]
 open(p, "w").write(s)

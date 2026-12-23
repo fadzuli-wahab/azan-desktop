@@ -13,11 +13,33 @@ use tauri_plugin_notification::{NotificationExt, Schedule};
 /// settings change, or the day changes while it is open.
 const DAYS_AHEAD: i64 = 7;
 
+/// A TV has no notification sounds, so the native side sets its own alarms
+/// from widget.json (android/tv/AzanTv.kt). Look further ahead there: nothing
+/// else brings the user back to the app.
+const DAYS_AHEAD_TV: i64 = 120;
+
+/// The native side leaves these marker files in the app data folder.
+fn marker(app: &AppHandle, name: &str) -> bool {
+    crate::settings::data_dir(app).join(name).exists()
+}
+
+pub fn is_tv(app: &AppHandle) -> bool {
+    marker(app, "tv")
+}
+
+/// On a TV, and another app (or the home screen) is showing.
+pub fn tv_in_background(app: &AppHandle) -> bool {
+    is_tv(app) && !marker(app, "tv-front")
+}
+
 fn id_for(p: &PrayerTime) -> i32 {
     (p.ts / 60) as i32
 }
 
 pub fn setup(app: &AppHandle) {
+    if is_tv(app) {
+        return;
+    }
     let app = app.clone();
     // Off the setup thread: these calls wait for the Android side.
     std::thread::spawn(move || {
@@ -57,6 +79,9 @@ pub fn setup(app: &AppHandle) {
 /// Replaces all pending prayer notifications with the next few days'.
 pub fn schedule(app: &AppHandle, s: &Settings) {
     write_widget_data(app, s);
+    if is_tv(app) {
+        return;
+    }
     let n = app.notification();
     let _ = n.cancel_all();
     let now = chrono::Utc::now().timestamp();
@@ -100,16 +125,25 @@ pub fn schedule(app: &AppHandle, s: &Settings) {
 
 /// The app is open and will play this azan itself.
 pub fn cancel(app: &AppHandle, p: &PrayerTime) {
+    if is_tv(app) {
+        return;
+    }
     let _ = app.notification().cancel(vec![id_for(p)]);
 }
 
 /// Shown at prayer time when the app is open and plays the azan itself.
 pub fn show_now(app: &AppHandle, title: String, body: String) {
+    if is_tv(app) {
+        return;
+    }
     let _ = app.notification().builder().title(title).body(body).channel_id("quiet").show();
 }
 
 /// The app could not play the azan itself: use the notification sound instead.
 pub fn azan_now(app: &AppHandle, name: String) {
+    if is_tv(app) {
+        return;
+    }
     let _ = app
         .notification()
         .builder()
@@ -124,16 +158,20 @@ pub fn azan_now(app: &AppHandle, name: String) {
 /// next few days' times from this file, so they work while the app is closed.
 fn write_widget_data(app: &AppHandle, s: &Settings) {
     let today = times::today(s);
-    let days: Vec<serde_json::Value> = (0..DAYS_AHEAD)
+    let ahead = if is_tv(app) { DAYS_AHEAD_TV } else { DAYS_AHEAD };
+    let days: Vec<serde_json::Value> = (0..ahead)
         .map(|d| {
             let day = times::schedule_for(s, today + Duration::days(d));
             serde_json::json!({
                 "date": day.date,
-                "prayers": day.prayers.iter().map(|p| serde_json::json!({"key": p.key, "name": p.name, "ts": p.ts})).collect::<Vec<_>>(),
+                "prayers": day.prayers.iter().map(|p| serde_json::json!({
+                    "key": p.key, "name": p.name, "ts": p.ts,
+                    "azan": p.key != "sunrise" && s.azan_on(&p.key) && !(d == 0 && s.muted_today()),
+                })).collect::<Vec<_>>(),
             })
         })
         .collect();
-    let data = serde_json::json!({ "city": s.city, "use_24h": s.use_24h, "days": days });
+    let data = serde_json::json!({ "city": s.city, "use_24h": s.use_24h, "volume": s.volume, "days": days });
     let path = crate::settings::data_dir(app).join("widget.json");
     let tmp = path.with_extension("tmp");
     if std::fs::write(&tmp, data.to_string()).is_ok() {

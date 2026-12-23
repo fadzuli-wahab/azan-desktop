@@ -2,6 +2,7 @@ import { azanLines, type Line } from "./azan-text";
 import { renderTrainer } from "./trainer";
 import { renderSync } from "./sync";
 import { DUA, duaCard } from "./dua";
+import { TV, tvBackgroundRows, tvBridge, tvFocus, tvInit, tvKeepOn, tvRedraw } from "./tv";
 import duaAudioUrl from "./assets/dua-taha-20-25-28.mp3";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
@@ -57,6 +58,7 @@ interface Settings {
   muted_date: string | null;
   first_run_done: boolean;
   dua_on_start: boolean;
+  tv_keep_on: boolean;
 }
 interface PrayerTime { key: Key; name: string; ts: number }
 interface Overview {
@@ -124,7 +126,7 @@ const LOGO = `<img class="logo color" src="${logoColor}" alt="IslamicEvents.SG">
 function applyTheme() {
   const t = THEMES.some(([k]) => k === settings.theme) ? settings.theme : "kaca";
   document.documentElement.dataset.theme = t;
-  document.documentElement.dataset.layout = t === "kaca" || t === "malam" ? "tiles" : "list";
+  document.documentElement.dataset.layout = TV || t === "kaca" || t === "malam" ? "tiles" : "list";
 }
 
 const MALAY_MONTHS = ["Muharam", "Safar", "Rabiulawal", "Rabiulakhir", "Jamadilawal", "Jamadilakhir", "Rejab", "Syaaban", "Ramadan", "Syawal", "Zulkaedah", "Zulhijah"];
@@ -138,9 +140,9 @@ let playing = false;
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T;
 
 /** Phone or tablet: no tray, no window buttons, no start-at-login. */
-const MOBILE = /Android|iPhone|iPad/i.test(navigator.userAgent);
+const MOBILE = TV || /Android|iPhone|iPad/i.test(navigator.userAgent);
 document.documentElement.classList.toggle("mobile", MOBILE);
-const DEVICE = MOBILE ? "phone" : "computer";
+const DEVICE = TV ? "TV" : MOBILE ? "phone" : "computer";
 
 /** Phones hand out content links, not file paths, so the page reads the file itself. */
 function pickAudioFile(): Promise<File | null> {
@@ -252,7 +254,7 @@ function renderToday() {
         })
         .join("")}
     </div>
-    <div class="hint ${overview.today.estimated ? "warn" : ""}">${overview.today.source}.${overview.today.estimated ? "" : " Click a tile to turn its azan on or off."}</div>
+    <div class="hint ${overview.today.estimated ? "warn" : ""}">${overview.today.source}.${overview.today.estimated ? "" : TV ? " Press OK on a prayer to turn its azan on or off." : " Click a tile to turn its azan on or off."}</div>
     <div class="bar">
       <button id="mute" aria-label="${muted ? "Unmute azan for today" : "Mute azan for today"}">${muted ? ICON.muted + " Unmute" : ICON.sound + " Mute today"}</button>
       <button id="stop" class="primary" ${playing ? "" : "hidden"}>${ICON.stop} Stop azan</button>
@@ -319,7 +321,7 @@ async function renderSettings() {
       <label style="margin-top:8px">City
         <select id="city">
           ${CITIES.map((c) => `<option value="${c[0]}" ${c[0] === settings.city ? "selected" : ""}>${c[0]}, ${c[1]}</option>`).join("")}
-          <option value="__other" ${known ? "" : "selected"}>Other (enter coordinates)</option>
+          ${TV && known ? "" : `<option value="__other" ${known ? "" : "selected"}>Other (enter coordinates)</option>`}
         </select>
       </label>
       ${known ? "" : `
@@ -372,15 +374,16 @@ async function renderSettings() {
       <label>Azan sound</label>
       ${audioSlot("all", "Other prayers", settings.custom_audio ? "Your recording" : "Aaqib Azeez (default)", !!settings.custom_audio)}
       ${audioSlot("fajr", "Subuh", settings.custom_audio_fajr ? "Your recording" : settings.custom_audio ? "Same as other prayers" : "Aaqib Azeez (default)", !!settings.custom_audio_fajr, "With “As-salatu khairum minan naum”. Optional.")}
-      <button id="open-trainer" class="wide">🎙 Learn and record the azan (Azan Trainer)</button>
-      <p class="hint" style="text-align:left">Only one recording? It plays for every prayer. While the azan plays, the pop-up shows the words and highlights each line.</p>
+      ${TV ? "" : `<button id="open-trainer" class="wide">🎙 Learn and record the azan (Azan Trainer)</button>
+      <p class="hint" style="text-align:left">Only one recording? It plays for every prayer. While the azan plays, the pop-up shows the words and highlights each line.</p>`}
       <div id="audiomsg" class="msg"></div>
     </div>
     ${MOBILE ? "" : `<div class="field glass"><label>Bring window to front at prayer time <input type="checkbox" id="popup" ${settings.popup ? "checked" : ""}></label></div>`}
-    <div class="field glass"><label>Show notifications <input type="checkbox" id="notif" ${settings.notifications ? "checked" : ""}></label></div>
+    ${TV ? tvBackgroundRows() : `<div class="field glass"><label>Show notifications <input type="checkbox" id="notif" ${settings.notifications ? "checked" : ""}></label></div>`}
 
     <h2>General</h2>
-    <div class="field glass"><label>Show a dua when the app starts <input type="checkbox" id="dua" ${settings.dua_on_start !== false ? "checked" : ""}></label></div>
+    ${TV ? `<div class="field glass"><label>Keep the screen on while Azan is open <input type="checkbox" id="keepon" ${settings.tv_keep_on ? "checked" : ""}></label><small>Use the TV as a prayer clock. When off, the TV’s own screensaver starts as usual.</small></div>` : ""}
+    <div class="field glass"><label>Show a dua when the app starts <input type="checkbox" id="dua-start" ${settings.dua_on_start !== false ? "checked" : ""}></label></div>
     ${MOBILE ? "" : `<div class="field glass"><label>Start when computer starts <input type="checkbox" id="autostart" ${autostart ? "checked" : ""}></label></div>`}
     <div class="field glass">
       <label>Prayer names
@@ -501,8 +504,14 @@ async function renderSettings() {
       }),
   );
   on("popup", "change", (el) => save({ popup: el.checked }));
+  on("tv-exact", "click", () => tvBridge?.askExact());
+  on("tv-overlay", "click", () => tvBridge?.askOverlay());
+  on("keepon", "change", (el) => {
+    tvKeepOn(el.checked);
+    save({ tv_keep_on: el.checked });
+  });
   on("notif", "change", (el) => save({ notifications: el.checked }));
-  on("dua", "change", (el) => save({ dua_on_start: el.checked }));
+  on("dua-start", "change", (el) => save({ dua_on_start: el.checked }));
   on("autostart", "change", async (el) => {
     el.checked = await invoke<boolean>("set_autostart", { on: el.checked }).catch((e) => {
       console.error(e);
@@ -553,11 +562,11 @@ function audioSlot(slot: string, title: string, status: string, custom: boolean,
       <div class="slot-head"><b>${title}</b><span>${status}</span></div>
       ${note ? `<small>${note}</small>` : ""}
       <div class="row">
-        <button data-import="${slot}">Choose MP3…</button>
+        ${TV ? "" : `<button data-import="${slot}">Choose MP3…</button>`}
         <button data-play="${slot}" aria-label="Play ${title} azan">${ICON.play} Play</button>
         ${custom ? `<button data-reset="${slot}">Use default</button>` : ""}
       </div>
-      ${custom ? `<div class="row"><button data-sync="${slot}">Sync the words${synced(slot) ? " ✓" : ""}</button></div>` : ""}
+      ${custom && !TV ? `<div class="row"><button data-sync="${slot}">Sync the words${synced(slot) ? " ✓" : ""}</button></div>` : ""}
     </div>`;
 }
 
@@ -663,9 +672,13 @@ function showAlert(name: string, ts: number, key: Key = "dhuhr") {
       ${LOGO}
     </div>`;
   el.classList.remove("hidden");
+  $("#dua").classList.add("hidden");
+  tvFocus();
+  tvKeepOn(true);
   invoke("big_window", { big: true }).catch(() => {});
   if (playing) loadLyrics(key);
   const close = async () => {
+    tvKeepOn(settings.tv_keep_on);
     lyric = null;
     await invoke("stop_azan");
     el.classList.add("hidden");
@@ -683,8 +696,12 @@ function showAlert(name: string, ts: number, key: Key = "dhuhr") {
 // ---------- main ----------
 
 function render() {
+  tvRedraw(draw);
+}
+
+function draw(): unknown {
   if (tab === "today") renderToday();
-  else if (tab === "settings") renderSettings();
+  else if (tab === "settings") return renderSettings();
   else if (tab === "sync-all" || tab === "sync-fajr")
     renderSync(view, { slot: tab === "sync-fajr" ? "fajr" : "all", malay: settings.names !== "english", back: () => go("settings"), onSaved: async () => {
       settings = await invoke<Settings>("get_settings");
@@ -693,7 +710,7 @@ function render() {
     renderTrainer(view, { back: () => go("settings"), malay: settings.names !== "english", onSaved: async () => {
       settings = await invoke<Settings>("get_settings");
     } }, ICON);
-  else renderAbout();
+  else return renderAbout();
 }
 
 function go(next: string) {
@@ -712,6 +729,7 @@ function showDua() {
   const el = $("#dua");
   el.innerHTML = duaCard(settings.names !== "english", LOGO);
   el.classList.remove("hidden");
+  tvFocus();
   invoke("big_window", { big: true }).catch(() => {});
   const audio = new Audio(duaAudioUrl);
   audio.volume = Math.min(1, Math.max(0, settings.volume ?? 0.8));
@@ -730,6 +748,7 @@ function showDua() {
   $("#dua-close").onclick = () => {
     audio.pause();
     el.classList.add("hidden");
+    tvFocus();
     invoke("big_window", { big: false }).catch(() => {});
   };
   el.querySelectorAll<HTMLButtonElement>("[data-lang]").forEach(
@@ -741,11 +760,25 @@ function showDua() {
   );
 }
 
+/** The remote's Back button: closes the open card, or goes up one page. */
+function back(): boolean {
+  for (const [card, btn] of [["#alert", "#alert-stop"], ["#dua", "#dua-close"]]) {
+    if (!$(card).classList.contains("hidden")) {
+      $(btn).click();
+      return true;
+    }
+  }
+  if (tab === "today") return false;
+  go("today");
+  return true;
+}
+
 async function init() {
+  tvInit(back);
   settings = await invoke<Settings>("get_settings");
   await autoDetect().catch(console.error);
   await refresh();
-  if (settings.dua_on_start !== false) showDua();
+  tvKeepOn(settings.tv_keep_on);
 
   await listen<[number, boolean, number | null]>("tick", async (e) => {
     const [t, isPlaying, elapsed] = e.payload;
@@ -768,6 +801,7 @@ async function init() {
         if (!playing && !el.classList.contains("hidden")) {
           await invoke("dismiss_alert");
           el.classList.add("hidden");
+          tvKeepOn(settings.tv_keep_on);
           invoke("big_window", { big: false }).catch(() => {});
           await refresh();
         }
@@ -783,6 +817,12 @@ async function init() {
     applyTheme();
   });
   await listen("day-changed", () => refresh());
+  // A TV opens the app at prayer time: the azan may have started before the page was ready.
+  const alert = await invoke<{ key: Key; name: string; ts: number } | null>("get_alert").catch(() => null);
+  if (alert) {
+    playing = true;
+    showAlert(alert.name, alert.ts, alert.key);
+  } else if (settings.dua_on_start !== false) showDua();
   window.addEventListener("focus", async () => {
     await autoDetect().catch(console.error);
     await refresh();
